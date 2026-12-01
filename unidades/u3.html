@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 3 — BI y KPIs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 3</span>
+    <h1>BI y KPIs</h1>
+    <p class="lede">Una planta láctea genera miles de registros por turno. El desafío es ordenarlos sin frenar la operación y convertirlos en indicadores claros para saber qué pasó y por qué.</p>
+    <div class="hero-meta">
+      <span class="dominio">Industria · Lácteos del Arroyo</span>
+      <span class="semanas">Semanas 8–12</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Sistemas transaccionales</p>
+    <h2>De registrar la operación a poder analizarla</h2>
+    <p class="section-lede">Los sistemas tradicionales (ERP, CRM y planillas de planta) nacieron para ejecutar tareas del día a día, no para responder preguntas de gestión.</p>
+
+    <div class="teoria">
+      <p>En una empresa industrial conviven aplicaciones pensadas para registrar cada hecho en el momento en que ocurre: el sistema <b>OLTP</b> (<i>Online Transaction Processing</i>) de la línea de envasado, el <b>ERP</b> que lleva stock, compras, costos y facturación, y el <b>CRM</b> que ordena clientes, reclamos y entregas.</p>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Modelo OLTP</span><span>operar en vivo</span></div>
+          <p style="color:var(--ink);font-weight:500;">Optimizado para miles de escrituras rápidas y filas individuales (una factura, un pallet, una parada).</p>
+          <p>Si le corrés cruces pesados sobre tres años de historia en pleno turno, podés frenar la operación. Los reportes fijos que trae suelen quedar rígidos frente a preguntas nuevas.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Modelo analítico</span><span>comparar y decidir</span></div>
+          <p style="color:var(--ink);font-weight:500;">Optimizado para leer millones de filas juntas, agrupar por mes, línea o turno y comparar tendencias.</p>
+          <p>Separa el análisis de la base operativa y unifica datos que antes vivían sueltos entre ERP, CRM y planta.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">OLTP</h3><span class="pill amber">operación</span></div>
+          <p>Registra el detalle fino de cada evento: cada pallet, cada pesaje, cada turno cerrado.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">ERP</h3><span class="pill">recursos</span></div>
+          <p>Integra producción, inventario, compras, mantenimiento y contabilidad bajo reglas administrativas.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">CRM</h3><span class="pill">clientes</span></div>
+          <p>Registra pedidos comerciales, entregas, devoluciones y seguimiento de clientes.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Abrí <code>planta/produccion_turnos.csv</code> de Lácteos del Arroyo (9.864 registros diarios por turno y línea desde julio de 2022 hasta junio de 2025).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si cada gerente consultara directo sobre la base operativa de las envasadoras en pleno turno para armar su informe mensual?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>OLTP, ERP y CRM están diseñados para registrar transacciones de forma rápida y segura, no para hacer análisis históricos pesados.</li>
+        <li>Separar el entorno operativo del analítico evita lentitud en planta y permite cruzar fuentes distintas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Inteligencia de negocios</p>
+    <h2>BI descriptivo y diagnóstico: qué pasó y por qué</h2>
+    <p class="section-lede">La inteligencia de negocios (BI) transforma registros operativos en lectura de gestión para entender el presente y encontrar causas.</p>
+
+    <div class="teoria">
+      <figure class="figura">
+        <span class="figura-tit">Niveles de BI y capacidad analítica para la gestión</span>
+        <svg viewBox="0 0 740 164" role="img" aria-label="Flujo desde BI descriptivo que responde qué pasó, hacia BI diagnóstico que responde por qué pasó, y puente hacia análisis predictivo">
+          <defs>
+            <marker id="arr-u3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+          </defs>
+
+          <!-- Descriptivo -->
+          <rect x="14" y="20" width="218" height="124" rx="12" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.5"/>
+          <text x="30" y="44" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">1 · BI DESCRIPTIVO</text>
+          <text x="30" y="68" font-family="Fraunces,Georgia,serif" font-size="17" font-weight="600" fill="#161A22">¿Qué pasó?</text>
+          <text x="30" y="92" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Resume el pasado en totales,</text>
+          <text x="30" y="109" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">promedios, tasas y series.</text>
+          <text x="30" y="131" font-family="JetBrains Mono,monospace" font-size="11" fill="#2F5F95">Ej: % defectos del mes</text>
+
+          <line x1="232" y1="82" x2="264" y2="82" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-u3)"/>
+
+          <!-- Diagnóstico -->
+          <rect x="270" y="20" width="222" height="124" rx="12" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="286" y="44" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">2 · BI DIAGNÓSTICO</text>
+          <text x="286" y="68" font-family="Fraunces,Georgia,serif" font-size="17" font-weight="600" fill="#161A22">¿Por qué pasó?</text>
+          <text x="286" y="92" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Desagrega, cruza variables y</text>
+          <text x="286" y="109" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">aísla turnos, equipos o lotes.</text>
+          <text x="286" y="131" font-family="JetBrains Mono,monospace" font-size="11" fill="#2F6B47">Ej: turno noche vs. mañana</text>
+
+          <line x1="492" y1="82" x2="524" y2="82" stroke="#2F5F95" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-u3)"/>
+
+          <!-- Puente a predictivo -->
+          <rect x="530" y="20" width="196" height="124" rx="12" fill="#E3DFD6" stroke="rgba(22,26,34,0.28)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="546" y="44" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#4A4F5C">3 · PUENTE (U7)</text>
+          <text x="546" y="68" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">¿Qué va a pasar?</text>
+          <text x="546" y="92" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Analítica predictiva sobre</text>
+          <text x="546" y="109" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">patrones históricos limpios.</text>
+          <text x="546" y="131" font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C">Ej: alerta antes de falla</text>
+        </svg>
+        <figcaption class="figura-pie">La <b>capacidad analítica para la gestión</b> crece cuando una organización pasa de acumular informes estáticos a cruzar causas y validar hipótesis con sus propios datos.</figcaption>
+      </figure>
+
+      <p>Tener BI no es solo instalar un programa de gráficos: requiere calidad en los datos de origen, definiciones compartidas entre áreas y hábito de decidir mirando evidencia.</p>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Calculá en <code>planta/produccion_turnos.csv</code> la proporción de envases defectuosos por turno (<code>mañana</code>, <code>tarde</code>, <code>noche</code>) y mirá los conteos de <code>planta/fallas_equipos.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si el reporte descriptivo muestra que un turno tiene más defectos que los demás, ¿alcanza ese promedio para saber qué hay que corregir en la planta?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El BI descriptivo resume qué pasó; el BI diagnóstico desagrega y cruza dimensiones para explicar por qué pasó.</li>
+        <li>La capacidad analítica depende tanto de la calidad de los datos como de que las áreas compartan criterios para interpretarlos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Arquitectura analítica</p>
+    <h2>Data Warehouse, Data Marts y OLAP</h2>
+    <p class="section-lede">Para cruzar ventas, paradas, pesaje y recepción sin reescribir planillas a mano cada semana, los datos pasan por una arquitectura pensada para consultar.</p>
+
+    <div class="teoria">
+      <figure class="figura">
+        <span class="figura-tit">De las fuentes operativas a los Data Marts y consultas OLAP</span>
+        <svg viewBox="0 0 740 218" role="img" aria-label="Arquitectura de BI: fuentes operativas pasan por ETL hacia un Data Warehouse central, se recortan en Data Marts por área y alimentan tableros y análisis OLAP, con un esquema de cubo multidimensional en desuso">
+          <defs>
+            <marker id="arr-dw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+          </defs>
+
+          <!-- Fuentes -->
+          <rect x="14" y="18" width="128" height="44" rx="8" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.3"/>
+          <text x="78" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">ERP / Recepción</text>
+          <text x="78" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">recepcion_leche.csv</text>
+
+          <rect x="14" y="76" width="128" height="44" rx="8" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.3"/>
+          <text x="78" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">Planta / Turnos</text>
+          <text x="78" y="111" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">produccion_turnos</text>
+
+          <rect x="14" y="134" width="128" height="44" rx="8" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.3"/>
+          <text x="78" y="154" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">Sensores / Fallas</text>
+          <text x="78" y="169" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">fallas_equipos.csv</text>
+
+          <!-- ETL -->
+          <line x1="142" y1="40" x2="174" y2="88" stroke="#2F5F95" stroke-width="1.6"/>
+          <line x1="142" y1="98" x2="174" y2="98" stroke="#2F5F95" stroke-width="1.6"/>
+          <line x1="142" y1="156" x2="174" y2="108" stroke="#2F5F95" stroke-width="1.6"/>
+
+          <rect x="174" y="60" width="84" height="76" rx="10" fill="#E3DFD6" stroke="rgba(22,26,34,0.28)" stroke-width="1.3"/>
+          <text x="216" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#161A22">ETL / ELT</text>
+          <text x="216" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">limpia, cruza</text>
+          <text x="216" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">y unifica</text>
+
+          <line x1="258" y1="98" x2="288" y2="98" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-dw)"/>
+
+          <!-- Data Warehouse -->
+          <rect x="294" y="34" width="142" height="128" rx="12" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.6"/>
+          <text x="365" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">DATA WAREHOUSE</text>
+          <text x="365" y="82" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Memoria histórica</text>
+          <text x="365" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">integrado, no volátil,</text>
+          <text x="365" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">orientado a temas</text>
+          <text x="365" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2F5F95">toda la empresa</text>
+
+          <!-- Data Marts -->
+          <line x1="436" y1="74" x2="466" y2="52" stroke="#2F5F95" stroke-width="1.6" marker-end="url(#arr-dw)"/>
+          <line x1="436" y1="122" x2="466" y2="144" stroke="#2F5F95" stroke-width="1.6" marker-end="url(#arr-dw)"/>
+
+          <rect x="472" y="24" width="118" height="54" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.4"/>
+          <text x="531" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F6B47">DATA MART</text>
+          <text x="531" y="63" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13.5" font-weight="600" fill="#161A22">Producción</text>
+
+          <rect x="472" y="118" width="118" height="54" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.4"/>
+          <text x="531" y="139" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F6B47">DATA MART</text>
+          <text x="531" y="157" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13.5" font-weight="600" fill="#161A22">Calidad</text>
+
+          <!-- Cubo OLAP (en desuso) -->
+          <line x1="590" y1="51" x2="616" y2="74" stroke="#4A4F5C" stroke-width="1.4"/>
+          <line x1="590" y1="145" x2="616" y2="122" stroke="#4A4F5C" stroke-width="1.4"/>
+
+          <!-- Dibujo esquemático de cubo 3D -->
+          <g transform="translate(618, 44)">
+            <polygon points="18,16 68,16 86,2 36,2" fill="#E3EDF8" stroke="#2F5F95" stroke-width="1.3"/>
+            <polygon points="18,16 68,16 68,66 18,66" fill="#ffffff" stroke="#2F5F95" stroke-width="1.3"/>
+            <polygon points="68,16 86,2 86,52 68,66" fill="#CEE0F4" stroke="#2F5F95" stroke-width="1.3"/>
+            <line x1="43" y1="16" x2="43" y2="66" stroke="rgba(47,95,149,0.45)" stroke-width="1"/>
+            <line x1="18" y1="41" x2="68" y2="41" stroke="rgba(47,95,149,0.45)" stroke-width="1"/>
+            <text x="52" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#161A22">OLAP</text>
+            <text x="58" y="103" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#4A4F5C">Tiempo × Línea × Turno</text>
+            <rect x="2" y="112" width="100" height="20" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1"/>
+            <text x="52" y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#8A5A12">MOLAP: en desuso</text>
+          </g>
+
+          <text x="370" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">La parte técnica de ETL y modelado se ve en Procesamiento de Datos; acá importa para qué le sirve al negocio.</text>
+        </svg>
+        <figcaption class="figura-pie"><b>Data Warehouse</b> centraliza la historia limpia; cada <b>Data Mart</b> recorta lo que necesita un área. El concepto <b>OLAP</b> (cortar métricas por dimensiones como tiempo, línea o turno) sigue vigente, aunque los cubos precalculados tradicionales (<b>MOLAP / SSAS</b>) estén hoy en desuso frente a motores columnares modernos.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Pensá cómo armarías un Data Mart de Producción uniendo <code>produccion_turnos.csv</code>, <code>fallas_equipos.csv</code> y <code>control_peso.csv</code>: qué columnas sirven de cruce (<code>fecha</code> / <code>fecha_hora</code>, <code>linea</code>).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si el Data Mart de Producción y el de Calidad definieran «turno noche» con distintos horarios de corte?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Un Data Warehouse guarda la historia integrada de la empresa; un Data Mart recorta el subconjunto de un área.</li>
+        <li>OLAP significa analizar una métrica cruzando dimensiones (fecha, línea, turno); los cubos MOLAP tradicionales están en desuso, pero la idea multidimensional sigue viva.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Medir para decidir</p>
+    <h2>Diseño de KPIs, métricas de vanidad y sobrecarga</h2>
+    <p class="section-lede">No todo número que queda lindo en una presentación sirve para manejar la planta. Un KPI sin meta ni decisión es solo decoración.</p>
+
+    <div class="teoria">
+      <div class="definicion">
+        <span class="termino">KPI (Key Performance Indicator)</span>
+        <p>Indicador clave de desempeño: una métrica ligada a un objetivo del negocio, con fórmula clara, fuente confiable, umbral o meta y una decisión concreta asociada cuando se desvía.</p>
+      </div>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Métrica de vanidad</span><span>suena bien, no guía</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Llevamos 230 millones de envases acumulados desde 2022.»</p>
+          <p>Siempre crece con el paso del tiempo aunque la planta empeore. No te dice si hoy hay que parar una máquina o revisar un turno.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>KPI accionable</span><span>compara contra meta</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Tasa de defectuosos del turno noche: 0,65 % frente a meta &lt; 0,50 %.»</p>
+          <p>Muestra un desvío concreto, señala dónde mirar y dispara una acción verificable.</p>
+        </div>
+      </div>
+
+      <p>Cuatro piezas obligatorias de todo buen KPI (y una trampa frecuente: la <b>sobrecarga de KPIs</b>, llenar la pantalla con veinte números sin prioridad):</p>
+
+      <div class="grid-4">
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">01</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Fórmula</h3>
+          <p>Numerador, denominador y unidad exactos para que nadie lo calcule distinto.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">02</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Fuente</h3>
+          <p>Tabla o sistema de origen y cada cuánto se actualiza sin errores.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">03</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Meta / umbral</h3>
+          <p>Valor esperado y zona de alerta: sin referencia un número no dice si está bien o mal.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">04</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Decisión</h3>
+          <p>Qué acción toma el responsable si cruza el umbral; si no hay acción, sobra.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Mirá en <code>planta/produccion_turnos.csv</code> cómo evolucionan las <code>unidades_producidas</code> acumuladas frente a la proporción de <code>defectuosos</code> y <code>minutos_parada</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué «unidades totales producidas en el año» funciona como métrica de vanidad si no mirás las paradas ni los defectos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Un KPI tiene fórmula, fuente, meta y decisión; sin eso es solo un número suelto.</li>
+        <li>Evitá métricas de vanidad (que siempre suben) y la sobrecarga de indicadores (mejor 3 a 5 claros que 25 sin prioridad).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="tema" id="s5">
+    <p class="kicker">Indicador clave de planta</p>
+    <h2>OEE: Disponibilidad × Rendimiento × Calidad</h2>
+    <p class="section-lede">En industria, la Eficiencia Global de los Equipos (OEE) resume en un solo porcentaje cuánto del tiempo planificado se convirtió en unidades buenas.</p>
+
+    <div class="teoria">
+      <p>Un turno estándar de Lácteos del Arroyo dura <b>480 minutos</b> (8 horas) a una velocidad nominal de <b>50 unidades/minuto</b>, es decir <b>24.000 unidades planificadas</b>. En el camino se pierden unidades por tres causas distintas:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">1 · Disponibilidad</span>
+          <div class="f-eq">T<sub>operativo</sub> / T<sub>planificado</sub></div>
+          <p>Mide paradas no planificadas (roturas, esperas). <code>T_operativo = 480 − minutos_parada</code>.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">2 · Rendimiento</span>
+          <div class="f-eq">U<sub>producidas</sub> / (T<sub>op</sub> × 50)</div>
+          <p>Mide si la línea corrió a su velocidad nominal mientras estuvo andando (microparadas, marcha lenta).</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">3 · Calidad</span>
+          <div class="f-eq">U<sub>buenas</sub> / U<sub>producidas</sub></div>
+          <p>Mide cuánto de lo producido salió sano. <code>U_buenas = U_producidas − defectuosos</code>.</p>
+        </div>
+      </div>
+
+      <div class="formula">OEE = Disponibilidad × Rendimiento × Calidad</div>
+
+      <figure class="figura">
+        <span class="figura-tit">Cascada de pérdidas del OEE · ejemplo ilustrativo (turno 480 min · 50 u/min)</span>
+        <svg viewBox="0 0 740 202" role="img" aria-label="Cascada de tiempo y unidades de un turno ilustrativo de 480 minutos y 24000 unidades planificadas, mostrando las pérdidas de Disponibilidad, Rendimiento y Calidad hasta las unidades buenas">
+          <!-- Barra 1: Planificado -->
+          <text x="16" y="32" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#161A22">Planificado (480 min)</text>
+          <rect x="196" y="16" width="420" height="24" rx="5" fill="#E3EDF8" stroke="#4A82C6"/>
+          <text x="626" y="32" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">24.000 u (100%)</text>
+
+          <!-- Barra 2: Disponibilidad -->
+          <text x="16" y="72" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#161A22">Operativo (450 min)</text>
+          <rect x="196" y="56" width="394" height="24" rx="5" fill="#4A82C6"/>
+          <rect x="590" y="56" width="26" height="24" rx="4" fill="#FBECE8" stroke="#C2412D"/>
+          <text x="393" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ffffff">Disp = 93,8%</text>
+          <text x="626" y="72" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8E2B1C">−30 min parada</text>
+
+          <!-- Barra 3: Rendimiento -->
+          <text x="16" y="112" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#161A22">Producido real (u)</text>
+          <rect x="196" y="96" width="378" height="24" rx="5" fill="#3E8E5F"/>
+          <rect x="574" y="96" width="16" height="24" rx="4" fill="#FBEFD9" stroke="#E0972E"/>
+          <text x="385" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ffffff">Rend = 96,0% (21.600 u)</text>
+          <text x="626" y="112" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8A5A12">−900 u veloc.</text>
+
+          <!-- Barra 4: Calidad -->
+          <text x="16" y="152" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#161A22">Unidades buenas (u)</text>
+          <rect x="196" y="136" width="376" height="24" rx="5" fill="#2F7D52"/>
+          <text x="384" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ffffff">Cal = 99,5% (21.492 u)</text>
+          <text x="626" y="152" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8E2B1C">−108 defectos</text>
+
+          <!-- Resultado OEE -->
+          <rect x="196" y="172" width="420" height="24" rx="8" fill="#E1F0E5" stroke="#3E8E5F"/>
+          <text x="406" y="188" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#255A3B">OEE ilustrativo = 93,8% × 96,0% × 99,5% = 89,6%</text>
+        </svg>
+        <figcaption class="figura-pie">Ejemplo ilustrativo para ver cómo se multiplican los factores. Dos líneas pueden tener el mismo OEE por motivos opuestos: una por paradas y otra por baja velocidad.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Simulador interactivo de OEE</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);">Mové las pérdidas de un turno estándar (<b>480 min</b> a <b>50 u/min</b> = 24.000 u planificadas) y observá cómo cae el OEE en la cascada.</p>
+        <div class="oee-sliders">
+          <label class="oee-ctrl">
+            <span>Parada (min): <b id="val-parada">24</b></span>
+            <input id="sl-parada" type="range" min="0" max="120" step="2" value="24">
+          </label>
+          <label class="oee-ctrl">
+            <span>Rendimiento (% vel. nominal): <b id="val-rend">93</b>%</span>
+            <input id="sl-rend" type="range" min="70" max="100" step="1" value="93">
+          </label>
+          <label class="oee-ctrl">
+            <span>Tasa de defectos (%): <b id="val-def">0,5</b>%</span>
+            <input id="sl-def" type="range" min="0" max="5" step="0.1" value="0.5">
+          </label>
+        </div>
+        <div id="oee-cards" class="oee-cards" aria-live="polite"></div>
+        <svg id="oee-svg" viewBox="0 0 700 160" style="width:100%;height:auto;margin-top:14px;" role="img" aria-label="Cascada interactiva de OEE"></svg>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 5</span>Preparate para calcular Disponibilidad, Rendimiento, Calidad y OEE de cada una de las 3 líneas de <code>planta/produccion_turnos.csv</code> (turno de 480 min, 50 u/min).</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>Antes de calcular: ¿qué línea creés que tiene el peor OEE, y por cuál de sus tres factores?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>OEE = Disponibilidad × Rendimiento × Calidad; desarmarlo en tres factores permite saber dónde está la pérdida.</li>
+        <li>Un mismo OEE total puede esconder problemas distintos según la línea o el turno.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Darle contexto de planta y verificar su cálculo</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Contexto de Lácteos del Arroyo:
+- Tabla: produccion_turnos.csv (fecha, turno, linea, unidades_planificadas, unidades_producidas, minutos_parada, defectuosos).
+- Turno estándar: 480 minutos, velocidad nominal 50 u/min (24.000 u planificadas).
+- Fórmulas:
+  Disponibilidad = (480 - minutos_parada) / 480
+  Rendimiento = unidades_producidas / ((480 - minutos_parada) * 50)
+  Calidad = (unidades_producidas - defectuosos) / unidades_producidas
+Calculá Disponibilidad, Rendimiento, Calidad y OEE por línea (agregando los totales del período).</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Usó <code>tiempo_operativo * 50</code> en el denominador del Rendimiento, o dividió directo por <code>24.000</code> (mezclando Disponibilidad con Rendimiento)?</li>
+            <li>¿Multiplicó los tres factores en vez de promediarlos?</li>
+            <li>¿Sus números por línea coinciden con los que calculaste en tu notebook?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Definí 3 a 5 KPIs de tu negocio</h2>
+      <p>Con el dataset validado en la unidad 2, definí entre <b>3 y 5 KPIs</b> para tu dominio. Para cada uno anotá: <b>nombre</b>, <b>fórmula exacta</b>, <b>tabla o fuente</b>, <b>meta/umbral</b> y <b>decisión que dispara</b>. Explicá también qué métrica de vanidad descartaste y por qué.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook explorás las fallas y defectos por turno de Lácteos del Arroyo, calculás el OEE desglosado de las tres líneas y contrastás tu predicción.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u3/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u3.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u3.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .oee-sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px;}
+  .oee-ctrl{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;border-radius:10px;border:1px solid var(--line);}
+  .oee-ctrl b{color:var(--ink);font-family:'JetBrains Mono',monospace;}
+  .oee-ctrl input[type=range]{width:100%;accent-color:var(--acento);}
+  .oee-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .oee-card{background:var(--paper-2);border-radius:10px;padding:10px 12px;border:1px solid var(--line);}
+  .oee-card.total{background:var(--acento-soft);border-color:var(--acento);}
+  .oee-card .oc-lab{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft);}
+  .oee-card .oc-val{display:block;font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .oee-card.total .oc-val{color:var(--acento-ink);}
+  @media (max-width:760px){
+    .oee-sliders{grid-template-columns:1fr;}
+    .oee-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+</style>
+
+<script>
+(function () {
+  var slParada = document.getElementById("sl-parada");
+  var slRend = document.getElementById("sl-rend");
+  var slDef = document.getElementById("sl-def");
+  var vParada = document.getElementById("val-parada");
+  var vRend = document.getElementById("val-rend");
+  var vDef = document.getElementById("val-def");
+  var cards = document.getElementById("oee-cards");
+  var svg = document.getElementById("oee-svg");
+
+  function fmt(x) { return x.toFixed(1).replace(".", ","); }
+
+  function render() {
+    var parada = parseFloat(slParada.value);
+    var rendPct = parseFloat(slRend.value);
+    var defPct = parseFloat(slDef.value);
+
+    vParada.textContent = parada;
+    vRend.textContent = rendPct;
+    vDef.textContent = fmt(defPct);
+
+    var tPlan = 480;
+    var tOp = tPlan - parada;
+    var disp = tOp / tPlan;
+    var rend = rendPct / 100;
+    var cal = 1 - defPct / 100;
+    var oee = disp * rend * cal;
+
+    var uPlan = 24000;
+    var uTeoOp = tOp * 50;
+    var uProd = Math.round(uTeoOp * rend);
+    var uDef = Math.round(uProd * (defPct / 100));
+    var uBuenas = uProd - uDef;
+
+    cards.innerHTML =
+      '<div class="oee-card"><span class="oc-lab">Disponibilidad</span><span class="oc-val">' + fmt(disp * 100) + '%</span></div>' +
+      '<div class="oee-card"><span class="oc-lab">Rendimiento</span><span class="oc-val">' + fmt(rend * 100) + '%</span></div>' +
+      '<div class="oee-card"><span class="oc-lab">Calidad</span><span class="oc-val">' + fmt(cal * 100) + '%</span></div>' +
+      '<div class="oee-card total"><span class="oc-lab">OEE total</span><span class="oc-val">' + fmt(oee * 100) + '%</span></div>';
+
+    var maxW = 360;
+    var x0 = 165;
+    var wPlan = maxW;
+    var wOp = Math.max(4, maxW * disp);
+    var wProd = Math.max(4, maxW * (uProd / uPlan));
+    var wBuenas = Math.max(4, maxW * (uBuenas / uPlan));
+
+    svg.innerHTML =
+      '<text x="8" y="26" font-family="JetBrains Mono,monospace" font-size="11" fill="#161A22">Planificado</text>' +
+      '<rect x="' + x0 + '" y="10" width="' + wPlan + '" height="24" rx="5" fill="#E3EDF8" stroke="#4A82C6"/>' +
+      '<text x="' + (x0 + wPlan + 8) + '" y="26" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F5F95">24.000 u</text>' +
+
+      '<text x="8" y="64" font-family="JetBrains Mono,monospace" font-size="11" fill="#161A22">Tiempo operativo</text>' +
+      '<rect x="' + x0 + '" y="48" width="' + wOp.toFixed(1) + '" height="24" rx="5" fill="#4A82C6"/>' +
+      '<text x="' + (x0 + wOp + 8).toFixed(1) + '" y="64" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#161A22">' + tOp + ' min (' + uTeoOp.toLocaleString("es-AR") + ' u)</text>' +
+
+      '<text x="8" y="102" font-family="JetBrains Mono,monospace" font-size="11" fill="#161A22">Producido real</text>' +
+      '<rect x="' + x0 + '" y="86" width="' + wProd.toFixed(1) + '" height="24" rx="5" fill="#3E8E5F"/>' +
+      '<text x="' + (x0 + wProd + 8).toFixed(1) + '" y="102" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#161A22">' + uProd.toLocaleString("es-AR") + ' u</text>' +
+
+      '<text x="8" y="140" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#161A22">Unidades buenas</text>' +
+      '<rect x="' + x0 + '" y="124" width="' + wBuenas.toFixed(1) + '" height="24" rx="5" fill="#255A3B"/>' +
+      '<text x="' + (x0 + wBuenas + 8).toFixed(1) + '" y="140" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#255A3B">' + uBuenas.toLocaleString("es-AR") + ' u (' + fmt(oee * 100) + '%)</text>';
+  }
+
+  slParada.addEventListener("input", render);
+  slRend.addEventListener("input", render);
+  slDef.addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body>
+</html>

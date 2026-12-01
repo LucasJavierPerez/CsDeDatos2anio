@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 8 — Regulación de IA y cierre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 8</span>
+    <h1>Regulación de IA y cierre</h1>
+    <p class="lede">Antes de poner un sistema en manos de un cliente hay que medir qué riesgo implica según la regulación vigente, garantizar transparencia y presentar recomendaciones claras orientadas a decidir.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tu dominio · Cuenca completa</span>
+      <span class="semanas">Semanas 30–32</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Marco internacional</p>
+    <h2>EU AI Act: cuatro niveles de riesgo</h2>
+    <p class="section-lede">La Ley de Inteligencia Artificial de la Unión Europea (<i>EU AI Act</i>) no regula por tipo de algoritmo sino por el impacto potencial sobre las personas y sus derechos.</p>
+
+    <div class="teoria">
+      <p>La pirámide regulatoria divide los sistemas en cuatro escalones. Cuanto mayor es el riesgo para la salud, la seguridad o el acceso a derechos y oportunidades, más exigencias debe cumplir quien los diseña y opera:</p>
+
+      <figure class="figura">
+        <span class="figura-tit">EU AI Act · clasificación por nivel de riesgo</span>
+        <div class="dikw-wrap">
+          <svg viewBox="0 0 340 284" role="img" aria-label="Pirámide de riesgo del EU AI Act con cuatro niveles: mínimo en la base, limitado, alto riesgo y riesgo inaceptable prohibido en la cima">
+            <g>
+              <polygon points="170,8 106,80 234,80" fill="#C2412D" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="170" y="53" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="12" font-weight="600" fill="#ffffff">Inaceptable</text>
+              <text x="170" y="69" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#ffffff">Prohibido</text>
+            </g>
+            <g>
+              <polygon points="102,84 238,84 270,144 70,144" fill="#E0972E" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="170" y="112" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">Alto riesgo</text>
+              <text x="170" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#161A22">Auditoría + control humano</text>
+            </g>
+            <g>
+              <polygon points="66,148 274,148 304,208 36,208" fill="#4A82C6" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="170" y="176" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#ffffff">Riesgo limitado</text>
+              <text x="170" y="194" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#ffffff">Transparencia obligatoria</text>
+            </g>
+            <g>
+              <polygon points="32,212 308,212 332,272 8,272" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="2"/>
+              <text x="170" y="240" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Riesgo mínimo</text>
+              <text x="170" y="258" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#255A3B">Sin obligaciones extra</text>
+            </g>
+          </svg>
+
+          <div class="dikw-lista">
+            <div class="dikw-item" style="background:var(--rojo-soft);border-color:rgba(194,65,45,0.4);cursor:default;">
+              <span class="d-cab"><span class="d-nom">1 · Riesgo inaceptable</span><span class="pill rojo">prohibido</span></span>
+              <span class="d-def">Puntaje social ciudadano, manipulación subliminal o vigilancia biométrica masiva indiscriminada.</span>
+            </div>
+            <div class="dikw-item" style="background:var(--amber-soft);border-color:rgba(224,151,46,0.45);cursor:default;">
+              <span class="d-cab"><span class="d-nom">2 · Alto riesgo</span><span class="pill amber">requisitos estrictos</span></span>
+              <span class="d-def">Selección laboral, crédito/scoring, salud, educación, justicia o infraestructura crítica. Exige datos auditados, documentación, registro de decisiones y supervisión humana.</span>
+            </div>
+            <div class="dikw-item" style="background:var(--acento-soft);border-color:var(--acento);cursor:default;">
+              <span class="d-cab"><span class="d-nom">3 · Riesgo limitado</span><span class="pill">avisar al usuario</span></span>
+              <span class="d-def">Chatbots o contenido sintético (audio/imagen/texto). Obliga a informar que la persona interactúa con IA o material generado.</span>
+            </div>
+            <div class="dikw-item" style="background:var(--sage-soft);border-color:rgba(62,142,95,0.45);cursor:default;">
+              <span class="d-cab"><span class="d-nom">4 · Riesgo mínimo</span><span class="pill verde">uso libre</span></span>
+              <span class="d-def">Filtros de spam, tableros operativos o alertas de vibración en una máquina industrial sin decisiones directas sobre personas.</span>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Clasificá estos tres usos sobre CuencaDatos según la pirámide del EU AI Act: (a) alerta de vibración en <code>ENV-2</code>, (b) evaluación crediticia automática a tambos, (c) asignación automática de turnos y premios usando <code>tambo/personal.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué un modelo para contratar personal entra en «alto riesgo» aunque use exactamente los mismos cálculos estadísticos que un recomendador de productos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El EU AI Act clasifica por impacto en derechos y seguridad: inaceptable (prohibido), alto, limitado y mínimo.</li>
+        <li>Un mismo algoritmo cambia de categoría según dónde y sobre quién se aplique.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Panorama local</p>
+    <h2>Argentina y la región: qué rige hoy</h2>
+    <p class="section-lede">Aunque Argentina todavía discute proyectos de ley específicos de IA, ya existen normas y disposiciones vigentes que alcanzan a cualquier sistema basado en datos.</p>
+
+    <div class="teoria">
+      <p>En Argentina y Latinoamérica conviven tres referencias concretas cuando diseñás o auditás un sistema:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Ley 25.326 (art. 20)</h3><span class="pill rojo">vigente</span></div>
+          <p>Prohíbe que decisiones con efectos jurídicos o que afecten significativamente a una persona se basen únicamente en una valoración automatizada, y reconoce derecho a conocer la lógica aplicada.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Disposición 2/2023</h3><span class="pill">IA fiable</span></div>
+          <p>Recomendaciones de la Subsecretaría de Tecnologías de la Información: trazabilidad, supervisión humana, equidad y evaluación de impacto antes de desplegar.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Estándar regional</h3><span class="pill verde">UNESCO / OCDE</span></div>
+          <p>Principios éticos adheridos por países de la región (incluyendo normas de Defensa del Consumidor y no discriminación en Brasil, Chile y Uruguay).</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Revisá qué pasaría si un sistema decidiera rechazar entregas de un remitente en <code>planta/recepcion_leche.csv</code> o asignar sanciones en <code>tambo/personal.csv</code> sin dejar rastro del criterio.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si una empresa aplicara un descuento salarial automático decidido por un sistema sin explicarle el criterio al trabajador ni ofrecer revisión humana?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>En Argentina ya aplican la Ley 25.326 (incluida la impugnación de decisiones automatizadas), normas de no discriminación y las guías de IA fiable.</li>
+        <li>La supervisión humana y la trazabilidad no son opcionales cuando hay personas o contratos afectados.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Confianza y auditoría</p>
+    <h2>Transparencia, explicabilidad y sesgos</h2>
+    <p class="section-lede">Un sistema puede dar resultados precisos en promedio y, al mismo tiempo, ser injusto o incomprensible para quien tiene que responder por la decisión.</p>
+
+    <div class="teoria">
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Caja negra</span><span>opaca</span></div>
+          <p style="color:var(--ink);font-weight:500;">«El modelo arrojó puntaje 0,21: operación rechazada.»</p>
+          <p>Nadie puede verificar qué peso tuvieron las variables, si reprodujo un sesgo histórico o cómo corregir un error obvio.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Decisión explicable</span><span>auditable</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Alerta en ENV-2 por vibración sostenida &gt; 4,5 mm/s. El supervisor decide si detiene la línea.»</p>
+          <p>Expone factores concretos, conserva control humano (<i>human-in-the-loop</i>) y permite auditar aciertos y sesgos.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Control humano en el ciclo (<i>Human-in-the-loop</i>)</span>
+        <svg viewBox="0 0 740 124" role="img" aria-label="Ciclo human-in-the-loop: datos auditados alimentan modelo, que entrega señal y explicación a la persona que decide y registra retroalimentación">
+          <defs>
+            <marker id="arr-u8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+          </defs>
+          <rect x="14" y="20" width="160" height="78" rx="10" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.4"/>
+          <text x="94" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F5F95">1 · DATOS</text>
+          <text x="94" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Auditados por sesgos</text>
+          <text x="94" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">y privacidad</text>
+
+          <line x1="174" y1="59" x2="198" y2="59" stroke="#2F5F95" stroke-width="1.8" marker-end="url(#arr-u8)"/>
+
+          <rect x="204" y="20" width="160" height="78" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.4"/>
+          <text x="284" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8A5A12">2 · MODELO</text>
+          <text x="284" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Señal + razones</text>
+          <text x="284" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">principales</text>
+
+          <line x1="364" y1="59" x2="388" y2="59" stroke="#2F5F95" stroke-width="1.8" marker-end="url(#arr-u8)"/>
+
+          <rect x="394" y="20" width="160" height="78" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="474" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#255A3B">3 · PERSONA</text>
+          <text x="474" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Evalúa contexto y</text>
+          <text x="474" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">toma la decisión</text>
+
+          <line x1="554" y1="59" x2="578" y2="59" stroke="#2F5F95" stroke-width="1.8" marker-end="url(#arr-u8)"/>
+
+          <rect x="584" y="20" width="142" height="78" rx="10" fill="#E3DFD6" stroke="rgba(22,26,34,0.28)" stroke-width="1.3"/>
+          <text x="655" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#4A4F5C">4 · REGISTRO</text>
+          <text x="655" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Audita errores y</text>
+          <text x="655" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">corrige el sistema</text>
+        </svg>
+        <figcaption class="figura-pie">La persona responsable siempre conserva la última palabra en decisiones críticas y deja trazabilidad para corregir desvíos.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Clasificador de riesgo EU AI Act + Auditoría de Harness</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Elegí un caso de la cuenca o configurá las tres preguntas de tu proyecto para ver su clasificación regulatoria y los controles que exige tu <i>harness</i>.</p>
+        <div id="ai-presets" class="btn-row" style="margin-bottom:14px;"></div>
+        <div class="ai-ctrls">
+          <label class="ai-ctrl">
+            <span>1. ¿Afecta derechos, empleo, crédito o salud?</span>
+            <select id="ai-der">
+              <option value="no">No (solo máquinas o procesos físicos)</option>
+              <option value="si">Sí (impacta sobre personas o acceso a servicios)</option>
+              <option value="prohibido">Usa vigilancia masiva o puntaje social</option>
+            </select>
+          </label>
+          <label class="ai-ctrl">
+            <span>2. ¿Quién toma la decisión final?</span>
+            <select id="ai-aut">
+              <option value="asiste">Asiste a una persona responsable</option>
+              <option value="auto">Decide en forma totalmente automática</option>
+            </select>
+          </label>
+          <label class="ai-ctrl">
+            <span>3. ¿Interactúa directo como bot o genera contenido?</span>
+            <select id="ai-bot">
+              <option value="no">No (uso interno o tablero)</option>
+              <option value="si">Sí (chatbot / texto o imagen sintética)</option>
+            </select>
+          </label>
+        </div>
+        <div id="ai-res" class="ai-res" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Evaluá tu propio proyecto del año en el clasificador anterior y anotá qué salvaguardas legales y técnicas necesitás antes de presentarlo.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué un modelo entrenado sobre datos históricos «limpios» de errores técnicos puede igual discriminar o ser injusto con un grupo?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Explicabilidad significa poder mostrar qué señales llevaron a una recomendación y permitir su revisión.</li>
+        <li>Los sesgos históricos en los datos se amplifican si el sistema decide solo y sin auditoría humana.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Cierre anual</p>
+    <h2>Auditar el harness y presentar al «cliente»</h2>
+    <p class="section-lede">Un cliente no compra celdas de Python: decide sobre un problema de negocio usando evidencia clara, riesgos honestos y una recomendación accionable.</p>
+
+    <div class="teoria">
+      <p>Tu entrega final cierra el recorrido completo del año en cinco bloques cortos (el código y los notebooks quedan como respaldo técnico, no en el centro de la presentación):</p>
+
+      <div class="tabla">
+        <table class="dataset">
+          <thead><tr><th>Bloque</th><th>Qué respondés en la presentación</th><th>De qué unidad sale</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. Contexto y problema</b></td><td>Qué organización, quién decide y cuánto cuesta hoy el problema.</td><td>U1 · U5 · U6</td></tr>
+            <tr><td><b>2. Datos y límites</b></td><td>Qué tablas usaste, qué anonimizaste y qué quedó fuera de alcance.</td><td>U2 · U5</td></tr>
+            <tr><td><b>3. Evidencia clave</b></td><td>2 o 3 KPIs o gráficos con umbrales visibles (sin sobrecarga).</td><td>U3 · U4</td></tr>
+            <tr><td><b>4. Recomendación</b></td><td>Qué decisión o regla proponés y qué impacto medible esperás.</td><td>U6 · U7</td></tr>
+            <tr><td><b>5. Riesgos y control</b></td><td>Costos de error, nivel de riesgo regulatorio y supervisión humana.</td><td>U7 · U8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Armá el guion de cinco bloques para presentar los resultados integrados de la cuenca (o de tu dominio) separando los hallazgos de decisión del anexo técnico.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué mostrar decenas de celdas de código en una reunión con el dueño del negocio suele hacer que rechace incluso un buen análisis?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Auditar el <i>harness</i> completo implica verificar privacidad (U2), calidad y granularidad (U1–U4), especificación (U5), costos de error (U7) y riesgo regulatorio (U8).</li>
+        <li>La presentación al cliente sigue el hilo problema → límites → evidencia → recomendación → riesgos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Auditar el harness completo del año</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Auditá el flujo de trabajo ("harness") que armé para mi proyecto:
+- Dominio y objetivo: [describir en 2 líneas]
+- Fuentes y columnas sensibles (U2): [listar]
+- KPIs y frecuencia (U3-U4): [listar]
+- Reglas de alcance y chequeos (U5): [listar]
+- Uso predictivo o automático (U7): [describir si aplica]
+Respondé:
+1) Nivel de riesgo según EU AI Act y alcance de Ley 25.326.
+2) Tres brechas posibles de privacidad, sesgo o fuga de datos.
+3) Qué control humano mínimo exige antes de presentar al cliente.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Justificó el nivel de riesgo por el impacto real sobre personas y no solo por el algoritmo usado?</li>
+            <li>¿Detectó si faltan reglas de anonimización (<i>k</i>-anonimato), chequeos de calidad o revisión humana?</li>
+            <li>¿Propuso un resumen ejecutivo claro en 5 bloques sin volcar código en la presentación?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio · Hito final</p>
+      <h2>Presentación al «cliente»</h2>
+      <p>Llegó el cierre anual: presentás tu proyecto completo frente al «cliente» en <b>5 bloques orientados a decisión</b> (contexto, datos y límites legales, evidencia visual con KPIs/tablero, recomendación e impacto, riesgos y supervisión humana). El código, el notebook y las reglas del agente acompañan en el anexo técnico.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook ejecutás una auditoría completa de cierre sobre las tablas de CuencaDatos (privacidad en <code>personal.csv</code>, rechazos en <code>recepcion_leche.csv</code> y alertas en <code>sensores_envasadora.csv</code>) y generás la ficha ejecutiva de tu proyecto.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u8/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u8.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u8.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .ai-ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+  .ai-ctrl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;border-radius:10px;border:1px solid var(--line);}
+  .ai-ctrl select{font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);}
+  .ai-res{border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;background:var(--paper-2);font-size:14px;line-height:1.5;}
+  .ai-res ul{margin:8px 0 0;padding-left:18px;}
+  @media (max-width:760px){
+    .ai-ctrls{grid-template-columns:1fr;}
+  }
+</style>
+
+<script>
+(function () {
+  var PRESETS = [
+    { nom: "Alerta vibración ENV-2", der: "no", aut: "asiste", bot: "no" },
+    { nom: "Scoring crédito a tambos", der: "si", aut: "auto", bot: "no" },
+    { nom: "Turnos con personal.csv", der: "si", aut: "auto", bot: "no" },
+    { nom: "Chatbot de reclamos", der: "no", aut: "asiste", bot: "si" },
+    { nom: "Vigilancia biométrica", der: "prohibido", aut: "auto", bot: "no" }
+  ];
+  var sDer = document.getElementById("ai-der");
+  var sAut = document.getElementById("ai-aut");
+  var sBot = document.getElementById("ai-bot");
+  var presetsEl = document.getElementById("ai-presets");
+  var resEl = document.getElementById("ai-res");
+
+  function render() {
+    var der = sDer.value;
+    var aut = sAut.value;
+    var bot = sBot.value;
+    var nivel, cls, detalle, checks;
+
+    if (der === "prohibido") {
+      nivel = "Riesgo inaceptable · PROHIBIDO";
+      cls = "rojo";
+      detalle = "Incompatible con el EU AI Act y los principios constitucionales de privacidad y dignidad.";
+      checks = [
+        "No desplegar ni entrenar el sistema.",
+        "Rediseñar el problema sin vigilancia masiva ni puntaje social."
+      ];
+    } else if (der === "si") {
+      nivel = "Alto riesgo · EU AI Act + Ley 25.326 art. 20";
+      cls = "amber";
+      detalle = aut === "auto"
+        ? "Decisión automática sobre personas o acceso a servicios: máximo nivel de exigencia y prohibición de negar revisión humana."
+        : "Asiste a una persona en una decisión sensible: sigue siendo alto riesgo y requiere auditoría completa.";
+      checks = [
+        "Auditoría de datos y sesgos + minimización de identificadores (U2).",
+        "Explicación comprensible de los factores que influyen en el resultado.",
+        "Supervisión humana efectiva (human-in-the-loop) y canal de reclamo.",
+        "Documentación del alcance, métricas de error y registro de decisiones (U5 y U7)."
+      ];
+    } else if (bot === "si") {
+      nivel = "Riesgo limitado · Transparencia obligatoria";
+      cls = "";
+      detalle = "No decide sobre derechos críticos, pero interactúa con personas o genera contenido sintético.";
+      checks = [
+        "Informar de forma visible que la respuesta proviene de IA.",
+        "Evitar ingresar datos personales sin consentimiento al chat (U2).",
+        "Definir escalamiento a una persona cuando el caso salga de lo estándar."
+      ];
+    } else {
+      nivel = "Riesgo mínimo · Operación interna";
+      cls = "verde";
+      detalle = "Uso técnico sobre máquinas o tableros operativos sin impacto directo sobre derechos de personas.";
+      checks = [
+        "Mantener chequeos técnicos del harness: sin fuga de datos ni ceros silenciosos (U5 y U7).",
+        "Validar costos de falsas alarmas vs fallas reales junto al responsable del área."
+      ];
+    }
+
+    resEl.innerHTML =
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">' +
+        '<span class="pill ' + cls + '">' + nivel + '</span>' +
+      '</div>' +
+      '<p style="margin:0;color:var(--ink);">' + detalle + '</p>' +
+      '<ul>' + checks.map(function (c) { return '<li>' + c + '</li>'; }).join("") + '</ul>';
+  }
+
+  PRESETS.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn";
+    b.textContent = p.nom;
+    b.addEventListener("click", function () {
+      sDer.value = p.der;
+      sAut.value = p.aut;
+      sBot.value = p.bot;
+      render();
+    });
+    presetsEl.appendChild(b);
+  });
+
+  sDer.addEventListener("change", render);
+  sAut.addEventListener("change", render);
+  sBot.addEventListener("change", render);
+  render();
+})();
+</script>
+
+</body>
+</html>

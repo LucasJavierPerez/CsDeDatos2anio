@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 4 — Tableros para decidir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 4</span>
+    <h1>Tableros para decidir</h1>
+    <p class="lede">Un buen tablero ahorra tiempo y muestra en segundos dónde hay que actuar; uno mal pensado esconde una alarma debajo de veinte gráficos.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tambo El Ombú</span>
+      <span class="semanas">Semanas 13–16</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Tipos de tablero</p>
+    <h2>Operativo, táctico y estratégico</h2>
+    <p class="section-lede">No existe un tablero único para toda la organización: cada nivel de decisión necesita distinta frecuencia, detalle y horizonte.</p>
+
+    <div class="teoria">
+      <div class="nivel-pila">
+        <div class="nivel-banda n-est">
+          <div>
+            <span class="n-tit">Estratégico</span>
+            <span class="n-hor">horizonte: meses / años</span>
+          </div>
+          <div class="n-desc">
+            <b>Metas de largo plazo y rentabilidad.</b> Mira la evolución anual, compara campañas o inversiones. <i>Ventaja:</i> alinea el rumbo. <i>Desventaja:</i> no sirve para reaccionar a un problema de hoy.
+          </div>
+          <div class="n-sis">
+            <strong>Dirección</strong>
+            <span>mensual / trimestral</span>
+          </div>
+        </div>
+
+        <div class="nivel-banda n-tac">
+          <div>
+            <span class="n-tit">Táctico</span>
+            <span class="n-hor">semanas o meses</span>
+          </div>
+          <div class="n-desc">
+            <b>Seguimiento de áreas y tendencias.</b> Compara lotes, turnos o meses para ajustar recursos. <i>Ventaja:</i> muestra desvíos sostenidos. <i>Desventaja:</i> si solo se mira a fin de mes, llega tarde a eventos rápidos.
+          </div>
+          <div class="n-sis">
+            <strong>Jefes / Vet</strong>
+            <span>semanal / mensual</span>
+          </div>
+        </div>
+
+        <div class="nivel-banda n-ope">
+          <div>
+            <span class="n-tit">Operativo</span>
+            <span class="n-hor">horizonte: hoy</span>
+          </div>
+          <div class="n-desc">
+            <b>Control del día a día con alertas.</b> Muestra el estado actual frente al umbral para actuar ya. <i>Ventaja:</i> respuesta inmediata. <i>Desventaja:</i> satura si no filtra lo urgente.
+          </div>
+          <div class="n-sis">
+            <strong>Encargado</strong>
+            <span>diario / en vivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabla" style="margin-top:18px;">
+        <table class="dataset">
+          <thead><tr><th>Tipo</th><th>Público</th><th>Frecuencia</th><th>Pregunta clave</th><th>Riesgo si se usa mal</th></tr></thead>
+          <tbody>
+            <tr><td><b>Operativo</b></td><td>Encargado, operadores</td><td>Diaria / turno</td><td>¿Qué pasa hoy que requiere acción?</td><td>Llenar de métricas lentas o históricas sin alertas.</td></tr>
+            <tr><td><b>Táctico</b></td><td>Jefes de área, veterinario</td><td>Semanal / mensual</td><td>¿Qué tendencia o lote se desvía?</td><td>Ocultar picos diarios dentro de promedios largos.</td></tr>
+            <tr><td><b>Estratégico</b></td><td>Dueños, gerencia</td><td>Mensual / anual</td><td>¿Cumplimos los objetivos del año?</td><td>Usarlo para microgestionar tareas del día.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Mirá las cuatro métricas de <code>tambo/tanque_diario.csv</code> (<code>litros_remitidos</code>, <code>rcs_tanque</code>, <code>ufc_tanque</code>, <code>temp_max</code>) y definí qué tipo de tablero necesita el encargado cada mañana.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si el encargado del tambo solo mirara un tablero estratégico trimestral para controlar la calidad de la leche?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Cada tablero responde a un público y una frecuencia: operativo (hoy), táctico (semanas/meses), estratégico (años).</li>
+        <li>Usar un tablero lento para una decisión urgente hace llegar tarde; usar uno ruidoso para estrategia distrae del rumbo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Diseño visual</p>
+    <h2>Ver el problema en cinco segundos</h2>
+    <p class="section-lede">Un gráfico no es un adorno: transformar números en posición y color ahorra tiempo de lectura y baja la carga cognitiva.</p>
+
+    <div class="teoria">
+      <p>El ojo humano detecta una línea que cruza un umbral mucho más rápido que un número escondido en una tabla larga. Para aprovechar esa ventaja hacen falta tres reglas de diseño:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Jerarquía visual</h3><span class="pill">arriba → abajo</span></div>
+          <p>Arriba van los 3–4 KPIs clave con su estado; en el centro la tendencia con contexto; abajo el detalle de los casos en alerta.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Umbrales visibles</h3><span class="pill amber">referencia</span></div>
+          <p>Un número sin meta obliga a recordar de memoria si está bien. Dibujá la línea de límite directo sobre el gráfico y usá color de alerta solo cuando se pasa.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Carga cognitiva</h3><span class="pill verde">menos ruido</span></div>
+          <p>Sacá bordes pesados, efectos 3D, tortas con diez porciones y decimales inútiles: todo lo que no responde una pregunta estorba.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Tablero saturado vs. tablero accionable</span>
+        <div class="comparar" style="margin:0;">
+          <div class="lado mal">
+            <div class="lado-tit"><span>Tablero saturado</span><span>mucha carga cognitiva</span></div>
+            <svg viewBox="0 0 280 120" role="img" aria-label="Bosquejo de tablero saturado con muchos colores, torta cargada y tabla sin umbrales ni jerarquía">
+              <rect x="6" y="8" width="80" height="36" rx="4" fill="#E3EDF8" stroke="#4A82C6"/>
+              <text x="46" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#161A22">KPI 1: 4928,41</text>
+              <text x="46" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#161A22">KPI 2: 18,33</text>
+              <rect x="94" y="8" width="84" height="36" rx="4" fill="#FBEFD9" stroke="#E0972E"/>
+              <text x="136" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#161A22">KPI 3: 312,7</text>
+              <text x="136" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#161A22">KPI 4: 22,10</text>
+              <rect x="186" y="8" width="88" height="36" rx="4" fill="#FBECE8" stroke="#C2412D"/>
+              <text x="230" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#8E2B1C">12 gráficos más</text>
+
+              <!-- Torta ruidosa -->
+              <circle cx="62" cy="84" r="28" fill="#4A82C6"/>
+              <path d="M62,84 L62,56 A28,28 0 0,1 89,78 Z" fill="#E0972E"/>
+              <path d="M62,84 L89,78 A28,28 0 0,1 74,109 Z" fill="#C2412D"/>
+              <path d="M62,84 L74,109 A28,28 0 0,1 40,101 Z" fill="#3E8E5F"/>
+
+              <!-- Barras arcoiris sin eje -->
+              <rect x="112" y="64" width="16" height="44" fill="#4A82C6"/>
+              <rect x="134" y="56" width="16" height="52" fill="#E0972E"/>
+              <rect x="156" y="72" width="16" height="36" fill="#C2412D"/>
+              <rect x="178" y="60" width="16" height="48" fill="#3E8E5F"/>
+              <rect x="200" y="68" width="16" height="40" fill="#4740E0"/>
+              <rect x="222" y="58" width="16" height="50" fill="#8A5A12"/>
+              <text x="190" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#8E2B1C">Sin unidad ni umbral: todo compite</text>
+            </svg>
+            <p>Todo tiene colores fuertes, faltan unidades y referencias; hay que leer cada dato para saber si pasa algo.</p>
+          </div>
+
+          <div class="lado bien">
+            <div class="lado-tit"><span>Tablero accionable</span><span>decidir rápido</span></div>
+            <svg viewBox="0 0 280 120" role="img" aria-label="Bosquejo de tablero limpio con KPI arriba y una serie temporal con línea punteada de umbral y alerta destacada">
+              <rect x="8" y="8" width="84" height="30" rx="5" fill="#ffffff" stroke="rgba(22,26,34,0.2)"/>
+              <text x="16" y="21" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#4A4F5C">LITROS DÍA</text>
+              <text x="16" y="33" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="700" fill="#161A22">5.086 L</text>
+
+              <rect x="98" y="8" width="84" height="30" rx="5" fill="#FBECE8" stroke="#C2412D"/>
+              <text x="106" y="21" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#8E2B1C">RCS TANQUE</text>
+              <text x="106" y="33" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="700" fill="#8E2B1C">443 ↑ alerta</text>
+
+              <rect x="188" y="8" width="84" height="30" rx="5" fill="#E1F0E5" stroke="#3E8E5F"/>
+              <text x="196" y="21" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#255A3B">UFC</text>
+              <text x="196" y="33" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="700" fill="#255A3B">21 ok</text>
+
+              <!-- Serie limpia con umbral -->
+              <rect x="8" y="44" width="264" height="68" rx="6" fill="#ffffff" stroke="rgba(22,26,34,0.16)"/>
+              <line x1="16" y1="74" x2="264" y2="74" stroke="#E0972E" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <text x="262" y="70" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#8A5A12">umbral</text>
+              <polyline points="20,96 60,94 100,92 140,89 180,82 220,66 256,56" fill="none" stroke="#4A82C6" stroke-width="2"/>
+              <circle cx="220" cy="66" r="3.2" fill="#C2412D"/>
+              <circle cx="256" cy="56" r="3.5" fill="#C2412D"/>
+            </svg>
+            <p>Primero muestra el estado actual y destaca en rojo solo lo que cruzó el umbral; el resto queda neutro.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Revisá las reglas de calidad de El Ombú: la usina rechaza la leche con <code>RCS &gt; 500</code> o <code>UFC &gt; 200</code>, y el estándar de referencia de calidad en tambo (Unión Europea) fija el umbral de alerta en <code>RCS = 400</code> miles/ml.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué una tabla con 365 números diarios de RCS hace perder más tiempo que un gráfico de línea con la línea de umbral marcada?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>La visualización bien diseñada ahorra tiempo: jerarquía de arriba hacia abajo, umbrales visibles y color solo para lo que requiere atención.</li>
+        <li>Reducir la carga cognitiva implica sacar adornos y mostrar cada número con su unidad y referencia.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Escala de tiempo</p>
+    <h2>Granularidad y frecuencia: el promedio puede tapar la alarma</h2>
+    <p class="section-lede">Elegir si un gráfico muestra el promedio mensual, semanal o el dato diario cambia cuándo ves un problema.</p>
+
+    <div class="teoria">
+      <p>Cada vez que promediás días dentro de un mes, los días normales tiran hacia abajo un pico que empezó sobre el final del período. El promedio sirve para tendencias tácticas, pero puede demorar una alarma operativa.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo genérico · cómo un promedio mensual suaviza una falla de fin de mes</span>
+        <svg viewBox="0 0 740 162" role="img" aria-label="Comparación genérica entre temperatura diaria de una cámara frigorífica que sube a 9 grados los últimos 6 días del mes y el promedio mensual de 5 grados que queda por debajo del límite de 6 grados">
+          <!-- Izquierda: Diario -->
+          <rect x="14" y="14" width="350" height="134" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.2)"/>
+          <text x="28" y="34" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">VISTA DIARIA (30 DÍAS DE CÁMARA DE FRÍO)</text>
+          <line x1="34" y1="68" x2="346" y2="68" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="344" y="63" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8E2B1C">límite: 6 °C</text>
+          <polyline points="36,112 96,110 156,112 216,110 264,112 282,48 312,44 342,46" fill="none" stroke="#4A82C6" stroke-width="2.4"/>
+          <circle cx="282" cy="48" r="4" fill="#C2412D"/>
+          <text x="28" y="136" font-family="Inter,sans-serif" font-size="11.5" fill="#8E2B1C">Día 25: cruza el límite (sube a 9 °C durante 6 días)</text>
+
+          <!-- Derecha: Mensual -->
+          <rect x="382" y="14" width="344" height="134" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.2)"/>
+          <text x="396" y="34" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#4A4F5C">VISTA MENSUAL (PROMEDIO DEL MES)</text>
+          <line x1="402" y1="68" x2="708" y2="68" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="706" y="63" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8E2B1C">límite: 6 °C</text>
+          <rect x="440" y="88" width="70" height="34" rx="4" fill="#E3EDF8" stroke="#4A82C6"/>
+          <text x="475" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#161A22">4,1 °C</text>
+          <rect x="560" y="78" width="70" height="44" rx="4" fill="#E3EDF8" stroke="#4A82C6"/>
+          <text x="595" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F5F95">5,0 °C</text>
+          <text x="396" y="136" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">Promedio = (24×4 + 6×9) / 30 = 5,0 °C → parece normal</text>
+        </svg>
+        <figcaption class="figura-pie">24 días normales promediados con 6 días de falla dejan el promedio mensual abajo del límite.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>En el tablero de abajo con los datos reales de <code>tambo/tanque_diario.csv</code>, mirá primero la vista <b>Mensual</b> y después cambiá a la vista <b>Diaria (abr–jul 2024)</b> para comparar en qué fecha se ve cruzar el umbral de <code>400</code> miles/ml.</p>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab active" data-vista="mensual" aria-selected="true">Vista Mensual (promedio)</button>
+        <button type="button" class="demo-tab" data-vista="diaria" aria-selected="false">Vista Diaria (abr–jul 2024)</button>
+      </div>
+      <div class="demo-body active">
+        <div class="tb-top">
+          <div>
+            <span class="tb-fuente" id="tb-fuente">Cargando tambo/tanque_diario.csv…</span>
+          </div>
+          <label class="tb-toggle">
+            <input type="checkbox" id="tb-rechazo" checked>
+            <span>Mostrar límite rechazo usina (500)</span>
+          </label>
+        </div>
+        <div id="tb-kpis" class="tb-kpis" aria-live="polite"></div>
+        <div style="margin-top:14px;">
+          <svg id="tb-svg" viewBox="0 0 720 250" style="width:100%;height:auto;" role="img" aria-label="Gráfico de RCS del tanque de leche con umbral 400"></svg>
+        </div>
+        <p class="demo-caption" id="tb-caption"></p>
+      </div>
+    </div>
+
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué el tablero mostró el brote de mastitis tarde?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>La granularidad del gráfico tiene que coincidir con la velocidad de la decisión.</li>
+        <li>Promediar por mes suaviza picos diarios y puede postergar semanas la detección de un problema sanitario o de calidad.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Sin código y con contrato</p>
+    <h2>Especificar antes de abrir Looker Studio o Sheets</h2>
+    <p class="section-lede">Las herramientas sin código (Looker Studio, Google Sheets) facilitan armar gráficos, pero el diseño se define antes en una especificación clara.</p>
+
+    <div class="teoria">
+      <p>Mientras en <i>Procesamiento de Datos</i> aprendés a transformar tablas con <code>pandas</code>, acá podés construir tableros funcionales en herramientas sin código siguiendo cuatro pasos: <b>conectar fuente → elegir granularidad → definir jerarquía y umbrales → publicar con frecuencia de refresco</b>.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Plantilla de especificación de un tablero operativo</span>
+        <div class="tabla">
+          <table class="dataset">
+            <thead><tr><th>Campo de especificación</th><th>Qué se define antes de construir</th></tr></thead>
+            <tbody>
+              <tr><td><b>1. Decisión y público</b></td><td>Quién lo mira cada mañana (encargado) y qué decide (separar vacas / avisar al vet).</td></tr>
+              <tr><td><b>2. Fuente y frecuencia</b></td><td><code>tambo/tanque_diario.csv</code> actualizado todos los días al terminar el ordeñe.</td></tr>
+              <tr><td><b>3. KPIs arriba (máx. 4)</b></td><td>Último día: litros remitidos, RCS (umbral 400 / 500), UFC (umbral 200), temperatura máx.</td></tr>
+              <tr><td><b>4. Gráfico principal</b></td><td>Serie <b>diaria</b> (no promedio mensual) de RCS últimos 60 días con línea punteada en 400 y 500.</td></tr>
+              <tr><td><b>5. Detalle accionable</b></td><td>Lista de días recientes por encima de 400 ordenados del más nuevo al más viejo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="figura-pie">Esta especificación funciona como contrato: tanto si armás el tablero a mano en Looker Studio / Sheets como si le pedís un prototipo al agente, permite revisar si cumple.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Revisá los 5 puntos de la especificación anterior y pensá qué pasa si falla la actualización de la fuente.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si conectaras el tablero diario de Looker Studio a una planilla que se actualiza una sola vez al mes?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Especificar métrica, granularidad, frecuencia, umbrales y jerarquía antes de abrir Looker Studio o Sheets evita tableros confusos.</li>
+        <li>Un tablero diario conectado a una fuente mensual miente sobre el presente: muestra datos viejos como si fueran de hoy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Armar un tablero desde la especificación y auditarlo</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Armá un prototipo de tablero operativo diario para el tambo El Ombú usando esta especificación:
+- Fuente: tanque_diario.csv (fecha, litros_remitidos, rcs_tanque, ufc_tanque, temp_max).
+- Bloque superior: KPIs del último día con estado frente a umbral (RCS alerta &gt; 400, rechazo &gt; 500; UFC rechazo &gt; 200).
+- Bloque central: serie DIARIA de rcs_tanque con líneas horizontales en 400 y 500.
+- Bloque inferior: tabla solo con los días en alerta (RCS &gt; 400).</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Respetó la granularidad <b>diaria</b> en el gráfico de RCS o promedió por mes?</li>
+            <li>¿Dibujó ambos umbrales (<code>400</code> UE y <code>500</code> rechazo usina) con etiquetas claras?</li>
+            <li>¿Mantuvo la jerarquía (KPIs → tendencia → días en alerta) sin agregar gráficos innecesarios?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio · Hito 1º cuatrimestre</p>
+      <h2>Tablero funcional de tu dominio</h2>
+      <p>Para cerrar el 1º cuatrimestre entregás el <b>tablero funcional de tu negocio</b> en Looker Studio o Google Sheets usando los datos validados en la U2 y los KPIs definidos en la U3. Escribí primero su especificación (público, frecuencia, umbrales y jerarquía) y verificá que permita detectar un desvío en menos de cinco segundos.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook comparás la serie mensual contra la diaria de <code>tanque_diario.csv</code> durante 2024, medís cuántos días estuvo por encima de los umbrales y armás tu tabla de alertas.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u4/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u4.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u4.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .tb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .tb-fuente{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .tb-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer;}
+  .tb-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .tb-kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .tb-kpi.alerta{background:var(--rojo-soft);border-color:rgba(194,65,45,0.45);}
+  .tb-kpi.ok{background:var(--sage-soft);border-color:rgba(62,142,95,0.45);}
+  .tb-kpi .k-lab{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+  .tb-kpi .k-val{display:block;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .tb-kpi.alerta .k-val{color:var(--rojo-ink);}
+  .tb-kpi.ok .k-val{color:#255A3B;}
+  @media (max-width:760px){
+    .tb-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+</style>
+
+<script>
+(function () {
+  /* Datos reales de CuencaDatos tambo/tanque_diario.csv (fallback offline + intento live) */
+  var MENSUAL_FALLBACK = [["2022-07",5054.5,277.1,18.9,14.6],["2022-08",5028.0,279.7,22.1,16.4],["2022-09",4884.9,280.3,20.3,19.6],["2022-10",4411.0,226.0,21.9,23.7],["2022-11",4302.9,194.1,23.6,27.5],["2022-12",4058.7,251.2,23.6,31.2],["2023-01",4058.0,265.5,22.3,32.4],["2023-02",4359.9,258.7,23.2,29.3],["2023-03",4564.8,274.7,20.2,27.4],["2023-04",4712.3,274.5,20.2,23.3],["2023-05",4753.4,222.8,22.7,19.7],["2023-06",4755.4,245.9,20.4,15.1],["2023-07",5229.6,282.6,20.2,15.7],["2023-08",5182.7,276.9,22.7,16.0],["2023-09",5026.5,266.3,21.1,19.1],["2023-10",4829.6,222.1,22.0,24.5],["2023-11",4710.8,224.7,18.7,27.0],["2023-12",4609.1,248.1,20.6,30.0],["2024-01",4544.4,254.4,17.8,31.7],["2024-02",4687.2,267.7,20.4,30.7],["2024-03",5060.6,235.2,21.5,25.9],["2024-04",5101.4,323.4,19.2,22.5],["2024-05",5016.0,644.7,23.0,19.2],["2024-06",4979.8,723.8,22.3,15.9],["2024-07",5157.1,451.8,19.5,15.3],["2024-08",5143.6,330.4,19.8,15.6],["2024-09",5118.0,230.7,20.8,19.4],["2024-10",5007.7,211.1,23.1,23.6],["2024-11",4699.0,243.8,20.8,27.3],["2024-12",4429.4,246.3,21.8,30.4],["2025-01",4502.0,259.8,21.8,30.6],["2025-02",4700.0,265.8,24.1,29.8],["2025-03",4950.2,263.3,22.7,28.1],["2025-04",5243.4,246.1,22.3,22.0],["2025-05",5181.4,254.9,19.0,19.0],["2025-06",5107.7,261.4,18.6,15.8]];
+  var DIARIO_FALLBACK = [["2024-03-15",4993.0,234.0,16.0,27.0],["2024-03-16",4939.0,215.0,8.0,27.4],["2024-03-17",4698.0,224.0,25.0,31.5],["2024-03-18",5206.0,212.0,48.0,24.6],["2024-03-19",4632.0,247.0,13.0,32.0],["2024-03-20",5179.0,210.0,16.0,22.7],["2024-03-21",5166.0,216.0,17.0,23.0],["2024-03-22",5159.0,210.0,23.0,22.1],["2024-03-23",4990.0,208.0,20.0,27.5],["2024-03-24",5020.0,219.0,9.0,27.5],["2024-03-25",5223.0,218.0,46.0,24.7],["2024-03-26",5204.0,223.0,17.0,23.4],["2024-03-27",5184.0,230.0,16.0,26.1],["2024-03-28",5304.0,224.0,19.0,22.8],["2024-03-29",5261.0,217.0,19.0,19.9],["2024-03-30",5259.0,196.0,20.0,24.2],["2024-03-31",5190.0,235.0,23.0,25.5],["2024-04-01",5043.0,190.0,25.0,27.9],["2024-04-02",4900.0,211.0,25.0,29.7],["2024-04-03",5241.0,205.0,24.0,23.2],["2024-04-04",5275.0,214.0,17.0,17.4],["2024-04-05",5251.0,245.0,20.0,19.0],["2024-04-06",5229.0,236.0,14.0,18.2],["2024-04-07",5194.0,241.0,29.0,23.3],["2024-04-08",4887.0,246.0,12.0,28.5],["2024-04-09",5160.0,252.0,13.0,18.6],["2024-04-10",5074.0,261.0,23.0,25.8],["2024-04-11",4750.0,262.0,19.0,29.9],["2024-04-12",5131.0,250.0,23.0,23.7],["2024-04-13",5025.0,260.0,24.0,26.5],["2024-04-14",5185.0,239.0,16.0,20.8],["2024-04-15",5125.0,281.0,26.0,21.8],["2024-04-16",5148.0,281.0,12.0,23.8],["2024-04-17",5148.0,275.0,17.0,22.1],["2024-04-18",5157.0,309.0,21.0,20.4],["2024-04-19",5147.0,303.0,23.0,18.4],["2024-04-20",4699.0,333.0,20.0,30.6],["2024-04-21",5091.0,336.0,13.0,17.6],["2024-04-22",5141.0,396.0,22.0,24.0],["2024-04-23",5086.0,443.0,21.0,24.8],["2024-04-24",5041.0,491.0,19.0,26.6],["2024-04-25",5168.0,477.0,20.0,25.0],["2024-04-26",5139.0,473.0,13.0,16.7],["2024-04-27",5152.0,444.0,9.0,15.1],["2024-04-28",5195.0,474.0,28.0,22.0],["2024-04-29",5128.0,522.0,17.0,21.6],["2024-04-30",5131.0,551.0,11.0,12.9],["2024-05-01",5006.0,515.0,12.0,26.4],["2024-05-02",5122.0,545.0,13.0,18.5],["2024-05-03",5111.0,543.0,28.0,16.5],["2024-05-04",5117.0,583.0,13.0,21.4],["2024-05-05",5090.0,584.0,26.0,23.1],["2024-05-06",5074.0,532.0,31.0,15.1],["2024-05-07",5034.0,560.0,29.0,13.3],["2024-05-08",5026.0,566.0,9.0,22.9],["2024-05-09",5058.0,570.0,18.0,20.2],["2024-05-10",5019.0,551.0,19.0,19.4],["2024-05-11",5076.0,583.0,12.0,19.6],["2024-05-12",5030.0,623.0,37.0,19.4],["2024-05-13",4910.0,677.0,38.0,27.1],["2024-05-14",5021.0,668.0,15.0,19.0],["2024-05-15",5117.0,639.0,49.0,23.4],["2024-05-16",5057.0,633.0,22.0,23.9],["2024-05-17",5081.0,671.0,21.0,19.6],["2024-05-18",5001.0,680.0,19.0,17.8],["2024-05-19",5030.0,707.0,15.0,16.0],["2024-05-20",4972.0,748.0,28.0,16.6],["2024-05-21",5001.0,714.0,46.0,18.9],["2024-05-22",5014.0,699.0,20.0,22.5],["2024-05-23",4978.0,715.0,28.0,13.5],["2024-05-24",4976.0,691.0,30.0,16.6],["2024-05-25",4993.0,727.0,42.0,17.9],["2024-05-26",4943.0,704.0,18.0,20.4],["2024-05-27",4938.0,703.0,9.0,16.7],["2024-05-28",4931.0,693.0,11.0,17.0],["2024-05-29",4922.0,715.0,17.0,15.0],["2024-05-30",4909.0,728.0,12.0,15.2],["2024-05-31",4940.0,718.0,27.0,21.3],["2024-06-01",4923.0,656.0,22.0,10.1],["2024-06-02",4927.0,690.0,20.0,20.7],["2024-06-03",4901.0,746.0,30.0,14.5],["2024-06-04",4913.0,779.0,14.0,16.3],["2024-06-05",4901.0,810.0,25.0,15.5],["2024-06-06",4939.0,815.0,37.0,14.1],["2024-06-07",4913.0,813.0,20.0,15.8],["2024-06-08",4930.0,774.0,29.0,18.2],["2024-06-09",4950.0,820.0,4.0,17.5],["2024-06-10",4956.0,774.0,15.0,18.2],["2024-06-11",4911.0,799.0,19.0,19.0],["2024-06-12",4969.0,781.0,19.0,13.0],["2024-06-13",4949.0,792.0,13.0,16.7],["2024-06-14",4985.0,876.0,26.0,11.1],["2024-06-15",4955.0,800.0,14.0,20.1],["2024-06-16",4956.0,815.0,21.0,11.5],["2024-06-17",4992.0,731.0,20.0,21.9],["2024-06-18",5007.0,734.0,30.0,9.7],["2024-06-19",5004.0,787.0,40.0,17.4],["2024-06-20",4994.0,706.0,14.0,14.1],["2024-06-21",5044.0,720.0,35.0,15.9],["2024-06-22",4973.0,637.0,26.0,12.3],["2024-06-23",5032.0,645.0,12.0,18.6],["2024-06-24",5037.0,613.0,34.0,16.8],["2024-06-25",5057.0,624.0,23.0,21.2],["2024-06-26",5071.0,588.0,20.0,12.5],["2024-06-27",5055.0,611.0,14.0,13.0],["2024-06-28",5060.0,589.0,14.0,17.1],["2024-06-29",5047.0,628.0,39.0,19.0],["2024-06-30",5044.0,560.0,20.0,15.0],["2024-07-01",5032.0,524.0,15.0,19.6],["2024-07-02",5040.0,575.0,15.0,19.5],["2024-07-03",5088.0,517.0,18.0,17.8],["2024-07-04",5084.0,534.0,21.0,10.0],["2024-07-05",5075.0,525.0,19.0,18.8],["2024-07-06",5111.0,503.0,34.0,15.0],["2024-07-07",5135.0,502.0,28.0,16.4],["2024-07-08",5112.0,482.0,10.0,16.4],["2024-07-09",5128.0,473.0,17.0,13.2],["2024-07-10",5163.0,480.0,23.0,14.1],["2024-07-11",5137.0,460.0,16.0,12.7],["2024-07-12",5146.0,431.0,26.0,18.6],["2024-07-13",5184.0,438.0,23.0,21.7],["2024-07-14",5160.0,420.0,24.0,19.9],["2024-07-15",5160.0,437.0,12.0,10.4]];
+
+  var datosMensual = MENSUAL_FALLBACK.map(function (r) { return { fecha: r[0], litros: r[1], rcs: r[2], ufc: r[3], temp: r[4] }; });
+  var datosDiaria = DIARIO_FALLBACK.map(function (r) { return { fecha: r[0], litros: r[1], rcs: r[2], ufc: r[3], temp: r[4] }; });
+
+  var vista = "mensual";
+  var tabs = document.querySelectorAll("#demo .demo-tab");
+  var chkRechazo = document.getElementById("tb-rechazo");
+  var fuenteEl = document.getElementById("tb-fuente");
+  var kpisEl = document.getElementById("tb-kpis");
+  var svg = document.getElementById("tb-svg");
+  var capEl = document.getElementById("tb-caption");
+
+  function draw() {
+    var serie = vista === "mensual" ? datosMensual : datosDiaria;
+    var sobre400 = serie.filter(function (d) { return d.rcs > 400; });
+    var primer = sobre400.length ? sobre400[0] : null;
+    var maxPt = serie.reduce(function (best, d) { return d.rcs > best.rcs ? d : best; }, serie[0]);
+    var promLitros = serie.reduce(function (s, d) { return s + d.litros; }, 0) / serie.length;
+    var promRcs = serie.reduce(function (s, d) { return s + d.rcs; }, 0) / serie.length;
+
+    kpisEl.innerHTML =
+      '<div class="tb-kpi"><span class="k-lab">Puntos mostrados</span><span class="k-val">' + serie.length + (vista === "mensual" ? " meses" : " días") + '</span></div>' +
+      '<div class="tb-kpi"><span class="k-lab">Litros promedio</span><span class="k-val">' + Math.round(promLitros).toLocaleString("es-AR") + ' L</span></div>' +
+      '<div class="tb-kpi ' + (sobre400.length ? "alerta" : "ok") + '"><span class="k-lab">Primer cruce &gt; 400</span><span class="k-val">' + (primer ? primer.fecha : "—") + '</span></div>' +
+      '<div class="tb-kpi alerta"><span class="k-lab">Pico de RCS</span><span class="k-val">' + Math.round(maxPt.rcs) + ' (' + maxPt.fecha + ')</span></div>';
+
+    var W = 720, H = 250, ml = 48, mr = 18, mt = 20, mb = 34;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var yMax = 920;
+    function xPos(i) { return ml + (i / Math.max(1, serie.length - 1)) * pw; }
+    function yPos(v) { return mt + ph - (v / yMax) * ph; }
+
+    var out = "";
+    [0, 200, 400, 600, 800].forEach(function (tick) {
+      var y = yPos(tick);
+      out += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="rgba(22,26,34,0.08)" stroke-width="1"/>';
+      out += '<text x="' + (ml - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">' + tick + '</text>';
+    });
+
+    /* Umbral UE 400 */
+    var y400 = yPos(400);
+    out += '<line x1="' + ml + '" y1="' + y400.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y400.toFixed(1) + '" stroke="#E0972E" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    out += '<text x="' + (W - mr - 2) + '" y="' + (y400 - 5).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8A5A12">Umbral UE: 400 miles/ml</text>';
+
+    /* Rechazo usina 500 */
+    if (chkRechazo.checked) {
+      var y500 = yPos(500);
+      out += '<line x1="' + ml + '" y1="' + y500.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y500.toFixed(1) + '" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="3 3"/>';
+      out += '<text x="' + (W - mr - 2) + '" y="' + (y500 - 5).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8E2B1C">Rechazo usina: 500</text>';
+    }
+
+    var pts = serie.map(function (d, i) { return xPos(i).toFixed(1) + "," + yPos(d.rcs).toFixed(1); }).join(" ");
+    out += '<polyline points="' + pts + '" fill="none" stroke="#4A82C6" stroke-width="2.2"/>';
+
+    serie.forEach(function (d, i) {
+      if (d.rcs > 400) {
+        out += '<circle cx="' + xPos(i).toFixed(1) + '" cy="' + yPos(d.rcs).toFixed(1) + '" r="3.4" fill="#C2412D"/>';
+      }
+    });
+
+    if (primer) {
+      var idxP = serie.indexOf(primer);
+      var px = xPos(idxP), py = yPos(primer.rcs);
+      out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6" fill="none" stroke="#C2412D" stroke-width="1.8"/>';
+      out += '<text x="' + Math.min(W - mr - 60, Math.max(ml + 50, px)).toFixed(1) + '" y="' + Math.max(mt + 12, py - 10).toFixed(1) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8E2B1C">' + primer.fecha + ' (' + Math.round(primer.rcs) + ')</text>';
+    }
+
+    var step = Math.max(1, Math.floor(serie.length / 6));
+    for (var i = 0; i < serie.length; i += step) {
+      out += '<text x="' + xPos(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">' + serie[i].fecha + '</text>';
+    }
+
+    svg.innerHTML = out;
+    capEl.innerHTML = vista === "mensual"
+      ? "<b>Vista mensual:</b> promedio de RCS por mes (media global " + Math.round(promRcs) + " miles/ml). Mirá en qué mes recién supera 400 y pasá a la vista diaria."
+      : "<b>Vista diaria (mar–jul 2024):</b> valor diario real del tanque. Compará la primera fecha que supera 400 contra el cierre mensual.";
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      vista = t.getAttribute("data-vista");
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      draw();
+    });
+  });
+  chkRechazo.addEventListener("change", draw);
+
+  /* Intenta cargar en vivo desde CuencaDatos; si falla, usa los datos reales ya embebidos */
+  fetch("https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/tanque_diario.csv")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) {
+      var lines = txt.trim().split(/\r?\n/).slice(1);
+      var rows = lines.map(function (ln) {
+        var c = ln.split(",");
+        return { fecha: c[0], litros: +c[1], rcs: +c[2], ufc: +c[3], temp: +c[4] };
+      }).filter(function (r) { return r.fecha && !isNaN(r.rcs); });
+
+      var byM = {};
+      rows.forEach(function (r) {
+        var ym = r.fecha.slice(0, 7);
+        if (!byM[ym]) byM[ym] = { n: 0, litros: 0, rcs: 0, ufc: 0, temp: 0 };
+        byM[ym].n += 1; byM[ym].litros += r.litros; byM[ym].rcs += r.rcs; byM[ym].ufc += r.ufc; byM[ym].temp += r.temp;
+      });
+      datosMensual = Object.keys(byM).sort().map(function (ym) {
+        var b = byM[ym];
+        return { fecha: ym, litros: b.litros / b.n, rcs: b.rcs / b.n, ufc: b.ufc / b.n, temp: b.temp / b.n };
+      });
+      datosDiaria = rows.filter(function (r) { return r.fecha >= "2024-03-15" && r.fecha <= "2024-07-15"; });
+      fuenteEl.textContent = "Fuente en vivo: tambo/tanque_diario.csv (" + rows.length + " días)";
+      draw();
+    })
+    .catch(function () {
+      fuenteEl.textContent = "Fuente: tambo/tanque_diario.csv (CuencaDatos)";
+      draw();
+    });
+
+  draw();
+})();
+</script>
+
+</body>
+</html>

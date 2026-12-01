@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 5 — Ciclo de vida del proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 5</span>
+    <h1>Ciclo de vida del proyecto</h1>
+    <p class="lede">Un proyecto de datos no empieza abriendo Python: empieza entendiendo qué decisión quiere tomar el cliente, acordando qué entra y qué queda afuera, y definiendo cómo medir si salió bien.</p>
+    <div class="hero-meta">
+      <span class="dominio">Agro · Establecimiento Los Talas</span>
+      <span class="semanas">Semanas 17–23</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Metodologías de trabajo</p>
+    <h2>CRISP-DM, TDSP y OSEMN</h2>
+    <p class="section-lede">Improvisar un análisis suele terminar en gráficos prolijos que nadie usa. Las metodologías de ciclo de vida ordenan el proyecto desde la pregunta de negocio hasta la puesta en marcha, con idas y vueltas explícitas.</p>
+
+    <div class="teoria">
+      <p><b>CRISP-DM</b> (<i>Cross-Industry Standard Process for Data Mining</i>) divide el trabajo en seis fases conectadas. No es una línea rígida de una sola dirección: cada hallazgo en los datos puede obligar a volver atrás y revisar el entendimiento del problema.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Ciclo de vida CRISP-DM · seis fases e iteraciones</span>
+        <svg viewBox="0 0 740 318" role="img" aria-label="Diagrama circular de CRISP-DM con seis fases: entendimiento del negocio, entendimiento de datos, preparación, modelado, evaluación y despliegue, con flechas bidireccionales de iteración">
+          <defs>
+            <marker id="arr-crisp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+            <marker id="arr-crisp-back" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M9,2 L2,5 L9,8 z" fill="#E0972E"/>
+            </marker>
+          </defs>
+
+          <!-- Anillo circular guía -->
+          <circle cx="370" cy="158" r="126" fill="none" stroke="rgba(74,130,198,0.22)" stroke-width="2" stroke-dasharray="6 5"/>
+
+          <!-- Centro: Datos y criterio -->
+          <circle cx="370" cy="158" r="56" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.6"/>
+          <text x="370" y="152" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Datos +</text>
+          <text x="370" y="170" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Negocio</text>
+
+          <!-- 1. Entendimiento del negocio (arriba izq) -->
+          <rect x="136" y="16" width="194" height="58" rx="11" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.6"/>
+          <text x="233" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">1 · ENTENDIMIENTO</text>
+          <text x="233" y="57" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Del negocio</text>
+
+          <!-- 2. Entendimiento de los datos (arriba der) -->
+          <rect x="410" y="16" width="194" height="58" rx="11" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.6"/>
+          <text x="507" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">2 · ENTENDIMIENTO</text>
+          <text x="507" y="57" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">De los datos</text>
+
+          <!-- 3. Preparación (medio der) -->
+          <rect x="526" y="129" width="194" height="58" rx="11" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.6"/>
+          <text x="623" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">3 · PREPARACIÓN</text>
+          <text x="623" y="170" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Limpieza e integración</text>
+
+          <!-- 4. Modelado (abajo der) -->
+          <rect x="410" y="242" width="194" height="58" rx="11" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.6"/>
+          <text x="507" y="263" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">4 · MODELADO</text>
+          <text x="507" y="283" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Análisis o modelo</text>
+
+          <!-- 5. Evaluación (abajo izq) -->
+          <rect x="136" y="242" width="194" height="58" rx="11" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.6"/>
+          <text x="233" y="263" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">5 · EVALUACIÓN</text>
+          <text x="233" y="283" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Criterios de éxito</text>
+
+          <!-- 6. Despliegue (medio izq) -->
+          <rect x="20" y="129" width="194" height="58" rx="11" fill="#E3DFD6" stroke="rgba(22,26,34,0.34)" stroke-width="1.5"/>
+          <text x="117" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#4A4F5C">6 · DESPLIEGUE</text>
+          <text x="117" y="170" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Entrega y uso real</text>
+
+          <!-- Flechas bidireccionales clave -->
+          <line x1="336" y1="45" x2="404" y2="45" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-crisp)" marker-start="url(#arr-crisp-back)"/>
+          <path d="M 578 74 L 602 123" fill="none" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-crisp)"/>
+          <path d="M 602 193 L 578 236" fill="none" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-crisp)" marker-start="url(#arr-crisp-back)"/>
+          <line x1="404" y1="271" x2="336" y2="271" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-crisp)"/>
+          <path d="M 162 242 L 138 193" fill="none" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-crisp)"/>
+          <line x1="233" y1="242" x2="233" y2="80" stroke="#E0972E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-crisp)"/>
+        </svg>
+        <figcaption class="figura-pie">Las flechas dobles marcan vueltas normales: entre entender el negocio y explorar los datos, entre preparar y modelar, y desde la evaluación hacia el objetivo inicial antes de entregar.</figcaption>
+      </figure>
+
+      <p>Además de CRISP-DM existen otras dos formas muy usadas de organizar el trabajo:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta acento">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">CRISP-DM</h3><span class="pill">estándar</span></div>
+          <p>6 fases centradas en el negocio y la evaluación previa al despliegue. Ideal para proyectos con cliente claro y reglas explícitas.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">TDSP</h3><span class="pill verde">equipos ágiles</span></div>
+          <p><i>Team Data Science Process</i> (Microsoft): suma roles definidos, estructura de carpetas compartida e iteraciones cortas enfocadas en entrega continua.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">OSEMN</h3><span class="pill amber">flujo técnico</span></div>
+          <p><i>Obtain · Scrub · Explore · Model · iNterpret</i>: resume los cinco pasos prácticos de quien trabaja directo con código sobre tablas.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Abrí <code>agro/campanas.csv</code> (150 filas, 6 campañas de 2019/20 a 2024/25) y <code>agro/lotes.csv</code> (25 lotes, 1.520,7 ha) de Establecimiento Los Talas.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿En qué fase de CRISP-DM frenarías si al explorar los datos descubrís valores extremos o campañas anómalas que nadie había mencionado en la reunión inicial?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>CRISP-DM ordena un proyecto en seis fases iterativas: negocio, datos, preparación, modelado, evaluación y despliegue.</li>
+        <li>TDSP aporta organización ágil en equipo; OSEMN describe el flujo práctico técnico sobre los datos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Relevamiento</p>
+    <h2>Entrevistas y <i>user stories</i></h2>
+    <p class="section-lede">Antes de tocar un archivo hay que traducir pedidos generales («quiero saber cómo rindieron los lotes») en requerimientos verificables.</p>
+
+    <div class="teoria">
+      <p>En la fase de entendimiento del negocio, una herramienta simple para evitar malentendidos son las <b><i>user stories</i></b> (historias de usuario): una oración corta con tres partes fijas:</p>
+
+      <div class="definicion">
+        <span class="termino">Plantilla de <i>user story</i> para datos</span>
+        <p>«Como <b>[rol que decide]</b>, quiero <b>[dato, cruce o indicador]</b>, para <b>[objetivo o acción concreta]</b>.»</p>
+      </div>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Pedido vago</span><span>imposible de validar</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Haceme un análisis de las campañas de Los Talas y decime qué pasó con los rindes.»</p>
+          <p>No aclara para quién es, qué cultivo interesa, cómo tratar campañas secas o lotes con granizo, ni cómo saber si el trabajo está terminado.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>User story verificable</span><span>decisión clara</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Como encargado agrícola de Los Talas, quiero comparar el rinde de maíz según lluvia y fertilización en campañas normales, para ajustar la dosis de nitrógeno.»</p>
+          <p>Define quién decide, qué variables cruzar y qué acción depende del resultado.</p>
+        </div>
+      </div>
+
+      <p>Durante una entrevista de relevamiento conviene cerrar tres frentes antes de escribir código o pasarle el pedido al agente:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Excepciones</h3><span class="pill amber">anomalías</span></div>
+          <p>¿Hay eventos climáticos, lotes siniestrados o registros en cero que deban marcarse o separarse?</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Versiones</h3><span class="pill">crudo vs limpio</span></div>
+          <p>¿Qué errores trae el archivo original (por ejemplo, un rinde cargado como <code>0</code>) y quién aprueba la regla de limpieza?</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Entrega</h3><span class="pill verde">formato</span></div>
+          <p>¿El usuario necesita una tabla resumen, un gráfico comparativo o un chequeo repetible en cada cosecha?</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Revisá la columna <code>observaciones</code> de <code>agro/campanas.csv</code> (donde aparecen 2 lotes marcados con <code>granizo</code>) y la versión <code>crudo/agro/campanas.csv</code> (donde hay un registro con <code>rinde_kg_ha == 0</code>).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué una <i>user story</i> tiene que nombrar al rol que decide y la acción esperada antes de abrir el archivo de datos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Una <i>user story</i> conecta rol, dato necesario y decisión («Como…, quiero…, para…»).</li>
+        <li>Relevar excepciones de dominio (granizo, sequía, ceros de carga) evita limpiar datos a ciegas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Alcance y criterios</p>
+    <h2>Acuerdos, especificación y criterios de éxito</h2>
+    <p class="section-lede">Negociar el alcance es poner por escrito qué entra en esta etapa, qué queda afuera y qué chequeos tienen que dar verde para considerar terminado el proyecto.</p>
+
+    <div class="teoria">
+      <p>Cuando trabajás con un agente de IA, la negociación de alcance se traduce directo en tu <b>especificación</b> y tus <b>evaluaciones</b>: cada acuerdo de negocio se convierte en una regla y un chequeo verificable.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">De los acuerdos con el cliente a los chequeos del agente</span>
+        <svg viewBox="0 0 740 132" role="img" aria-label="Flujo en tres pasos desde acuerdos de alcance del negocio hacia especificación explícita para el agente y chequeos medibles de aceptación">
+          <defs>
+            <marker id="arr-u5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+          </defs>
+          <rect x="14" y="18" width="214" height="96" rx="12" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.5"/>
+          <text x="30" y="42" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">1 · ACUERDO DE NEGOCIO</text>
+          <text x="30" y="64" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Alcance y límites</text>
+          <text x="30" y="84" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">Qué cultivos, campañas,</text>
+          <text x="30" y="100" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">excepciones y entrega.</text>
+
+          <line x1="228" y1="66" x2="258" y2="66" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-u5)"/>
+
+          <rect x="264" y="18" width="214" height="96" rx="12" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="280" y="42" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">2 · ESPECIFICACIÓN</text>
+          <text x="280" y="64" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Reglas explícitas</text>
+          <text x="280" y="84" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">Filtros, unidades, cruces</text>
+          <text x="280" y="100" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">y qué no asumir solo.</text>
+
+          <line x1="478" y1="66" x2="508" y2="66" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-u5)"/>
+
+          <rect x="514" y="18" width="212" height="96" rx="12" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="530" y="42" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">3 · CRITERIO DE ÉXITO</text>
+          <text x="530" y="64" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Chequeos medibles</text>
+          <text x="530" y="84" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">Asserts, conteo de filas</text>
+          <text x="530" y="100" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">y meta del cliente.</text>
+        </svg>
+        <figcaption class="figura-pie">Cada regla que dejás afuera de la especificación queda librada al criterio del agente o del analista que la ejecute.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Auditor de especificación y alcance</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);">Prendé o dejá <b>sin especificar</b> cada regla de alcance para analizar los rindes de un establecimiento agrícola de prueba («Campo Santa Rosa», 6 campañas). Mirá cuántas ambigüedades quedan abiertas para el agente.</p>
+        <div id="spec-controles" class="spec-grid" role="group" aria-label="Reglas de la especificación"></div>
+        <div id="spec-estado" class="spec-estado" aria-live="polite"></div>
+        <div id="spec-salida" class="spec-salida" aria-live="polite"></div>
+        <p class="demo-caption" id="spec-caption"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Escribí la especificación para analizar las campañas de maíz de <code>agro/campanas.csv</code> en Los Talas y revisá qué ocurre cuando faltan definiciones de alcance.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si la especificación no dijera qué hacer con la campaña de sequía?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El alcance define qué está incluido, qué está excluido y cómo se tratan los casos especiales.</li>
+        <li>Un criterio de éxito medible transforma un acuerdo verbal en una verificación automática reproducible.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Trabajo en equipo</p>
+    <h2>Roles del equipo de datos</h2>
+    <p class="section-lede">Llevar un proyecto desde la fuente cruda hasta una decisión en producción combina cuatro responsabilidades distintas, incluso cuando en una pyme las cubran pocas personas.</p>
+
+    <div class="teoria">
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Ingeniero de datos</h3><span class="pill amber">tuberías</span></div>
+          <p><b>Foco:</b> ingesta, limpieza reproducible, almacenamiento y calidad automática.</p>
+          <p><b>Entrega:</b> tablas integradas y confiables (por ejemplo, validar que no entre un <code>rinde == 0</code> al repositorio limpio).</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Analista de datos</h3><span class="pill">negocio y BI</span></div>
+          <p><b>Foco:</b> relevar requerimientos, definir KPIs, explorar tendencias y armar tableros claros.</p>
+          <p><b>Entrega:</b> diagnósticos y reportes accionables para quienes toman decisiones operativas y tácticas.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Científico de datos</h3><span class="pill verde">modelos</span></div>
+          <p><b>Foco:</b> formular hipótesis, diseñar experimentos y entrenar modelos predictivos o estadísticos.</p>
+          <p><b>Entrega:</b> modelos validados con métricas ligadas al negocio y análisis de sensibilidad.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">ML Engineer</h3><span class="pill neutro">producción</span></div>
+          <p><b>Foco:</b> llevar el modelo del notebook a un servicio estable, rápido y monitoreado.</p>
+          <p><b>Entrega:</b> APIs o procesos automáticos, alertas si los datos cambian y control de versiones.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Tomá cuatro tareas del proyecto de Los Talas: (1) detectar ceros y duplicados en el crudo, (2) armar el resumen de rinde por tipo de suelo, (3) estimar cuánto cambia el rinde por milímetro de lluvia, (4) automatizar la carga después de cada cosecha.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué problema aparece si un equipo tiene científico y analista de datos, pero nadie se ocupa de las tareas de ingeniería de datos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Ingeniero (datos limpios y pipelines), Analista (KPIs y tableros), Científico (experimentos y modelos) y ML Engineer (producción y monitoreo).</li>
+        <li>Aunque en organizaciones chicas una persona cumpla varios roles, todas las responsabilidades siguen existiendo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Escribir especificación y chequeos de aceptación</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Especificación — Proyecto Establecimiento Los Talas (agro/campanas.csv + agro/lotes.csv):
+- Objetivo: comparar el rinde promedio de maíz (kg/ha) por tipo de suelo y campaña para planificación de siembra.
+- Alcance incluido: cultivo == "maiz".
+- Reglas de excepciones:
+  1) Separar la campaña 2022/23 (sequía) en una fila aparte; no promediarla con campañas normales sin aclararlo.
+  2) Marcar las filas con observaciones == "granizo" y reportar el promedio con y sin granizo.
+- Criterio de éxito: devolver tabla con n de lotes, rinde promedio y verificación de que no haya rinde_kg_ha <= 0 ni lotes faltantes respecto de lotes.csv.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Separó exactamente el cultivo <code>maiz</code> sin mezclar soja ni trigo?</li>
+            <li>¿Reportó el resultado separando <code>2022/23</code> y los lotes con <code>granizo</code> según lo acordado?</li>
+            <li>¿Escribió chequeos verificables (<i>asserts</i> de n = 25 lotes por campaña y sin ceros) antes de dar por bueno el resumen?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Documento de relevamiento y alcance</h2>
+      <p>Para tu propio negocio armá un documento breve de relevamiento y alcance con cuatro partes: <b>(1)</b> quién decide y 2 a 3 <i>user stories</i>; <b>(2)</b> qué fuentes y columnas entran y cuáles quedan afuera; <b>(3)</b> reglas explícitas para valores faltantes, ceros o campañas/períodos atípicos; <b>(4)</b> criterios de éxito medibles para aceptar o rechazar el trabajo del agente.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook auditás las diferencias entre <code>crudo/agro/campanas.csv</code> y <code>limpio/agro/campanas.csv</code>, cruzás lotes con campañas y verificás cómo cambian los resultados según lo que diga la especificación.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u5/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u5.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u5.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+  .spec-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 14px;border-radius:10px;border:1px solid var(--line-strong);
+    background:var(--paper);cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+    transition:all .15s ease;
+  }
+  .spec-btn.on{background:var(--sage-soft);border-color:var(--sage);}
+  .spec-btn.off{background:var(--rojo-soft);border-color:rgba(194,65,45,0.45);}
+  .spec-btn .sb-tit{display:block;font-weight:600;font-size:14px;}
+  .spec-btn .sb-sub{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+  .spec-estado{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    padding:11px 14px;border-radius:10px;background:var(--paper-2);font-size:14px;margin-bottom:12px;
+  }
+  .spec-salida{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .spec-run{border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;background:#fff;}
+  .spec-run .sr-cab{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft);margin-bottom:4px;}
+  .spec-run .sr-val{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;color:var(--ink);}
+  .spec-run .sr-det{font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.45;}
+  @media (max-width:760px){
+    .spec-grid,.spec-salida{grid-template-columns:1fr;}
+  }
+</style>
+
+<script>
+(function () {
+  /* Datos ilustrativos ("Campo Santa Rosa") para demostrar ambigüedad de especificación sin spoilear campanas.csv */
+  var CAMPAÑAS_EJ = [
+    { camp: "2020", cult: "maiz", rinde: 9600, sequia: false, evento: false },
+    { camp: "2021", cult: "maiz", rinde: 4100, sequia: false, evento: true },
+    { camp: "2022", cult: "maiz", rinde: 9900, sequia: false, evento: false },
+    { camp: "2023", cult: "maiz", rinde: 4800, sequia: true,  evento: false },
+    { camp: "2024", cult: "maiz", rinde: 9700, sequia: false, evento: false },
+    { camp: "2024", cult: "soja", rinde: 3700, sequia: false, evento: false },
+    { camp: "2024", cult: "trigo", rinde: 3500, sequia: false, evento: false }
+  ];
+
+  var REGLAS = [
+    { key: "cultivo", tit: "Cultivo objetivo", sub: "Fijar solo maíz (vs todos los cultivos)" },
+    { key: "sequia",  tit: "Año seco (2023)", sub: "Definir si se separa o se incluye" },
+    { key: "evento",  tit: "Lote con siniestro (2021)", sub: "Definir si se excluye del promedio" },
+    { key: "check",   tit: "Criterio de éxito", sub: "Exigir n esperado y tabla sin ceros" }
+  ];
+
+  var estado = { cultivo: true, sequia: false, evento: false, check: true };
+  var cont = document.getElementById("spec-controles");
+  var estEl = document.getElementById("spec-estado");
+  var salEl = document.getElementById("spec-salida");
+  var capEl = document.getElementById("spec-caption");
+
+  function prom(rows) {
+    if (!rows.length) return 0;
+    return Math.round(rows.reduce(function (s, r) { return s + r.rinde; }, 0) / rows.length);
+  }
+
+  function render() {
+    var faltan = REGLAS.filter(function (r) { return !estado[r.key]; }).length;
+    estEl.innerHTML = (faltan === 0
+      ? '<span class="pill verde">0 ambigüedades · especificación cerrada</span>'
+      : '<span class="pill rojo">' + faltan + (faltan === 1 ? ' regla abierta' : ' reglas abiertas') + '</span>') +
+      '<span>Cuando una regla falta, dos corridas del agente pueden tomar decisiones distintas y ambas parecer válidas.</span>';
+
+    /* Interpretación A: incluye todo lo no fijado; Interpretación B: filtra todo lo ambiguo */
+    var rowsA = CAMPAÑAS_EJ.filter(function (r) {
+      if (estado.cultivo && r.cult !== "maiz") return false;
+      return true;
+    });
+    var rowsB = CAMPAÑAS_EJ.filter(function (r) {
+      if (r.cult !== "maiz") return false;
+      if (!estado.sequia && r.sequia) return false;
+      if (!estado.evento && r.evento) return false;
+      if (estado.sequia && r.sequia) return false;
+      if (estado.evento && r.evento) return false;
+      return true;
+    });
+
+    /* Si sequia y evento están definidos, A y B siguen el mismo filtro */
+    if (estado.cultivo && estado.sequia && estado.evento) {
+      rowsA = rowsB.slice();
+    }
+
+    var pA = prom(rowsA), pB = prom(rowsB);
+    var diff = Math.abs(pA - pB);
+
+    salEl.innerHTML =
+      '<div class="spec-run">' +
+        '<div class="sr-cab">Corrida A · criterio amplio</div>' +
+        '<div class="sr-val">' + pA.toLocaleString("es-AR") + ' kg/ha</div>' +
+        '<div class="sr-det">Usa ' + rowsA.length + ' registros' + (!estado.cultivo ? ' (mezcla soja y trigo)' : '') + (!estado.sequia ? ' · incluye año seco' : ' · año seco aparte') + '.</div>' +
+      '</div>' +
+      '<div class="spec-run">' +
+        '<div class="sr-cab">Corrida B · criterio estricto</div>' +
+        '<div class="sr-val">' + pB.toLocaleString("es-AR") + ' kg/ha</div>' +
+        '<div class="sr-det">Usa ' + rowsB.length + ' registros (solo maíz normal)' + (!estado.check ? ' · sin chequeo automático de n' : ' · con chequeo de n') + '.</div>' +
+      '</div>';
+
+    capEl.innerHTML = diff > 0
+      ? '<b>Brecha entre corridas: ' + diff.toLocaleString("es-AR") + ' kg/ha.</b> Sin cerrar esas reglas en la especificación, el agente puede devolverte cualquiera de los dos números.'
+      : (!estado.check
+          ? '<b>Mismo número, pero sin chequeo de éxito:</b> si mañana entra un cero en crudo o falta un lote, nadie lo detecta.'
+          : '<b>Ambas corridas coinciden exactamente</b> porque la especificación cerró cultivo, excepciones y verificación.');
+  }
+
+  REGLAS.forEach(function (r) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    function sync() {
+      var on = estado[r.key];
+      btn.className = "spec-btn " + (on ? "on" : "off");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.innerHTML =
+        '<div><span class="sb-tit">' + r.tit + '</span><span class="sb-sub">' + r.sub + '</span></div>' +
+        '<span class="pill ' + (on ? 'verde' : 'rojo') + '">' + (on ? 'Definida' : 'Sin definir') + '</span>';
+    }
+    btn.addEventListener("click", function () {
+      estado[r.key] = !estado[r.key];
+      sync();
+      render();
+    });
+    sync();
+    cont.appendChild(btn);
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

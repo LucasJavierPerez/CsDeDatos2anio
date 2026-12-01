@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 6 — Impacto estratégico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 6</span>
+    <h1>Impacto estratégico</h1>
+    <p class="lede">Los datos valen cuando cambian una decisión real y generan autonomía, ahorro o ventaja competitiva. El desafío es distinguir un caso con evidencia de una promesa vacía.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tambo · Agro · Industria</span>
+      <span class="semanas">Semanas 24–25</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Autonomía y competitividad</p>
+    <h2>De usar herramientas cerradas a decidir con datos propios</h2>
+    <p class="section-lede">Cuando una organización captura, limpia y entiende sus propios datos, deja de depender a ciegas de terceros y mejora su margen, calidad y capacidad de respuesta.</p>
+
+    <div class="teoria">
+      <p>La ciencia de datos es un factor de <b>desarrollo económico, competitividad y autonomía tecnológica</b>. No se trata solo de comprar software caro: una pyme agrícola, un tambo o una cooperativa ganan autonomía cuando pueden auditar sus propios costos, mermas y procesos sin quedar atados a cajas negras.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Dependencia tecnológica vs. autonomía basada en datos propios</span>
+        <svg viewBox="0 0 740 170" role="img" aria-label="Comparación entre dependencia de cajas negras externas y autonomía con datos propios auditables">
+          <!-- Izquierda: Dependencia -->
+          <rect x="14" y="16" width="342" height="138" rx="12" fill="#FBECE8" stroke="#C2412D" stroke-width="1.5"/>
+          <text x="30" y="40" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">COMPRADOR PASIVO (CAJA CERRADA)</text>
+          <text x="30" y="64" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Sin control ni trazabilidad</text>
+          <text x="30" y="88" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">• Los datos quedan encerrados en la nube del proveedor.</text>
+          <text x="30" y="108" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">• No sabés cómo calcula la alerta o el precio sugerido.</text>
+          <text x="30" y="128" font-family="Inter,sans-serif" font-size="12" fill="#8E2B1C">• Si cambiás de proveedor, perdés tu historia.</text>
+
+          <!-- Derecha: Autonomía -->
+          <rect x="384" y="16" width="342" height="138" rx="12" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="400" y="40" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">AUTONOMÍA TECNOLÓGICA</text>
+          <text x="400" y="64" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Datos propios, criterio propio</text>
+          <text x="400" y="88" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">• Tablas abiertas que se cruzan entre áreas.</text>
+          <text x="400" y="108" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">• Reglas y métricas auditables por tu equipo.</text>
+          <text x="400" y="128" font-family="Inter,sans-serif" font-size="12" fill="#255A3B">• Ventaja competitiva sostenida en tu dominio.</text>
+        </svg>
+        <figcaption class="figura-pie">La soberanía sobre los propios datos permite elegir herramientas, contrastar recomendaciones y capturar el valor en la región.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Listá qué registros propios ya generan los tres eslabones de la cuenca (<code>agro/campanas.csv</code>, <code>tambo/tanque_diario.csv</code> y <code>planta/recepcion_leche.csv</code>).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué una pyme gana autonomía cuando puede cruzar sus propias planillas en vez de depender de un informe cerrado que solo entrega un proveedor?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>La ciencia de datos aporta competitividad cuando mejora decisiones concretas y reduce mermas o costos.</li>
+        <li>Tener datos propios ordenados y reglas auditables da autonomía frente a proveedores y cajas negras.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Cadena productiva</p>
+    <h2>Cómo un evento cruza Agro → Tambo → Planta</h2>
+    <p class="section-lede">Ningún eslabón trabaja aislado: lo que pasa con el clima en el campo o con la sanidad en el tambo termina apareciendo en la recepción de la industria.</p>
+
+    <div class="teoria">
+      <p>Cuando integrás las tablas de la cuenca podés medir el impacto de punta a punta: tanto la <b>sequía 2022/23</b> como el <b>brote sanitario de 2024</b> dejaron huellas medibles en más de un establecimiento.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Cadena de valor conectada · CuencaDatos</span>
+        <svg viewBox="0 0 740 162" role="img" aria-label="Cadena Agro a Tambo a Planta mostrando impacto de la sequía 2022/23 y del brote sanitario 2024 en CuencaDatos">
+          <defs>
+            <marker id="arr-u6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+          </defs>
+
+          <!-- Agro -->
+          <rect x="14" y="18" width="212" height="126" rx="12" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="30" y="40" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">1 · AGRO · LOS TALAS</text>
+          <text x="30" y="62" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Sequía 2022/23</text>
+          <text x="30" y="84" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Lluvia media: 176,3 mm</text>
+          <text x="30" y="102" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Maíz cae a 5.415 kg/ha</text>
+          <text x="30" y="124" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F6B47">campanas.csv</text>
+
+          <line x1="226" y1="81" x2="258" y2="81" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-u6)"/>
+
+          <!-- Tambo -->
+          <rect x="264" y="18" width="212" height="126" rx="12" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="280" y="40" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">2 · TAMBO · EL OMBÚ</text>
+          <text x="280" y="62" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Menos litros y brote</text>
+          <text x="280" y="84" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Verano 22/23: 4.152 L/día</text>
+          <text x="280" y="102" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Brote 2024: 70 días &gt; 500</text>
+          <text x="280" y="124" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8A5A12">tanque_diario.csv</text>
+
+          <line x1="476" y1="81" x2="508" y2="81" stroke="#2F5F95" stroke-width="2" marker-end="url(#arr-u6)"/>
+
+          <!-- Planta -->
+          <rect x="514" y="18" width="212" height="126" rx="12" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.5"/>
+          <text x="530" y="40" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">3 · PLANTA · ARROYO</text>
+          <text x="530" y="62" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Recepción y rechazos</text>
+          <text x="530" y="84" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">80 rechazos en 13.152 ent.</text>
+          <text x="530" y="102" font-family="Inter,sans-serif" font-size="12" fill="#8E2B1C">70 de T07 (350.716 L)</text>
+          <text x="530" y="124" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F5F95">recepcion_leche.csv</text>
+        </svg>
+        <figcaption class="figura-pie">Cruzar datos entre proveedores y planta convierte pérdidas aisladas en un mapa de riesgo de toda la cadena.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Compará en el notebook la serie de remisión diaria de <code>tambo/tanque_diario.csv</code> durante el verano 2022/23 con los veranos siguientes, y sumá los litros rechazados en <code>planta/recepcion_leche.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si la planta láctea analizara sus rechazos sin cruzarlos nunca con la evolución de los tambos remitentes y las campañas forrajeras?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Las cadenas productivas están acopladas: el impacto climático o sanitario viaja del campo al tambo y del tambo a la industria.</li>
+        <li>Integrar indicadores entre eslabones permite anticipar faltantes de materia prima y pérdidas económicas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Casos regionales</p>
+    <h2>Argentina y Latinoamérica: qué dato, qué decisión</h2>
+    <p class="section-lede">Más allá de los ejemplos globales, en la región hay usos concretos de datos donde el impacto se mide en kilos, litros, horas o mora evitada.</p>
+
+    <div class="teoria">
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Agro y lechería (Cono Sur)</h3><span class="pill verde">producción</span></div>
+          <p><b>Dato:</b> mapas de rinde por ambiente, imágenes satelitales y collares de rumia.</p>
+          <p><b>Decisión que cambia:</b> dosificar fertilizante por zona del lote y apartar vacas antes de que suba el RCS del tanque.</p>
+          <div class="mini-muestra">Métrica: kg/ha por kg de N · litros salvados</div>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Industria y logística (Mercosur)</h3><span class="pill">operación</span></div>
+          <p><b>Dato:</b> sensores de vibración en línea, paradas por turno y GPS de reparto.</p>
+          <p><b>Decisión que cambia:</b> intervenir una máquina antes de que rompa en pleno turno y reordenar rutas con menor recorrido vacío.</p>
+          <div class="mini-muestra">Métrica: horas de parada evitadas · % entregas a tiempo</div>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Fintech y scoring (Latam)</h3><span class="pill amber">inclusión</span></div>
+          <p><b>Dato:</b> historial de cobros QR, facturación electrónica y regularidad de ingresos en comercios sin historial bancario.</p>
+          <p><b>Decisión que cambia:</b> otorgar capital de trabajo a comercios chicos sin exigir garantías tradicionales.</p>
+          <div class="mini-muestra">Métrica: tasa de aprobación sin subir la mora</div>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Salud y retail (Argentina / Latam)</h3><span class="pill neutro">servicio</span></div>
+          <p><b>Dato:</b> turnos históricos, demanda estacional por sucursal y stock diario.</p>
+          <p><b>Decisión que cambia:</b> sobredimensionar recordatorios en horarios de alto ausentismo o reponer insumos críticos antes del quiebre.</p>
+          <div class="mini-muestra">Métrica: caída de ausentismo · días sin quiebre de stock</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Elegí uno de los cuatro sectores anteriores e identificá la tríada mínima: fuente de datos, decisión operativa y métrica con la que se prueba el resultado.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué un modelo muy preciso no genera impacto estratégico si nadie en la organización tiene autoridad o proceso para cambiar la decisión?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Todo caso regional de impacto real une tres piezas: dato disponible, decisión que cambia y métrica verificable.</li>
+        <li>Sin cambio en la decisión cotidiana, el análisis queda en un informe más sin retorno económico ni operativo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Criterio crítico</p>
+    <h2>Cómo distinguir impacto real de una promesa vacía</h2>
+    <p class="section-lede">No todo lo que lleva la etiqueta «IA» o «Big Data» produce valor. Cuatro preguntas rápidas separan evidencia verificable de humo comercial.</p>
+
+    <div class="teoria">
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Promesa vacía / humo</span><span>sin evidencia</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Nuestra plataforma con IA de última generación optimiza el 30 % de tu empresa en semanas.»</p>
+          <p>No dice contra qué línea base compara, qué métrica real mejora, qué datos exige ni cuánto cuesta operarla y mantenerla.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Caso verificable</span><span>cuatro pruebas</span></div>
+          <p style="color:var(--ink);font-weight:500;">«Con alerta diaria en el tanque, se detectan desvíos antes de superar 500 miles/ml y se evita perder entregas.»</p>
+          <p>Tiene <b>línea base</b> (rechazos previos), <b>métrica de negocio</b> (litros y pesos), <b>atribución clara</b> y <b>costo conocido</b>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Matriz Impacto vs. Factibilidad + Test Anti-Humo</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Elegí una iniciativa o ajustá sus puntajes y chequeos anti-humo para ver en qué cuadrante cae.</p>
+        <div id="imp-presets" class="btn-row" style="margin-bottom:14px;"></div>
+        <div class="imp-layout">
+          <div>
+            <div class="imp-sliders">
+              <label class="imp-ctrl"><span>Impacto en el negocio: <b id="v-imp">8</b>/10</span><input id="sl-imp" type="range" min="1" max="10" value="8"></label>
+              <label class="imp-ctrl"><span>Factibilidad (datos y costo): <b id="v-fac">8</b>/10</span><input id="sl-fac" type="range" min="1" max="10" value="8"></label>
+            </div>
+            <div id="imp-checks" class="imp-checks"></div>
+            <div id="imp-diag" class="imp-diag" aria-live="polite"></div>
+          </div>
+          <svg id="imp-svg" viewBox="0 0 320 260" role="img" aria-label="Matriz de cuatro cuadrantes: victorias rápidas, apuestas estratégicas, mejoras menores y evitar"></svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Probá en la matriz qué pasa con una iniciativa de alto impacto prometido cuando falla dos o más puntos del test anti-humo (sin línea base ni costo claro).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si una empresa priorizara proyectos solo por lo llamativo de la tecnología en vez de validar primero la disponibilidad de datos y la línea base?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Test anti-humo en cuatro preguntas: ¿hay línea base?, ¿métrica de negocio?, ¿atribución clara?, ¿costo realista?</li>
+        <li>La matriz Impacto × Factibilidad ordena por dónde empezar: victorias rápidas primero, promesas sin datos afuera.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Investigar casos regionales y auditar la evidencia</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Buscá 2 casos reales de ciencia de datos aplicados en Argentina o Latinoamérica en el sector [tu sector o agro/industria/fintech].
+Para cada caso devolvé una ficha de 4 puntos:
+1) Fuente verificable (nombre de organización, año y enlace o publicación).
+2) Dato de entrada y decisión operativa que cambió.
+3) Línea base anterior vs resultado medido (con unidad).
+4) Qué falta saber o qué parte parece marketing sin evidencia.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Citó casos reales con fuentes comprobables en vez de inventar porcentajes redondos?</li>
+            <li>¿Distinguió entre una mejora medida contra línea base y una afirmación publicitaria sin respaldo?</li>
+            <li>¿Aclaró qué costo o requisito de datos exigió implementar el proyecto?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Caso de impacto en tu negocio</h2>
+      <p>Elegí un problema concreto de tu dominio y formulá un caso de impacto defendible: <b>(1)</b> decisión actual y su costo o pérdida (línea base); <b>(2)</b> qué dato propio usarías y si ya existe; <b>(3)</b> qué métrica de negocio cambiaría; <b>(4)</b> pasalo por los cuatro puntos del test anti-humo.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook conectás los tres eslabones de CuencaDatos —sequía 2022/23 en <code>agro/campanas.csv</code>, remisión en <code>tambo/tanque_diario.csv</code> y rechazos en <code>planta/recepcion_leche.csv</code>— para cuantificar su impacto en litros y calidad.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u6/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u6.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u6.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .imp-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px;align-items:start;}
+  .imp-sliders{display:grid;gap:10px;margin-bottom:12px;}
+  .imp-ctrl{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--ink-soft);background:var(--paper);padding:9px 12px;border-radius:10px;border:1px solid var(--line);}
+  .imp-ctrl b{color:var(--ink);font-family:'JetBrains Mono',monospace;}
+  .imp-ctrl input[type=range]{width:100%;accent-color:var(--acento);}
+  .imp-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+  .imp-chk{display:flex;align-items:center;gap:7px;font-size:13px;background:var(--paper-2);padding:7px 10px;border-radius:8px;cursor:pointer;}
+  .imp-diag{padding:12px 14px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;font-size:13.5px;line-height:1.48;}
+  @media (max-width:760px){
+    .imp-layout,.imp-checks{grid-template-columns:1fr;}
+  }
+</style>
+
+<script>
+(function () {
+  var PRESETS = [
+    { nom: "Alerta diaria RCS en tanque", imp: 9, fac: 9, chk: [true, true, true, true] },
+    { nom: "Sensor vibración ENV-2",       imp: 9, fac: 7, chk: [true, true, true, true] },
+    { nom: "«IA mágica» sin datos limpios", imp: 8, fac: 2, chk: [false, false, true, false] },
+    { nom: "Reporte cosmético semanal",    imp: 3, fac: 8, chk: [true, false, false, true] }
+  ];
+  var CHKS = [
+    "Tiene línea base medida",
+    "Define métrica de negocio",
+    "Asigna decisión y dueño",
+    "Incluye costo real"
+  ];
+  var chkVals = [true, true, true, true];
+  var slImp = document.getElementById("sl-imp");
+  var slFac = document.getElementById("sl-fac");
+  var vImp = document.getElementById("v-imp");
+  var vFac = document.getElementById("v-fac");
+  var presetsEl = document.getElementById("imp-presets");
+  var checksEl = document.getElementById("imp-checks");
+  var diagEl = document.getElementById("imp-diag");
+  var svg = document.getElementById("imp-svg");
+
+  function render() {
+    var imp = parseInt(slImp.value, 10);
+    var fac = parseInt(slFac.value, 10);
+    vImp.textContent = imp;
+    vFac.textContent = fac;
+    var okCount = chkVals.filter(Boolean).length;
+
+    var cuad, pillCls, consejo;
+    if (okCount < 3) {
+      cuad = "Alerta de humo (" + okCount + "/4 pruebas)";
+      pillCls = "rojo";
+      consejo = "Antes de invertir, definí línea base, métrica de negocio, quién decide y el costo completo.";
+    } else if (imp >= 6 && fac >= 6) {
+      cuad = "Victoria rápida";
+      pillCls = "verde";
+      consejo = "Alto impacto y datos disponibles: arrancá por acá con una prueba corta y medible.";
+    } else if (imp >= 6 && fac < 6) {
+      cuad = "Apuesta estratégica";
+      pillCls = "amber";
+      consejo = "Vale la pena, pero primero resolvé captura y calidad de datos antes de prometer resultados.";
+    } else if (imp < 6 && fac >= 6) {
+      cuad = "Mejora menor";
+      pillCls = "neutro";
+      consejo = "Fácil de hacer, pero mueve poco la aguja del negocio: hacelo solo si no frena lo prioritario.";
+    } else {
+      cuad = "Evitar por ahora";
+      pillCls = "rojo";
+      consejo = "Poco impacto y alta dificultad: descartalo y concentrá recursos en un problema real.";
+    }
+
+    diagEl.innerHTML =
+      '<div style="margin-bottom:6px;"><span class="pill ' + pillCls + '">' + cuad + '</span></div>' +
+      '<div>' + consejo + '</div>';
+
+    var px = 42 + ((fac - 1) / 9) * 256;
+    var py = 224 - ((imp - 1) / 9) * 196;
+    var col = pillCls === "verde" ? "#2F7D52" : (pillCls === "amber" ? "#E0972E" : (pillCls === "rojo" ? "#C2412D" : "#4A82C6"));
+
+    svg.innerHTML =
+      '<rect x="34" y="18" width="134" height="108" fill="#FBEFD9" stroke="rgba(22,26,34,0.12)"/>' +
+      '<rect x="168" y="18" width="134" height="108" fill="#E1F0E5" stroke="rgba(22,26,34,0.12)"/>' +
+      '<rect x="34" y="126" width="134" height="108" fill="#FBECE8" stroke="rgba(22,26,34,0.12)"/>' +
+      '<rect x="168" y="126" width="134" height="108" fill="#E3EDF8" stroke="rgba(22,26,34,0.12)"/>' +
+      '<text x="101" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#8A5A12">APUESTAS</text>' +
+      '<text x="235" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#255A3B">VICTORIAS RÁPIDAS</text>' +
+      '<text x="101" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#8E2B1C">EVITAR</text>' +
+      '<text x="235" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#2F5F95">MEJORAS MENORES</text>' +
+      '<text x="168" y="252" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">Factibilidad (datos + costo) →</text>' +
+      '<text x="14" y="126" text-anchor="middle" transform="rotate(-90 14 126)" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">Impacto →</text>' +
+      '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="9" fill="' + col + '" stroke="#ffffff" stroke-width="2.5"/>';
+  }
+
+  PRESETS.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn";
+    b.textContent = p.nom;
+    b.addEventListener("click", function () {
+      slImp.value = p.imp;
+      slFac.value = p.fac;
+      chkVals = p.chk.slice();
+      var inputs = checksEl.querySelectorAll("input");
+      inputs.forEach(function (inp, i) { inp.checked = chkVals[i]; });
+      render();
+    });
+    presetsEl.appendChild(b);
+  });
+
+  CHKS.forEach(function (label, idx) {
+    var lbl = document.createElement("label");
+    lbl.className = "imp-chk";
+    var inp = document.createElement("input");
+    inp.type = "checkbox";
+    inp.checked = chkVals[idx];
+    inp.addEventListener("change", function () {
+      chkVals[idx] = inp.checked;
+      render();
+    });
+    var sp = document.createElement("span");
+    sp.textContent = label;
+    lbl.appendChild(inp);
+    lbl.appendChild(sp);
+    checksEl.appendChild(lbl);
+  });
+
+  slImp.addEventListener("input", render);
+  slFac.addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body>
+</html>

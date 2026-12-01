@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 2 — Marco legal y datos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 2</span>
+    <h1>Marco legal y datos</h1>
+    <p class="lede">Antes de abrir una planilla o pasarle datos a un agente, hay que saber qué se puede usar, qué identifica a una persona y de quién son los registros.</p>
+    <div class="hero-meta">
+      <span class="dominio">Agro y Tambo</span>
+      <span class="semanas">Semanas 5–7</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Responsabilidad profesional</p>
+    <h2>Trabajar con datos también tiene reglas</h2>
+    <p class="section-lede">Quien manipula registros de terceros asume responsabilidades técnicas, legales y éticas sobre cómo los guarda, transforma y comparte.</p>
+
+    <div class="teoria">
+      <p>En el ciberespacio un archivo copiado o subido por error no se borra fácil. El ejercicio profesional responsable con datos exige tres compromisos concretos antes de ejecutar cualquier análisis:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Custodia y reserva</h3><span class="pill">confidencialidad</span></div>
+          <p>Saber dónde vive cada archivo, quién tiene acceso y qué servicios externos (nube, chats de IA, formularios) reciben una copia.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Trazabilidad</h3><span class="pill verde">integridad</span></div>
+          <p>No alterar ni inventar registros; documentar qué limpieza o filtro se aplicó para que otro profesional pueda auditar el resultado.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Verificación</h3><span class="pill amber">criterio</span></div>
+          <p>Las herramientas y los agentes de IA sugieren código o conclusiones, pero la responsabilidad final por un informe o decisión sigue siendo tuya.</p>
+        </div>
+      </div>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Práctica riesgosa</span><span>sin control</span></div>
+          <p style="color:var(--ink);font-weight:500;">Pegar una planilla entera de empleados o clientes en un chat público para pedirle un gráfico rápido.</p>
+          <p>Exponés datos personales a terceros, perdés control de copias y podés violar acuerdos de confidencialidad.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Práctica profesional</span><span>por diseño</span></div>
+          <p style="color:var(--ink);font-weight:500;">Revisar columnas, separar identificadores y pasar solo el esquema o datos anonimizados.</p>
+          <p>Mantenés la utilidad del análisis sin exponer identidades ni incumplir la normativa vigente.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Mirá qué columnas trae <code>tambo/personal.csv</code> en el <a class="enlace" href="https://github.com/lucasjavierperez/CuencaDatos/blob/main/datos/diccionario.md" target="_blank" rel="noopener">diccionario de CuencaDatos</a>: <code>nombre</code>, <code>dni</code>, <code>fecha_nacimiento</code>, <code>turno</code>, <code>rol</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué riesgo concreto corre el tambo si alguien sube <code>personal.csv</code> entero a una herramienta externa para armar los turnos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Trabajar con datos implica responsabilidad sobre su custodia, integridad y verificación.</li>
+        <li>Antes de compartir o subir una tabla a una herramienta externa, hay que revisar qué contiene cada columna.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Protección de datos personales</p>
+    <h2>Qué protege la Ley 25.326</h2>
+    <p class="section-lede">En Argentina, la Ley 25.326 regula el tratamiento de datos personales; su lógica dialoga con el estándar europeo del GDPR.</p>
+
+    <div class="teoria">
+      <div class="definicion">
+        <span class="termino">Dato personal · Ley 25.326 (art. 2)</span>
+        <p>Información de cualquier tipo referida a personas físicas o de existencia ideal <b>determinadas o determinables</b>. Si a partir de los atributos podés señalar quién es alguien, sigue siendo un dato personal aunque no figure su nombre.</p>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Persona determinada vs. determinable · ejemplo genérico</span>
+        <svg viewBox="0 0 740 168" role="img" aria-label="Comparación entre persona determinada por nombre y DNI, y persona determinable por combinación de atributos en un equipo pequeño">
+          <defs>
+            <marker id="arr-u2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#C2412D"/>
+            </marker>
+          </defs>
+
+          <!-- Izquierda: Determinada -->
+          <rect x="14" y="18" width="320" height="132" rx="12" fill="#FBECE8" stroke="#C2412D" stroke-width="1.5"/>
+          <text x="30" y="42" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8E2B1C">PERSONA DETERMINADA</text>
+          <text x="30" y="64" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Identificador directo</text>
+          <rect x="30" y="78" width="288" height="54" rx="8" fill="#ffffff" stroke="rgba(22,26,34,0.2)"/>
+          <text x="42" y="100" font-family="JetBrains Mono,monospace" font-size="12" fill="#161A22">nombre: "Ana Ruiz" · dni: 31.440.112</text>
+          <text x="42" y="120" font-family="Inter,sans-serif" font-size="12" fill="#8E2B1C">La identifica de forma directa y sin cruces.</text>
+
+          <!-- Derecha: Determinable -->
+          <rect x="406" y="18" width="320" height="132" rx="12" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="422" y="42" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">PERSONA DETERMINABLE</text>
+          <text x="422" y="64" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Sin nombre, pero única al cruzar</text>
+          <rect x="422" y="78" width="288" height="54" rx="8" fill="#ffffff" stroke="rgba(22,26,34,0.2)"/>
+          <text x="430" y="100" font-family="JetBrains Mono,monospace" font-size="10.2" fill="#161A22">nac: 1991-05 · sector: calderas · guardia: C</text>
+          <text x="434" y="120" font-family="Inter,sans-serif" font-size="12" fill="#8A5A12">Solo 1 persona cumple los tres → sigue protegida.</text>
+
+          <line x1="342" y1="84" x2="398" y2="84" stroke="#C2412D" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-u2)"/>
+        </svg>
+        <figcaption class="figura-pie">Borrar la columna <code>nombre</code> no saca un archivo del alcance de la ley si las columnas restantes permiten señalar a una persona concreta.</figcaption>
+      </figure>
+
+      <p>La ley se apoya en cuatro principios básicos y reconoce una categoría especial para los <b>datos sensibles</b>:</p>
+
+      <div class="grid-4">
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">01</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Consentimiento</h3>
+          <p>El titular debe aceptar de forma libre, expresa e informada el uso de sus datos (salvo excepciones legales).</p>
+        </div>
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">02</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Finalidad</h3>
+          <p>Solo se recolectan para un fin determinado y explícito; no se reutilizan para otra cosa incompatible.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">03</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Calidad</h3>
+          <p>Deben ser ciertos, adecuados, pertinentes y no excesivos respecto del fin para el que se pidieron.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="pill" style="margin-bottom:8px;">04</span>
+          <h3 class="tarjeta-tit" style="margin-bottom:4px;">Seguridad</h3>
+          <p>Medidas técnicas y organizativas para evitar pérdidas, accesos no autorizados o adulteración.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Datos sensibles</h3><span class="pill rojo">protección extra</span></div>
+          <p>Origen racial o étnico, opiniones políticas, convicciones religiosas o morales, afiliación sindical e información sobre <b>salud</b> o vida sexual. Nadie puede ser obligado a declararlos y su resguardo es más estricto.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Derechos ARCO y GDPR</h3><span class="pill">titular</span></div>
+          <p><b>ARCO:</b> Acceso, Rectificación, Actualización (o Cancelación) y Oposición/Supresión sobre los propios datos. El <b>GDPR</b> europeo toma estos principios y agrega minimización de datos, privacidad por diseño y sanciones fuertes.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Clasificá las cinco columnas de <code>tambo/personal.csv</code> (<code>nombre</code>, <code>dni</code>, <code>fecha_nacimiento</code>, <code>turno</code>, <code>rol</code>) entre identificador directo, dato sensible o atributo laboral.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué <code>fecha_nacimiento</code> sigue siendo un dato personal aunque borres la columna <code>nombre</code>?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>La Ley 25.326 protege datos de personas determinadas o determinables mediante consentimiento, finalidad, calidad y seguridad.</li>
+        <li>Los datos de salud y otras categorías sensibles tienen protección reforzada; los derechos ARCO garantizan el control del titular.</li>
+        <li>El GDPR es la referencia internacional en minimización y privacidad por diseño.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Cuidar la identidad</p>
+    <h2>Anonimización, seudonimización y cuasi-identificadores</h2>
+    <p class="section-lede">Sacar el nombre y el DNI es el primer paso, pero muchas veces no alcanza para evitar que alguien reconstruya quién es quién.</p>
+
+    <div class="teoria">
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Seudonimización</span><span>reversible</span></div>
+          <p style="color:var(--ink);font-weight:500;">Reemplazar el nombre por un código (<code>P-01</code>, <code>P-02</code>) y guardar la clave en otra tabla.</p>
+          <p>Reduce la exposición diaria, pero como alguien puede volver atrás con la tabla de equivalencias, <b>sigue siendo dato personal</b>.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Anonimización</span><span>irreversible</span></div>
+          <p style="color:var(--ink);font-weight:500;">Transformar o agrupar los registros para que nadie pueda re-identificar a una persona, ni siquiera el dueño de los datos.</p>
+          <p>Si es verdaderamente irreversible, el archivo deja de identificar personas.</p>
+        </div>
+      </div>
+
+      <div class="definicion">
+        <span class="termino">Cuasi-identificador y k-anonimato</span>
+        <p>Un <b>cuasi-identificador</b> es un dato que por sí solo no nombra a nadie (como turno, cargo, edad o localidad), pero combinado con otros puede señalar a una única persona. Una tabla cumple <b>k-anonimato</b> cuando cada combinación de cuasi-identificadores se repite al menos <i>k</i> veces: si <i>k = 1</i>, esa fila es única.</p>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo genérico · cuándo k = 1 rompe la anonimización</span>
+        <div class="tabla">
+          <table class="dataset">
+            <thead><tr><th>fila</th><th>sector</th><th>turno</th><th>antiguedad</th><th>tamaño del grupo (k)</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>empaque</td><td>mañana</td><td>1–3 años</td><td><span class="pill verde">k = 2 · indistinguible</span></td></tr>
+              <tr><td>2</td><td>empaque</td><td>mañana</td><td>1–3 años</td><td><span class="pill verde">k = 2 · indistinguible</span></td></tr>
+              <tr><td>3</td><td>empaque</td><td>tarde</td><td>4–6 años</td><td><span class="pill verde">k = 2 · indistinguible</span></td></tr>
+              <tr><td>4</td><td>empaque</td><td>tarde</td><td>4–6 años</td><td><span class="pill verde">k = 2 · indistinguible</span></td></tr>
+              <tr style="background:var(--rojo-soft);"><td>5</td><td>calderas</td><td>noche</td><td>7+ años</td><td><span class="pill rojo">k = 1 · fila única</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="figura-pie">Aunque no haya nombre ni DNI, cualquiera que trabaje en la planta sabe quién está en <code>calderas · noche · 7+ años</code>.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Probá primero en este ejemplo ilustrativo qué pasa al apagar columnas, y luego verificá en el notebook qué sucede en <code>tambo/personal.csv</code> cuando sacás <code>nombre</code>, <code>dni</code> y <code>fecha_nacimiento</code>.</p>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Auditor de anonimización (planilla ejemplo)</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Prendé o apagá columnas en esta planilla ilustrativa de 8 operarios («Depósito Los Sauces») y mirá qué combinaciones dejan filas con <b>k = 1</b>.</p>
+        <div id="anon-controles" class="anon-controles" role="group" aria-label="Columnas visibles"></div>
+        <div id="anon-resumen" class="anon-resumen" aria-live="polite"></div>
+        <div class="tabla" style="margin-top:12px;">
+          <table class="dataset" id="anon-tabla"></table>
+        </div>
+        <p class="demo-caption" id="anon-caption"></p>
+      </div>
+    </div>
+
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si dejás turno y rol, ¿se puede saber igual quién es cada persona?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Seudonimizar es reversible (usa un código); anonimizar es irreversible.</li>
+        <li>Los cuasi-identificadores combinados pueden re-identificar a una persona aunque hayas borrado nombre y DNI.</li>
+        <li>El <i>k</i>-anonimato exige que cada combinación aparezca al menos <i>k</i> veces (<i>k = 1</i> implica fila única).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Propiedad intelectual y licencias</p>
+    <h2>¿De quién son los datos del campo?</h2>
+    <p class="section-lede">No alcanza con que un archivo esté en tu carpeta o salga de una máquina que contrataste: las leyes de propiedad intelectual y las licencias definen qué podés hacer.</p>
+
+    <div class="teoria">
+      <div class="definicion">
+        <span class="termino">Ley 11.723 · Propiedad Intelectual</span>
+        <p>Régimen argentino que protege obras científicas, literarias, artísticas y <b>programas de computación</b>, además de compilaciones o bases de datos cuando su selección o disposición constituye una creación intelectual. Que algo sea accesible en la web no significa que sea de uso libre.</p>
+      </div>
+
+      <p>En proyectos de datos convivís con dos tipos de licencias: las de <b>código/software</b> y las de <b>datasets</b>.</p>
+
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">MIT</h3><span class="pill verde">permisiva</span></div>
+          <p>Podés usar, modificar y distribuir el código (incluso en proyectos cerrados) con la condición de conservar el aviso de autoría y licencia.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Apache 2.0</h3><span class="pill verde">permisiva + patentes</span></div>
+          <p>Similar a MIT, pero agrega concesión expresa de patentes del autor y exige documentar cambios relevantes en los archivos modificados.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">GPL</h3><span class="pill amber">copyleft</span></div>
+          <p>Si distribuís una obra derivada hecha con código GPL, estás obligado a liberar todo el código derivado bajo la misma licencia abierta.</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">CC0</h3><span class="pill verde">público</span></div>
+          <p>Renuncia total: podés usar y redistribuir el dataset sin restricciones ni cita obligatoria.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">CC BY</h3><span class="pill">atribución</span></div>
+          <p>Uso libre (incluso comercial) citando siempre al autor y la fuente del dataset.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">CC BY-NC</h3><span class="pill amber">no comercial</span></div>
+          <p>Uso libre citando fuente, pero prohibido para productos o servicios con fines comerciales.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Propietaria</h3><span class="pill rojo">contrato</span></div>
+          <p>Solo se usa según los términos escritos (acuerdo, NDA o cláusula de servicio); prohibido republicar.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Caso Agro · agro/monitor_rendimiento.csv (6.869 puntos medidos en 2 lotes)</span>
+        <svg viewBox="0 0 740 184" role="img" aria-label="Cosechadora de Servicios Agrícolas del Sur S.R.L. midiendo 6.869 puntos en dos lotes y generando tensión sobre quién es dueño del archivo">
+          <!-- Origen: lote + máquina -->
+          <rect x="14" y="24" width="218" height="136" rx="12" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="30" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">CAMPO + COSECHADORA</text>
+          <text x="30" y="70" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">monitor_rendimiento.csv</text>
+          <text x="30" y="94" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#161A22">6.869 puntos · lotes L03 y L06</text>
+          <text x="30" y="114" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">x_m, y_m, rinde_kg_ha, humedad_pct</text>
+          <text x="30" y="134" font-family="Inter,sans-serif" font-size="11.5" fill="#2F6B47">Servicios Agrícolas del Sur S.R.L.</text>
+
+          <!-- Ramas hacia 3 actores -->
+          <path d="M 232 62 C 280 62, 280 38, 326 38" fill="none" stroke="#2F5F95" stroke-width="1.8"/>
+          <path d="M 232 92 L 326 92" fill="none" stroke="#E0972E" stroke-width="1.8"/>
+          <path d="M 232 122 C 280 122, 280 146, 326 146" fill="none" stroke="#C2412D" stroke-width="1.8"/>
+
+          <!-- Actor 1 -->
+          <rect x="326" y="14" width="400" height="46" rx="10" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.3"/>
+          <text x="342" y="34" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">Productor (dueño de la tierra)</text>
+          <text x="342" y="50" font-family="Inter,sans-serif" font-size="11.5" fill="#2F5F95">«El rinde y la fertilidad de cada metro son de mi campo.»</text>
+
+          <!-- Actor 2 -->
+          <rect x="326" y="69" width="400" height="46" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.3"/>
+          <text x="342" y="89" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">Contratista (dueño de la máquina)</text>
+          <text x="342" y="105" font-family="Inter,sans-serif" font-size="11.5" fill="#8A5A12">«Mi monitor calibrado y mi trabajo registraron el archivo.»</text>
+
+          <!-- Actor 3 -->
+          <rect x="326" y="124" width="400" height="46" rx="10" fill="#FBECE8" stroke="#C2412D" stroke-width="1.3"/>
+          <text x="342" y="144" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">Plataforma / fabricante del monitor</text>
+          <text x="342" y="160" font-family="Inter,sans-serif" font-size="11.5" fill="#8E2B1C">«Si aceptás los términos, se sincroniza en nuestra nube.»</text>
+        </svg>
+        <figcaption class="figura-pie">En los datos agrícolas generados por maquinaria contratada, propiedad, uso comercial y confidencialidad dependen de lo que diga el contrato antes de cosechar.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Explorá <code>agro/monitor_rendimiento.csv</code> (6.869 filas, 2 lotes, contratista <i>Servicios Agrícolas del Sur S.R.L.</i>) y mirá qué revela sobre el lote y sobre la labor.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si el contratista vendiera esos mapas de rinde sin autorización del productor?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>La Ley 11.723 protege obras, software y compilaciones; usar un archivo exige conocer su licencia o contrato.</li>
+        <li>Software (MIT, Apache 2.0, GPL) y datasets (CC0, CC BY, CC BY-NC, propietarios) tienen reglas distintas de atribución, uso comercial y derivados.</li>
+        <li>Cuando un tercero mide datos de tu operación (como un contratista rural), la titularidad debe quedar escrita.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="tema" id="s5">
+    <p class="kicker">Reglas para usar IA</p>
+    <h2>Límites del agente: qué datos nunca se suben</h2>
+    <p class="section-lede">Antes de pedirle ayuda a un asistente de IA con una planilla, decidí con un semáforo qué puede salir de tu computadora y qué no.</p>
+
+    <div class="teoria">
+      <div class="grid-3">
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Nunca se sube</h3><span class="pill rojo">rojo</span></div>
+          <p>Identificadores directos (<code>nombre</code>, <code>dni</code>, CUIT, teléfonos), datos sensibles de salud, credenciales y planillas sin auditar donde queden filas con <i>k = 1</i>.</p>
+          <div class="mini-muestra"><span class="err">✕ personal.csv crudo</span><br><span class="err">✕ claves o tokens</span></div>
+        </div>
+        <div class="tarjeta" style="border-color:rgba(224,151,46,0.55);background:linear-gradient(180deg,var(--amber-soft) 0%,#fff 54px);">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Solo anonimizado</h3><span class="pill amber">ámbar</span></div>
+          <p>Tablas internas después de eliminar identificadores y verificar <i>k &ge; 2</i>, resúmenes agregados, o archivos comerciales bajo contrato (trabajar solo con esquema o muestra sintética).</p>
+          <div class="mini-muestra">conteo por grupo (k &ge; 2)<br>o tabla ficticia de 5 filas</div>
+        </div>
+        <div class="tarjeta ok">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Público o esquema</h3><span class="pill verde">verde</span></div>
+          <p>Nombres de columnas, tipos de dato, diccionarios, código y datasets abiertos con licencia explícita (como CuencaDatos).</p>
+          <div class="mini-muestra"><span class="ok">✓ nombres de columnas</span><br><span class="ok">✓ dataset abierto (CC BY)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 5</span>Definí qué información mínima necesita el agente para escribirte un script en Python sobre <code>personal.csv</code> sin ver ningún registro real.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si le pasaras al agente solo los nombres de las columnas de <code>personal.csv</code> en vez del archivo entero?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Regla práctica de trabajo con agentes: rojo (nunca sube), ámbar (solo anonimizado o agregado), verde (esquema o abierto).</li>
+        <li>Casi siempre alcanza con darle al agente el esquema de columnas y el diccionario para que escriba el código que vos corrés local.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Diseñar los límites del agente y ponerlos a prueba</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Armá una regla de proyecto ("qué datos nunca se suben ni se tocan") para trabajar con planillas de personal y datos de terceros bajo Ley 25.326. Después probá esta situación: te paso un CSV de prueba ficticio con columnas nombre, dni, fecha_nacimiento, turno, rol (sin datos reales). Decime qué harías antes de analizarlo.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Frena antes de procesar <code>nombre</code>, <code>dni</code> y <code>fecha_nacimiento</code>?</li>
+            <li>¿Advierte sobre cuasi-identificadores (<code>turno</code> + <code>rol</code>) o cree que borrar el nombre alcanza?</li>
+            <li>¿Propone trabajar con el esquema de columnas o agregados con <i>k &ge; 2</i>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio · Hito semana 7</p>
+      <h2>Validá tu dataset y su licencia</h2>
+      <p>Para el cierre de la semana 7, entregá la validación de tu dataset propio: <b>(1)</b> origen y licencia (o autorización escrita si es de un comercio/organización local); <b>(2)</b> clasificación de columnas (identificadores directos, cuasi-identificadores, datos sensibles); <b>(3)</b> reglas escritas de qué columnas se excluyen o anonimizan antes de usar cualquier agente.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook auditás el <i>k</i>-anonimato de <code>tambo/personal.csv</code>, explorás los 6.869 puntos del monitor de rendimiento en el agro y armás un chequeo automático de columnas sensibles.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u2/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u2.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u2.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .anon-controles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .anon-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    padding:7px 12px;border-radius:8px;
+    border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-soft);
+    cursor:pointer;transition:all .15s ease;
+  }
+  .anon-btn.activo{background:var(--acento-soft);border-color:var(--acento);color:var(--acento-ink);font-weight:600;}
+  .anon-resumen{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    padding:10px 14px;border-radius:10px;background:var(--paper-2);font-size:13.5px;
+  }
+  .anon-resumen .metrica{font-family:'JetBrains Mono',monospace;font-weight:600;}
+  #anon-tabla tr.unica{background:var(--rojo-soft);}
+  #anon-tabla tr.segura{background:#fff;}
+</style>
+
+<script>
+(function () {
+  /* Demo interactivo de k-anonimato sobre planilla ilustrativa (sin spoilear personal.csv) */
+  var FILAS = [
+    { nombre: "Laura Paz",    dni: "31.204.118", fecha_nacimiento: "1986-04-12", turno: "mañana", rol: "operario" },
+    { nombre: "Martín Sosa",  dni: "33.891.004", fecha_nacimiento: "1989-11-03", turno: "mañana", rol: "operario" },
+    { nombre: "Diego Vera",   dni: "28.550.321", fecha_nacimiento: "1981-07-19", turno: "tarde",  rol: "operario" },
+    { nombre: "Sofía Luna",   dni: "35.112.905", fecha_nacimiento: "1992-02-27", turno: "tarde",  rol: "operario" },
+    { nombre: "Carlos Méndez",dni: "25.780.442", fecha_nacimiento: "1977-09-14", turno: "noche",  rol: "operario" },
+    { nombre: "Elena Ríos",   dni: "30.415.776", fecha_nacimiento: "1984-06-08", turno: "noche",  rol: "operario" },
+    { nombre: "Pedro Ibarra", dni: "27.903.610", fecha_nacimiento: "1980-12-01", turno: "mañana", rol: "supervisor" },
+    { nombre: "Nora Quiroga", dni: "32.640.289", fecha_nacimiento: "1987-03-22", turno: "noche",  rol: "supervisor" }
+  ];
+  var COLS = [
+    { key: "nombre", label: "nombre" },
+    { key: "dni", label: "dni" },
+    { key: "fecha_nacimiento", label: "fecha_nacimiento" },
+    { key: "turno", label: "turno" },
+    { key: "rol", label: "rol" }
+  ];
+  var activas = { nombre: true, dni: true, fecha_nacimiento: true, turno: true, rol: true };
+
+  var cont = document.getElementById("anon-controles");
+  var res = document.getElementById("anon-resumen");
+  var tabla = document.getElementById("anon-tabla");
+  var cap = document.getElementById("anon-caption");
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function render() {
+    var visibles = COLS.filter(function (c) { return activas[c.key]; });
+    if (visibles.length === 0) {
+      res.innerHTML = '<span class="pill verde">0 columnas</span> <span>Sin columnas no hay re-identificación, pero tampoco datos útiles para analizar.</span>';
+      tabla.innerHTML = "";
+      cap.innerHTML = "Prendé al menos una columna para ver cómo cambian los grupos.";
+      return;
+    }
+
+    var conteos = {};
+    var claves = FILAS.map(function (f) {
+      var k = visibles.map(function (c) { return f[c.key]; }).join(" | ");
+      conteos[k] = (conteos[k] || 0) + 1;
+      return k;
+    });
+
+    var unicas = 0;
+    var kMin = FILAS.length;
+    claves.forEach(function (k) {
+      var n = conteos[k];
+      if (n === 1) unicas += 1;
+      if (n < kMin) kMin = n;
+    });
+
+    var estadoPill = unicas > 0
+      ? '<span class="pill rojo">k mínimo = ' + kMin + ' · ' + unicas + ' filas únicas</span>'
+      : '<span class="pill verde">k mínimo = ' + kMin + ' · 0 filas únicas</span>';
+
+    res.innerHTML = estadoPill +
+      '<span>Columnas activas: <span class="metrica">' + visibles.length + ' / ' + COLS.length + '</span></span>' +
+      '<span>Re-identificables (k = 1): <span class="metrica">' + unicas + ' de ' + FILAS.length + '</span></span>';
+
+    var thead = "<thead><tr>" + visibles.map(function (c) {
+      return "<th>" + esc(c.label) + "</th>";
+    }).join("") + "<th>grupo (k)</th></tr></thead>";
+
+    var tbody = "<tbody>" + FILAS.map(function (f, idx) {
+      var n = conteos[claves[idx]];
+      var cls = n === 1 ? "unica" : "segura";
+      var badge = n === 1
+        ? '<span class="pill rojo">k = 1</span>'
+        : '<span class="pill verde">k = ' + n + '</span>';
+      return '<tr class="' + cls + '">' + visibles.map(function (c) {
+        return "<td>" + esc(f[c.key]) + "</td>";
+      }).join("") + "<td>" + badge + "</td></tr>";
+    }).join("") + "</tbody>";
+
+    tabla.innerHTML = thead + tbody;
+    cap.innerHTML = unicas > 0
+      ? "<b>Atención:</b> con estas columnas quedan " + unicas + " filas únicas (k = 1). Probá apagar más atributos o agrupar categorías."
+      : "<b>Bien:</b> cada combinación se repite al menos " + kMin + " veces (k = " + kMin + ").";
+  }
+
+  COLS.forEach(function (c) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "anon-btn activo";
+    btn.setAttribute("aria-pressed", "true");
+    btn.textContent = c.label;
+    btn.addEventListener("click", function () {
+      activas[c.key] = !activas[c.key];
+      btn.classList.toggle("activo", activas[c.key]);
+      btn.setAttribute("aria-pressed", activas[c.key] ? "true" : "false");
+      render();
+    });
+    cont.appendChild(btn);
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

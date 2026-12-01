@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="../assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="../assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="../assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>u3</title>
+    <script type="module" crossorigin src="../assets/index-CA2sQKnW.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-DdZsAcJe.js">
+    <link rel="modulepreload" crossorigin href="../assets/chunk-LvLJmgfZ.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-Bj1aDYRI.js">
+    <link rel="modulepreload" crossorigin href="../assets/compiler-runtime-B3qBwwSJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/jsx-runtime-BqBOg78p.js">
+    <link rel="modulepreload" crossorigin href="../assets/useEventListener-DvoEXWke.js">
+    <link rel="modulepreload" crossorigin href="../assets/defaultLocale-DPBdGRrH.js">
+    <link rel="modulepreload" crossorigin href="../assets/precisionRound-NX56vp6K.js">
+    <link rel="modulepreload" crossorigin href="../assets/defaultLocale-Lfi0pexn.js">
+    <link rel="modulepreload" crossorigin href="../assets/vega-loader.browser-xq8miGHn.js">
+    <link rel="modulepreload" crossorigin href="../assets/utils-DQRuLEof.js">
+    <link rel="modulepreload" crossorigin href="../assets/clsx-Dz_KRrWq.js">
+    <link rel="modulepreload" crossorigin href="../assets/cn-DCUzRj2J.js">
+    <link rel="modulepreload" crossorigin href="../assets/badge-DOX1Xxa9.js">
+    <link rel="modulepreload" crossorigin href="../assets/button-BbCh-29a.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-dom-CSu739Rf.js">
+    <link rel="modulepreload" crossorigin href="../assets/fullscreen-eipL3i3Y.js">
+    <link rel="modulepreload" crossorigin href="../assets/menu-items-DcP01QzW.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BdyjRhEt.js">
+    <link rel="modulepreload" crossorigin href="../assets/createLucideIcon-D5guW7EU.js">
+    <link rel="modulepreload" crossorigin href="../assets/check-BH35Ndha.js">
+    <link rel="modulepreload" crossorigin href="../assets/x-C-6liIBr.js">
+    <link rel="modulepreload" crossorigin href="../assets/select-DZcFyKFQ.js">
+    <link rel="modulepreload" crossorigin href="../assets/tooltip-DTV9tlSr.js">
+    <link rel="modulepreload" crossorigin href="../assets/use-toast-ERM44-k9.js">
+    <link rel="modulepreload" crossorigin href="../assets/useEvent-D91BmmQi.js">
+    <link rel="modulepreload" crossorigin href="../assets/invariant-BUdrueMv.js">
+    <link rel="modulepreload" crossorigin href="../assets/isObject-DvLSfCY5.js">
+    <link rel="modulepreload" crossorigin href="../assets/_baseFor-DKD1r8uL.js">
+    <link rel="modulepreload" crossorigin href="../assets/merge-_9WLTEyt.js">
+    <link rel="modulepreload" crossorigin href="../assets/zod-H_cgTO0M.js">
+    <link rel="modulepreload" crossorigin href="../assets/utils-Wvjk_Y4h.js">
+    <link rel="modulepreload" crossorigin href="../assets/Deferred-DWBqOhWa.js">
+    <link rel="modulepreload" crossorigin href="../assets/uuid-D_zLHhNi.js">
+    <link rel="modulepreload" crossorigin href="../assets/DeferredRequestRegistry-CzVJLtsG.js">
+    <link rel="modulepreload" crossorigin href="../assets/constants-DMpttj8Q.js">
+    <link rel="modulepreload" crossorigin href="../assets/session-DGdfs0bJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/config-C2lTvbuU.js">
+    <link rel="modulepreload" crossorigin href="../assets/requests-DIwGYs0l.js">
+    <link rel="modulepreload" crossorigin href="../assets/useLifecycle-DieWOfXE.js">
+    <link rel="modulepreload" crossorigin href="../assets/useNonce-DfoVjkkH.js">
+    <link rel="modulepreload" crossorigin href="../assets/useTheme-Kwyx4PvL.js">
+    <link rel="modulepreload" crossorigin href="../assets/arrays-DYDL-3-i.js">
+    <link rel="modulepreload" crossorigin href="../assets/strings-wdPMRf6Z.js">
+    <link rel="modulepreload" crossorigin href="../assets/once-DRroIaBz.js">
+    <link rel="modulepreload" crossorigin href="../assets/capabilities-A_KhFcGV.js">
+    <link rel="modulepreload" crossorigin href="../assets/createReducer-CI9qeK_X.js">
+    <link rel="modulepreload" crossorigin href="../assets/paths-SFhaqGlE.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BrR4M-k3.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-HlsDto3K.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-CHcznzB-.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BU26XwgJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-COs9gIu5.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BZr6MMV-.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-DCqxOggh.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-DkA__6UI.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-C9ZB41s2.js">
+    <link rel="modulepreload" crossorigin href="../assets/stex-lcoTi-7o.js">
+    <link rel="modulepreload" crossorigin href="../assets/toDate-B5A0DFEz.js">
+    <link rel="modulepreload" crossorigin href="../assets/purify.es-DvRMX74T.js">
+    <link rel="modulepreload" crossorigin href="../assets/cjs-BRGiG41H.js">
+    <link rel="modulepreload" crossorigin href="../assets/isSymbol-BT6B8Bon.js">
+    <link rel="modulepreload" crossorigin href="../assets/now-CsYTPAhW.js">
+    <link rel="modulepreload" crossorigin href="../assets/debounce-DhnxH9Rh.js">
+    <link rel="modulepreload" crossorigin href="../assets/database-zap-kIkTfzTX.js">
+    <link rel="modulepreload" crossorigin href="../assets/main-B0OX4z33.js">
+    <link rel="modulepreload" crossorigin href="../assets/cells-Dnu4nDoy.js">
+    <link rel="modulepreload" crossorigin href="../assets/ErrorBoundary-DyYDV0HI.js">
+    <link rel="modulepreload" crossorigin href="../assets/kbd-BJB2rf7K.js">
+    <link rel="modulepreload" crossorigin href="../assets/useInstallPackage-hKfTes-m.js">
+    <link rel="modulepreload" crossorigin href="../assets/alert-dialog-BqFLkbUc.js">
+    <link rel="modulepreload" crossorigin href="../assets/dialog-DqOQT_n4.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDebounce-_BZcy6gx.js">
+    <link rel="modulepreload" crossorigin href="../assets/numbers-mY4EY0yG.js">
+    <link rel="modulepreload" crossorigin href="../assets/SSRProvider-BIDQNg9Q.js">
+    <link rel="modulepreload" crossorigin href="../assets/context-C1Tm_47t.js">
+    <link rel="modulepreload" crossorigin href="../assets/useNumberFormatter-CW4V-fpE.js">
+    <link rel="modulepreload" crossorigin href="../assets/usePress-jH2RfcUG.js">
+    <link rel="modulepreload" crossorigin href="../assets/input-CVE-gIjt.js">
+    <link rel="modulepreload" crossorigin href="../assets/ImperativeModal-DEC1mXgV.js">
+    <link rel="modulepreload" crossorigin href="../assets/cell-link-PQYiMZw1.js">
+    <link rel="modulepreload" crossorigin href="../assets/multi-map-CUuNtzHt.js">
+    <link rel="modulepreload" crossorigin href="../assets/alert-DrHguQlr.js">
+    <link rel="modulepreload" crossorigin href="../assets/chevron-right-CG5QYXYk.js">
+    <link rel="modulepreload" crossorigin href="../assets/dropdown-menu-CR7cnzLX.js">
+    <link rel="modulepreload" crossorigin href="../assets/links-B8WzCnbo.js">
+    <link rel="modulepreload" crossorigin href="../assets/useRunCells-C0BPo9m1.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-Ch48HVPK.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-BwrPA9zQ.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-icon-BdZPgXgo.js">
+    <link rel="modulepreload" crossorigin href="../assets/RenderHTML-B5r25cP5.js">
+    <link rel="modulepreload" crossorigin href="../assets/datasource-I-LOgxeP.js">
+    <link rel="modulepreload" crossorigin href="../assets/state-D9EoHCkz.js">
+    <link rel="modulepreload" crossorigin href="../assets/package-B8oXOUM-.js">
+    <link rel="modulepreload" crossorigin href="../assets/sparkles-CC9Bko6a.js">
+    <link rel="modulepreload" crossorigin href="../assets/MarimoErrorOutput-XWqnhvJ6.js">
+    <link rel="modulepreload" crossorigin href="../assets/spinner-UuZAUjoP.js">
+    <link rel="modulepreload" crossorigin href="../assets/html-to-image-D6SgvARi.js">
+    <link rel="modulepreload" crossorigin href="../assets/focus-BaOnnMs-.js">
+    <link rel="modulepreload" crossorigin href="../assets/useAsyncData-C5i0IRVM.js">
+    <link rel="modulepreload" crossorigin href="../assets/LazyAnyLanguageCodeMirror-GdhQ07zA.js">
+    <link rel="modulepreload" crossorigin href="../assets/micromark-factory-space-BUQpMdx2.js">
+    <link rel="modulepreload" crossorigin href="../assets/chunk-5FQGJX7Z-BSzccEgu.js">
+    <link rel="modulepreload" crossorigin href="../assets/markdown-renderer-BQ-BQLiJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/command-2NPJCYDa.js">
+    <link rel="modulepreload" crossorigin href="../assets/field-DNlzfMKW.js">
+    <link rel="modulepreload" crossorigin href="../assets/popover-Bz_0Vkyf.js">
+    <link rel="modulepreload" crossorigin href="../assets/errors-iwK4b4VF.js">
+    <link rel="modulepreload" crossorigin href="../assets/download-B1QFVDP-.js">
+    <link rel="modulepreload" crossorigin href="../assets/table-DQE9hQzM.js">
+    <link rel="modulepreload" crossorigin href="../assets/useIframeCapabilities-DPVTppnD.js">
+    <link rel="modulepreload" crossorigin href="../assets/error-banner-CLO6LFll.js">
+    <link rel="modulepreload" crossorigin href="../assets/formats-BRq458WH.js">
+    <link rel="modulepreload" crossorigin href="../assets/en-US-C7vnqfgk.js">
+    <link rel="modulepreload" crossorigin href="../assets/isValid-DdlR4-BY.js">
+    <link rel="modulepreload" crossorigin href="../assets/dates-DI1TvEEK.js">
+    <link rel="modulepreload" crossorigin href="../assets/maps-n3GaPJwv.js">
+    <link rel="modulepreload" crossorigin href="../assets/extends-Dqvpuc10.js">
+    <link rel="modulepreload" crossorigin href="../assets/emotion-is-prop-valid.esm-Dangy3Bv.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDateFormatter-d3yglQmW.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-icons.esm--O4lBTlZ.js">
+    <link rel="modulepreload" crossorigin href="../assets/RSPContexts-Bk1r00gJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/table-6NxtGaCm.js">
+    <link rel="modulepreload" crossorigin href="../assets/ellipsis-KAhMaCIV.js">
+    <link rel="modulepreload" crossorigin href="../assets/external-link-BTNxSavU.js">
+    <link rel="modulepreload" crossorigin href="../assets/message-circle-1YLdnr8A.js">
+    <link rel="modulepreload" crossorigin href="../assets/trash-2-BJLYnZpG.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-resizable-panels.browser.esm-Ce2ksurd.js">
+    <link rel="modulepreload" crossorigin href="../assets/JsonOutput-05-R3eil.js">
+    <link rel="modulepreload" crossorigin href="../assets/chart-no-axes-column-nqk474t8.js">
+    <link rel="modulepreload" crossorigin href="../assets/square-function-blYaQso8.js">
+    <link rel="modulepreload" crossorigin href="../assets/spec-D1ptWKg6.js">
+    <link rel="modulepreload" crossorigin href="../assets/ellipsis-vertical-CkwWkOQL.js">
+    <link rel="modulepreload" crossorigin href="../assets/refresh-cw-a_9k9BK7.js">
+    <link rel="modulepreload" crossorigin href="../assets/tree-actions-DY8FUp3V.js">
+    <link rel="modulepreload" crossorigin href="../assets/components-zB5yT_R8.js">
+    <link rel="modulepreload" crossorigin href="../assets/column-preview-BLIWbdOX.js">
+    <link rel="modulepreload" crossorigin href="../assets/icons-8tfAri2V.js">
+    <link rel="modulepreload" crossorigin href="../assets/radio-group-rsi1ibXY.js">
+    <link rel="modulepreload" crossorigin href="../assets/floating-outline-DbOtUfo-.js">
+    <link rel="modulepreload" crossorigin href="../assets/objectWithoutPropertiesLoose-DoKw85w0.js">
+    <link rel="modulepreload" crossorigin href="../assets/esm-Cb2bnV6o.js">
+    <link rel="modulepreload" crossorigin href="../assets/eye-off-BT-KOYV5.js">
+    <link rel="modulepreload" crossorigin href="../assets/plus-CxkHs8QM.js">
+    <link rel="modulepreload" crossorigin href="../assets/readonly-python-code-BKYj8PNf.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-headphone-B3fuktN0.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-HTLbeC2b.js">
+    <link rel="modulepreload" crossorigin href="../assets/image-BIibSXT6.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-icons-B6DaZdP0.js">
+    <link rel="modulepreload" crossorigin href="../assets/switch-BtkQp293.js">
+    <link rel="modulepreload" crossorigin href="../assets/events-CBm-hwqS.js">
+    <link rel="modulepreload" crossorigin href="../assets/globals-CpVAcN9Z.js">
+    <link rel="modulepreload" crossorigin href="../assets/share-oorMPghT.js">
+    <link rel="modulepreload" crossorigin href="../assets/blob-3_FN0u9S.js">
+    <link rel="modulepreload" crossorigin href="../assets/memoize-Tp7rARFe.js">
+    <link rel="modulepreload" crossorigin href="../assets/get-C-qh_et5.js">
+    <link rel="modulepreload" crossorigin href="../assets/_baseSet-CxV9N1bc.js">
+    <link rel="modulepreload" crossorigin href="../assets/state-BXNNuw9g.js">
+    <link rel="modulepreload" crossorigin href="../assets/label-xHqFtfdz.js">
+    <link rel="modulepreload" crossorigin href="../assets/textarea-BBTcSr-i.js">
+    <link rel="modulepreload" crossorigin href="../assets/refresh-ccw-DLc784Sj.js">
+    <link rel="modulepreload" crossorigin href="../assets/form-BjUJP6PJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/renderShortcut-DK-VjfaX.js">
+    <link rel="modulepreload" crossorigin href="../assets/useBoolean-B8LMGUHl.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDeepCompareMemoize-CWcgQCbT.js">
+    <link rel="modulepreload" crossorigin href="../assets/types-BYwxXaSY.js">
+    <link rel="modulepreload" crossorigin href="../assets/semaphore-X3ApuO41.js">
+    <link rel="modulepreload" crossorigin href="../assets/fileToBase64-BeYUTUzO.js">
+    <link rel="modulepreload" crossorigin href="../assets/pathUtils-vgBYIo5B.js">
+    <link rel="modulepreload" crossorigin href="../assets/prop-types-DVDiRdwc.js">
+    <link rel="modulepreload" crossorigin href="../assets/es-au8YY-8E.js">
+    <link rel="modulepreload" crossorigin href="../assets/hasIn-DiS_ryrS.js">
+    <link rel="modulepreload" crossorigin href="../assets/flatten-Dl4V1ub3.js">
+    <link rel="modulepreload" crossorigin href="../assets/pick-DqWUNly1.js">
+    <link rel="modulepreload" crossorigin href="../assets/code-xml-CZN6vNxu.js">
+    <link rel="modulepreload" crossorigin href="../assets/house-D2ldnAB9.js">
+    <link rel="modulepreload" crossorigin href="../assets/square-rACnnz-q.js">
+    <link rel="modulepreload" crossorigin href="../assets/triangle-alert-CJ0ZIqcz.js">
+    <link rel="modulepreload" crossorigin href="../assets/bundle.esm-BXIlAZ6T.js">
+    <link rel="stylesheet" crossorigin href="../assets/cells-jmgGt1lS.css">
+    <link rel="stylesheet" crossorigin href="../assets/markdown-renderer-DdDKmWlR.css">
+    <link rel="stylesheet" crossorigin href="../assets/JsonOutput-B7vuddcd.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-DH00kbhV.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.23.8\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n    import pandas as pd\n    import matplotlib.pyplot as plt\n\n    return mo, pd, plt\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    # Unidad 3 \u00b7 BI y KPIs\n\n    Versi\u00f3n interactiva con los datos industriales de **L\u00e1cteos del Arroyo** (`planta/produccion_turnos.csv` y `planta/fallas_equipos.csv`). La teor\u00eda completa est\u00e1 en la p\u00e1gina de la unidad.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(pd):\n    import gzip\n    import io\n    from urllib.request import urlopen\n\n    BASE = \"https://lucasjavierperez.github.io/CuencaDatos/datos/\"\n\n    def tabla(nombre, version=\"limpio\", **kw):\n        data = urlopen(f\"{BASE}{version}/{nombre}.csv\").read()\n        if data[:2] == b\"\\x1f\\x8b\":\n            data = gzip.decompress(data)\n        return pd.read_csv(io.BytesIO(data), **kw)\n\n    return (tabla,)\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 1 y 2. De la operaci\u00f3n (OLTP) al BI descriptivo y diagn\u00f3stico\n\n    Eleg\u00ed c\u00f3mo agrupar `produccion_turnos.csv` para comparar la tasa de defectos entre turnos o meses.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    corte = mo.ui.radio([\"turno\", \"mes\"], value=\"turno\", label=\"Agrupar defectos por\")\n    corte\n    return (corte,)\n\n\n@app.cell\ndef _(corte, mo, plt, tabla):\n    prod = tabla(\"planta/produccion_turnos\", parse_dates=[\"fecha\"])\n    fallas = tabla(\"planta/fallas_equipos\", parse_dates=[\"fecha_hora\"])\n\n    if corte.value == \"turno\":\n        grp = prod.groupby(\"turno\")[[\"unidades_producidas\", \"defectuosos\"]].sum()\n        serie = (grp[\"defectuosos\"] / grp[\"unidades_producidas\"]) * 100\n        titulo = \"Tasa de defectuosos (%) por turno\"\n    else:\n        tmp = prod.assign(mes=prod[\"fecha\"].dt.to_period(\"M\").astype(str))\n        grp = tmp.groupby(\"mes\")[[\"unidades_producidas\", \"defectuosos\"]].sum()\n        serie = (grp[\"defectuosos\"] / grp[\"unidades_producidas\"]) * 100\n        titulo = \"Tasa de defectuosos (%) por mes\"\n\n    fig1, ax1 = plt.subplots(figsize=(8.5, 3.6))\n    serie.plot(kind=\"bar\" if corte.value == \"turno\" else \"line\", ax=ax1)\n    ax1.set_ylabel(\"defectuosos (%)\")\n    ax1.set_title(titulo)\n    fig1.tight_layout()\n\n    mo.vstack([\n        mo.md(f\"`produccion_turnos.csv`: **{len(prod)}** filas \u00b7 `fallas_equipos.csv`: **{len(fallas)}** eventos.\"),\n        fig1,\n    ])\n    return (prod,)\n\n\n@app.cell\ndef _(mo):\n    mo.callout(\n        mo.md(\"**Pensalo:** Si el reporte descriptivo muestra que un turno tiene m\u00e1s defectos que los dem\u00e1s, \u00bfalcanza ese promedio para saber qu\u00e9 hay que corregir en la planta?\"),\n        kind=\"info\",\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 4. M\u00e9trica de vanidad vs. KPI accionable\n\n    Compar\u00e1 el acumulado de unidades producidas (siempre sube) contra el promedio mensual de minutos de parada.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(plt, prod):\n    mensual_k = prod.assign(mes=prod[\"fecha\"].dt.to_period(\"M\").astype(str)).groupby(\"mes\").agg(\n        unidades=(\"unidades_producidas\", \"sum\"),\n        parada_media=(\"minutos_parada\", \"mean\"),\n    )\n    mensual_k[\"acumulado_millones\"] = mensual_k[\"unidades\"].cumsum() / 1e6\n\n    fig2, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(9.5, 3.3))\n    ax_a.plot(mensual_k[\"acumulado_millones\"].values)\n    ax_a.set_title(\"M\u00e9trica de vanidad: acumulado (M)\")\n    ax_a.set_ylabel(\"millones de unidades\")\n    ax_b.plot(mensual_k[\"parada_media\"].values, color=\"#C2412D\")\n    ax_b.set_title(\"KPI operativo: parada media (min/turno)\")\n    ax_b.set_ylabel(\"minutos\")\n    fig2.tight_layout()\n    fig2\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 5. OEE en planta industrial\n\n    Primero prob\u00e1 la f\u00f3rmula con un turno simulado (`480 min` a `50 u/min`), y despu\u00e9s calcul\u00e1 el OEE real de las tres l\u00edneas de `produccion_turnos.csv`.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    s_parada = mo.ui.slider(0, 120, step=2, value=24, label=\"Minutos de parada\")\n    s_rend = mo.ui.slider(70, 100, step=1, value=93, label=\"Rendimiento (%)\")\n    s_def = mo.ui.slider(0.0, 5.0, step=0.1, value=0.5, label=\"Defectos (%)\")\n    mo.hstack([s_parada, s_rend, s_def], justify=\"start\", gap=2)\n    return s_def, s_parada, s_rend\n\n\n@app.cell\ndef _(mo, s_def, s_parada, s_rend):\n    disp_s = (480 - s_parada.value) / 480\n    rend_s = s_rend.value / 100\n    cal_s = 1 - s_def.value / 100\n    oee_s = disp_s * rend_s * cal_s\n    mo.md(\n        f\"**Simulador:** Disponibilidad = **{disp_s:.1%}** \u00b7 \"\n        f\"Rendimiento = **{rend_s:.1%}** \u00b7 \"\n        f\"Calidad = **{cal_s:.2%}** \u2192 **OEE = {oee_s:.1%}**\"\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.callout(\n        mo.md(\"**Antes de ejecutar:** \u00bfqu\u00e9 l\u00ednea cre\u00e9s que tiene el peor OEE, y por cu\u00e1l de sus tres factores?\"),\n        kind=\"warn\",\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    calcular_oee = mo.ui.run_button(label=\"Calcular OEE por l\u00ednea\")\n    calcular_oee\n    return (calcular_oee,)\n\n\n@app.cell\ndef _(calcular_oee, mo, plt, prod):\n    mo.stop(\n        not calcular_oee.value,\n        mo.md(\"Anot\u00e1 primero tu predicci\u00f3n y despu\u00e9s apret\u00e1 **Calcular OEE por l\u00ednea**.\"),\n    )\n    res = prod.groupby(\"linea\").agg(\n        turnos=(\"fecha\", \"count\"),\n        u_plan=(\"unidades_planificadas\", \"sum\"),\n        u_prod=(\"unidades_producidas\", \"sum\"),\n        parada=(\"minutos_parada\", \"sum\"),\n        defectos=(\"defectuosos\", \"sum\"),\n    )\n    t_plan = res[\"turnos\"] * 480\n    t_op = t_plan - res[\"parada\"]\n    res[\"disponibilidad_pct\"] = (t_op / t_plan * 100).round(2)\n    res[\"rendimiento_pct\"] = (res[\"u_prod\"] / (t_op * 50) * 100).round(2)\n    res[\"calidad_pct\"] = ((res[\"u_prod\"] - res[\"defectos\"]) / res[\"u_prod\"] * 100).round(2)\n    res[\"oee_pct\"] = (\n        (t_op / t_plan)\n        * (res[\"u_prod\"] / (t_op * 50))\n        * ((res[\"u_prod\"] - res[\"defectos\"]) / res[\"u_prod\"])\n        * 100\n    ).round(2)\n\n    tabla_oee = res[[\"disponibilidad_pct\", \"rendimiento_pct\", \"calidad_pct\", \"oee_pct\"]].reset_index()\n\n    fig3, ax3 = plt.subplots(figsize=(7.5, 3.3))\n    colores = [\"#C2412D\" if v == tabla_oee[\"oee_pct\"].min() else \"#4A82C6\" for v in tabla_oee[\"oee_pct\"]]\n    ax3.bar(tabla_oee[\"linea\"].astype(str), tabla_oee[\"oee_pct\"], color=colores)\n    ax3.set_ylim(80, 92)\n    ax3.set_xlabel(\"l\u00ednea\")\n    ax3.set_ylabel(\"OEE (%)\")\n    ax3.set_title(\"OEE real por l\u00ednea (L\u00e1cteos del Arroyo)\")\n    fig3.tight_layout()\n\n    mo.vstack([\n        mo.ui.table(tabla_oee, selection=None),\n        fig3,\n    ])\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.23.8%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20pandas%20as%20pd%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20return%20mo%2C%20pd%2C%20plt%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Unidad%203%20%C2%B7%20BI%20y%20KPIs%0A%0A%20%20%20%20Versi%C3%B3n%20interactiva%20con%20los%20datos%20industriales%20de%20**L%C3%A1cteos%20del%20Arroyo**%20(%60planta%2Fproduccion_turnos.csv%60%20y%20%60planta%2Ffallas_equipos.csv%60).%20La%20teor%C3%ADa%20completa%20est%C3%A1%20en%20la%20p%C3%A1gina%20de%20la%20unidad.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(pd)%3A%0A%20%20%20%20import%20gzip%0A%20%20%20%20import%20io%0A%20%20%20%20from%20urllib.request%20import%20urlopen%0A%0A%20%20%20%20BASE%20%3D%20%22https%3A%2F%2Flucasjavierperez.github.io%2FCuencaDatos%2Fdatos%2F%22%0A%0A%20%20%20%20def%20tabla(nombre%2C%20version%3D%22limpio%22%2C%20**kw)%3A%0A%20%20%20%20%20%20%20%20data%20%3D%20urlopen(f%22%7BBASE%7D%7Bversion%7D%2F%7Bnombre%7D.csv%22).read()%0A%20%20%20%20%20%20%20%20if%20data%5B%3A2%5D%20%3D%3D%20b%22%5Cx1f%5Cx8b%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20data%20%3D%20gzip.decompress(data)%0A%20%20%20%20%20%20%20%20return%20pd.read_csv(io.BytesIO(data)%2C%20**kw)%0A%0A%20%20%20%20return%20(tabla%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%201%20y%202.%20De%20la%20operaci%C3%B3n%20(OLTP)%20al%20BI%20descriptivo%20y%20diagn%C3%B3stico%0A%0A%20%20%20%20Eleg%C3%AD%20c%C3%B3mo%20agrupar%20%60produccion_turnos.csv%60%20para%20comparar%20la%20tasa%20de%20defectos%20entre%20turnos%20o%20meses.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20corte%20%3D%20mo.ui.radio(%5B%22turno%22%2C%20%22mes%22%5D%2C%20value%3D%22turno%22%2C%20label%3D%22Agrupar%20defectos%20por%22)%0A%20%20%20%20corte%0A%20%20%20%20return%20(corte%2C)%0A%0A%0A%40app.cell%0Adef%20_(corte%2C%20mo%2C%20plt%2C%20tabla)%3A%0A%20%20%20%20prod%20%3D%20tabla(%22planta%2Fproduccion_turnos%22%2C%20parse_dates%3D%5B%22fecha%22%5D)%0A%20%20%20%20fallas%20%3D%20tabla(%22planta%2Ffallas_equipos%22%2C%20parse_dates%3D%5B%22fecha_hora%22%5D)%0A%0A%20%20%20%20if%20corte.value%20%3D%3D%20%22turno%22%3A%0A%20%20%20%20%20%20%20%20grp%20%3D%20prod.groupby(%22turno%22)%5B%5B%22unidades_producidas%22%2C%20%22defectuosos%22%5D%5D.sum()%0A%20%20%20%20%20%20%20%20serie%20%3D%20(grp%5B%22defectuosos%22%5D%20%2F%20grp%5B%22unidades_producidas%22%5D)%20*%20100%0A%20%20%20%20%20%20%20%20titulo%20%3D%20%22Tasa%20de%20defectuosos%20(%25)%20por%20turno%22%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20tmp%20%3D%20prod.assign(mes%3Dprod%5B%22fecha%22%5D.dt.to_period(%22M%22).astype(str))%0A%20%20%20%20%20%20%20%20grp%20%3D%20tmp.groupby(%22mes%22)%5B%5B%22unidades_producidas%22%2C%20%22defectuosos%22%5D%5D.sum()%0A%20%20%20%20%20%20%20%20serie%20%3D%20(grp%5B%22defectuosos%22%5D%20%2F%20grp%5B%22unidades_producidas%22%5D)%20*%20100%0A%20%20%20%20%20%20%20%20titulo%20%3D%20%22Tasa%20de%20defectuosos%20(%25)%20por%20mes%22%0A%0A%20%20%20%20fig1%2C%20ax1%20%3D%20plt.subplots(figsize%3D(8.5%2C%203.6))%0A%20%20%20%20serie.plot(kind%3D%22bar%22%20if%20corte.value%20%3D%3D%20%22turno%22%20else%20%22line%22%2C%20ax%3Dax1)%0A%20%20%20%20ax1.set_ylabel(%22defectuosos%20(%25)%22)%0A%20%20%20%20ax1.set_title(titulo)%0A%20%20%20%20fig1.tight_layout()%0A%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.md(f%22%60produccion_turnos.csv%60%3A%20**%7Blen(prod)%7D**%20filas%20%C2%B7%20%60fallas_equipos.csv%60%3A%20**%7Blen(fallas)%7D**%20eventos.%22)%2C%0A%20%20%20%20%20%20%20%20fig1%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%20(prod%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.callout(%0A%20%20%20%20%20%20%20%20mo.md(%22**Pensalo%3A**%20Si%20el%20reporte%20descriptivo%20muestra%20que%20un%20turno%20tiene%20m%C3%A1s%20defectos%20que%20los%20dem%C3%A1s%2C%20%C2%BFalcanza%20ese%20promedio%20para%20saber%20qu%C3%A9%20hay%20que%20corregir%20en%20la%20planta%3F%22)%2C%0A%20%20%20%20%20%20%20%20kind%3D%22info%22%2C%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%204.%20M%C3%A9trica%20de%20vanidad%20vs.%20KPI%20accionable%0A%0A%20%20%20%20Compar%C3%A1%20el%20acumulado%20de%20unidades%20producidas%20(siempre%20sube)%20contra%20el%20promedio%20mensual%20de%20minutos%20de%20parada.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(plt%2C%20prod)%3A%0A%20%20%20%20mensual_k%20%3D%20prod.assign(mes%3Dprod%5B%22fecha%22%5D.dt.to_period(%22M%22).astype(str)).groupby(%22mes%22).agg(%0A%20%20%20%20%20%20%20%20unidades%3D(%22unidades_producidas%22%2C%20%22sum%22)%2C%0A%20%20%20%20%20%20%20%20parada_media%3D(%22minutos_parada%22%2C%20%22mean%22)%2C%0A%20%20%20%20)%0A%20%20%20%20mensual_k%5B%22acumulado_millones%22%5D%20%3D%20mensual_k%5B%22unidades%22%5D.cumsum()%20%2F%201e6%0A%0A%20%20%20%20fig2%2C%20(ax_a%2C%20ax_b)%20%3D%20plt.subplots(1%2C%202%2C%20figsize%3D(9.5%2C%203.3))%0A%20%20%20%20ax_a.plot(mensual_k%5B%22acumulado_millones%22%5D.values)%0A%20%20%20%20ax_a.set_title(%22M%C3%A9trica%20de%20vanidad%3A%20acumulado%20(M)%22)%0A%20%20%20%20ax_a.set_ylabel(%22millones%20de%20unidades%22)%0A%20%20%20%20ax_b.plot(mensual_k%5B%22parada_media%22%5D.values%2C%20color%3D%22%23C2412D%22)%0A%20%20%20%20ax_b.set_title(%22KPI%20operativo%3A%20parada%20media%20(min%2Fturno)%22)%0A%20%20%20%20ax_b.set_ylabel(%22minutos%22)%0A%20%20%20%20fig2.tight_layout()%0A%20%20%20%20fig2%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%205.%20OEE%20en%20planta%20industrial%0A%0A%20%20%20%20Primero%20prob%C3%A1%20la%20f%C3%B3rmula%20con%20un%20turno%20simulado%20(%60480%20min%60%20a%20%6050%20u%2Fmin%60)%2C%20y%20despu%C3%A9s%20calcul%C3%A1%20el%20OEE%20real%20de%20las%20tres%20l%C3%ADneas%20de%20%60produccion_turnos.csv%60.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20s_parada%20%3D%20mo.ui.slider(0%2C%20120%2C%20step%3D2%2C%20value%3D24%2C%20label%3D%22Minutos%20de%20parada%22)%0A%20%20%20%20s_rend%20%3D%20mo.ui.slider(70%2C%20100%2C%20step%3D1%2C%20value%3D93%2C%20label%3D%22Rendimiento%20(%25)%22)%0A%20%20%20%20s_def%20%3D%20mo.ui.slider(0.0%2C%205.0%2C%20step%3D0.1%2C%20value%3D0.5%2C%20label%3D%22Defectos%20(%25)%22)%0A%20%20%20%20mo.hstack(%5Bs_parada%2C%20s_rend%2C%20s_def%5D%2C%20justify%3D%22start%22%2C%20gap%3D2)%0A%20%20%20%20return%20s_def%2C%20s_parada%2C%20s_rend%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20s_def%2C%20s_parada%2C%20s_rend)%3A%0A%20%20%20%20disp_s%20%3D%20(480%20-%20s_parada.value)%20%2F%20480%0A%20%20%20%20rend_s%20%3D%20s_rend.value%20%2F%20100%0A%20%20%20%20cal_s%20%3D%201%20-%20s_def.value%20%2F%20100%0A%20%20%20%20oee_s%20%3D%20disp_s%20*%20rend_s%20*%20cal_s%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20f%22**Simulador%3A**%20Disponibilidad%20%3D%20**%7Bdisp_s%3A.1%25%7D**%20%C2%B7%20%22%0A%20%20%20%20%20%20%20%20f%22Rendimiento%20%3D%20**%7Brend_s%3A.1%25%7D**%20%C2%B7%20%22%0A%20%20%20%20%20%20%20%20f%22Calidad%20%3D%20**%7Bcal_s%3A.2%25%7D**%20%E2%86%92%20**OEE%20%3D%20%7Boee_s%3A.1%25%7D**%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.callout(%0A%20%20%20%20%20%20%20%20mo.md(%22**Antes%20de%20ejecutar%3A**%20%C2%BFqu%C3%A9%20l%C3%ADnea%20cre%C3%A9s%20que%20tiene%20el%20peor%20OEE%2C%20y%20por%20cu%C3%A1l%20de%20sus%20tres%20factores%3F%22)%2C%0A%20%20%20%20%20%20%20%20kind%3D%22warn%22%2C%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20calcular_oee%20%3D%20mo.ui.run_button(label%3D%22Calcular%20OEE%20por%20l%C3%ADnea%22)%0A%20%20%20%20calcular_oee%0A%20%20%20%20return%20(calcular_oee%2C)%0A%0A%0A%40app.cell%0Adef%20_(calcular_oee%2C%20mo%2C%20plt%2C%20prod)%3A%0A%20%20%20%20mo.stop(%0A%20%20%20%20%20%20%20%20not%20calcular_oee.value%2C%0A%20%20%20%20%20%20%20%20mo.md(%22Anot%C3%A1%20primero%20tu%20predicci%C3%B3n%20y%20despu%C3%A9s%20apret%C3%A1%20**Calcular%20OEE%20por%20l%C3%ADnea**.%22)%2C%0A%20%20%20%20)%0A%20%20%20%20res%20%3D%20prod.groupby(%22linea%22).agg(%0A%20%20%20%20%20%20%20%20turnos%3D(%22fecha%22%2C%20%22count%22)%2C%0A%20%20%20%20%20%20%20%20u_plan%3D(%22unidades_planificadas%22%2C%20%22sum%22)%2C%0A%20%20%20%20%20%20%20%20u_prod%3D(%22unidades_producidas%22%2C%20%22sum%22)%2C%0A%20%20%20%20%20%20%20%20parada%3D(%22minutos_parada%22%2C%20%22sum%22)%2C%0A%20%20%20%20%20%20%20%20defectos%3D(%22defectuosos%22%2C%20%22sum%22)%2C%0A%20%20%20%20)%0A%20%20%20%20t_plan%20%3D%20res%5B%22turnos%22%5D%20*%20480%0A%20%20%20%20t_op%20%3D%20t_plan%20-%20res%5B%22parada%22%5D%0A%20%20%20%20res%5B%22disponibilidad_pct%22%5D%20%3D%20(t_op%20%2F%20t_plan%20*%20100).round(2)%0A%20%20%20%20res%5B%22rendimiento_pct%22%5D%20%3D%20(res%5B%22u_prod%22%5D%20%2F%20(t_op%20*%2050)%20*%20100).round(2)%0A%20%20%20%20res%5B%22calidad_pct%22%5D%20%3D%20((res%5B%22u_prod%22%5D%20-%20res%5B%22defectos%22%5D)%20%2F%20res%5B%22u_prod%22%5D%20*%20100).round(2)%0A%20%20%20%20res%5B%22oee_pct%22%5D%20%3D%20(%0A%20%20%20%20%20%20%20%20(t_op%20%2F%20t_plan)%0A%20%20%20%20%20%20%20%20*%20(res%5B%22u_prod%22%5D%20%2F%20(t_op%20*%2050))%0A%20%20%20%20%20%20%20%20*%20((res%5B%22u_prod%22%5D%20-%20res%5B%22defectos%22%5D)%20%2F%20res%5B%22u_prod%22%5D)%0A%20%20%20%20%20%20%20%20*%20100%0A%20%20%20%20).round(2)%0A%0A%20%20%20%20tabla_oee%20%3D%20res%5B%5B%22disponibilidad_pct%22%2C%20%22rendimiento_pct%22%2C%20%22calidad_pct%22%2C%20%22oee_pct%22%5D%5D.reset_index()%0A%0A%20%20%20%20fig3%2C%20ax3%20%3D%20plt.subplots(figsize%3D(7.5%2C%203.3))%0A%20%20%20%20colores%20%3D%20%5B%22%23C2412D%22%20if%20v%20%3D%3D%20tabla_oee%5B%22oee_pct%22%5D.min()%20else%20%22%234A82C6%22%20for%20v%20in%20tabla_oee%5B%22oee_pct%22%5D%5D%0A%20%20%20%20ax3.bar(tabla_oee%5B%22linea%22%5D.astype(str)%2C%20tabla_oee%5B%22oee_pct%22%5D%2C%20color%3Dcolores)%0A%20%20%20%20ax3.set_ylim(80%2C%2092)%0A%20%20%20%20ax3.set_xlabel(%22l%C3%ADnea%22)%0A%20%20%20%20ax3.set_ylabel(%22OEE%20(%25)%22)%0A%20%20%20%20ax3.set_title(%22OEE%20real%20por%20l%C3%ADnea%20(L%C3%A1cteos%20del%20Arroyo)%22)%0A%20%20%20%20fig3.tight_layout()%0A%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.ui.table(tabla_oee%2C%20selection%3DNone)%2C%0A%20%20%20%20%20%20%20%20fig3%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.23.8",
+            "serverToken": "unused",
+            "config": {"ai": {"custom_providers": {}, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "view": {"showAppCode": true},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

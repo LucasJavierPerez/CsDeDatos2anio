@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 7 — Analítica predictiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 7</span>
+    <h1>Analítica predictiva</h1>
+    <p class="lede">Saber cuántas veces falló una máquina el año pasado es BI; estimar cuándo está por fallar en las próximas horas y decidir si conviene frenarla a revisar es analítica predictiva y prescriptiva.</p>
+    <div class="hero-meta">
+      <span class="dominio">Industria · Lácteos del Arroyo</span>
+      <span class="semanas">Semanas 26–29</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Madurez analítica</p>
+    <h2>De mirar el pasado a anticipar y decidir</h2>
+    <p class="section-lede">El BI tradicional mira por el espejo retrovisor; la analítica predictiva usa señales actuales e historia para mirar hacia adelante, y la prescriptiva elige la mejor acción según los costos.</p>
+
+    <div class="teoria">
+      <figure class="figura">
+        <span class="figura-tit">La escalera analítica · cuatro preguntas de negocio</span>
+        <svg viewBox="0 0 740 206" role="img" aria-label="Escalera analítica en cuatro escalones: descriptiva, diagnóstica, predictiva y prescriptiva">
+          <defs>
+            <marker id="arr-u7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F5F95"/>
+            </marker>
+          </defs>
+
+          <!-- Banda BI vs Avanzada -->
+          <rect x="14" y="12" width="346" height="24" rx="8" fill="#E3DFD6"/>
+          <text x="187" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#4A4F5C">BI TRADICIONAL · MIRA EL PASADO</text>
+
+          <rect x="380" y="12" width="346" height="24" rx="8" fill="#E3EDF8"/>
+          <text x="553" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">ANTICIPA Y OPTIMIZA LA DECISIÓN</text>
+
+          <!-- Escalón 1 -->
+          <rect x="14" y="114" width="168" height="76" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.28)" stroke-width="1.4"/>
+          <text x="26" y="135" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#4A4F5C">1 · DESCRIPTIVA</text>
+          <text x="26" y="155" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">¿Qué pasó?</text>
+          <text x="26" y="175" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Total de fallas por mes</text>
+
+          <!-- Escalón 2 -->
+          <rect x="192" y="92" width="168" height="98" rx="10" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.4"/>
+          <text x="204" y="113" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F5F95">2 · DIAGNÓSTICA</text>
+          <text x="204" y="133" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">¿Por qué pasó?</text>
+          <text x="204" y="153" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Qué equipo falla más</text>
+          <text x="204" y="169" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">y en qué turno</text>
+
+          <!-- Escalón 3 -->
+          <rect x="380" y="68" width="168" height="122" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="392" y="89" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8A5A12">3 · PREDICTIVA</text>
+          <text x="392" y="109" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">¿Qué va a pasar?</text>
+          <text x="392" y="130" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Probabilidad de falla</text>
+          <text x="392" y="146" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">en las próximas 6 h</text>
+          <text x="392" y="168" font-family="JetBrains Mono,monospace" font-size="10" fill="#8A5A12">usa señales previas</text>
+
+          <!-- Escalón 4 -->
+          <rect x="558" y="44" width="168" height="146" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.6"/>
+          <text x="570" y="65" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F6B47">4 · PRESCRIPTIVA</text>
+          <text x="570" y="85" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">¿Qué conviene?</text>
+          <text x="570" y="106" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Fijar el umbral de alerta</text>
+          <text x="570" y="122" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">que minimiza el costo</text>
+          <text x="570" y="138" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">entre revisar o parar</text>
+          <text x="570" y="166" font-family="JetBrains Mono,monospace" font-size="10" fill="#255A3B">regla + costo</text>
+
+          <!-- Flecha diagonal de subida -->
+          <line x1="80" y1="98" x2="546" y2="48" stroke="#2F5F95" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-u7)"/>
+        </svg>
+        <figcaption class="figura-pie">Acá trabajamos el enfoque de negocio: qué pregunta responde cada escalón y qué decisión mejora. La mecánica matemática de los modelos se profundiza en Estadística y en 3º año.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Mirá las columnas de <code>planta/sensores_envasadora.csv</code> (<code>fecha_hora</code>, <code>equipo_id</code>, <code>vibracion_mm_s</code>, <code>temperatura_motor</code>) y de <code>planta/fallas_equipos.csv</code> (132 fallas registradas en <code>ENV-2</code>).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué diferencia hay en el trabajo diario del jefe de mantenimiento entre saber que <code>ENV-2</code> falló 132 veces en tres años y recibir una alerta cuando su vibración anticipa una rotura?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Descriptiva y diagnóstica explican el pasado (BI); predictiva estima qué puede pasar; prescriptiva recomienda qué acción conviene tomar.</li>
+        <li>Un modelo predictivo solo genera valor cuando se traduce en una regla de decisión operativa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Diseño del problema</p>
+    <h2><i>Features</i>, <i>target</i> y fuga de datos</h2>
+    <p class="section-lede">Antes de elegir un algoritmo hay que definir con claridad qué queremos predecir (<i>target</i>) y qué señales existen de verdad antes de que ocurra (<i>features</i>).</p>
+
+    <div class="teoria">
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Target (objetivo)</h3><span class="pill amber">qué predecir</span></div>
+          <p>El evento futuro o valor desconocido que querés anticipar: por ejemplo, si <code>ENV-2</code> va a fallar en las próximas 6 horas.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Features (señales)</h3><span class="pill">entradas</span></div>
+          <p>Variables medidas <b>antes</b> del momento de decisión: vibración actual, temperatura del motor o tendencia de la última hora.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Validación temporal</h3><span class="pill verde">orden real</span></div>
+          <p>Se entrena con el pasado y se evalúa sobre meses posteriores: nunca se mezclan datos futuros con el entrenamiento.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Regla de oro temporal · evitar la fuga de datos (<i>data leakage</i>)</span>
+        <svg viewBox="0 0 740 166" role="img" aria-label="Comparación entre flujo válido usando solo sensores previos a la falla y fuga de datos usando información posterior como minutos de reparación">
+          <defs>
+            <marker id="arr-ok7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F7D52"/>
+            </marker>
+            <marker id="arr-bad7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1,2 L8,5 L1,8 z" fill="#C2412D"/>
+            </marker>
+          </defs>
+
+          <!-- Fila válida -->
+          <rect x="14" y="16" width="212" height="58" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="28" y="37" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#255A3B">✓ HASTA EL INSTANTE t</text>
+          <text x="28" y="56" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Vibración y temperatura</text>
+
+          <line x1="226" y1="45" x2="262" y2="45" stroke="#2F7D52" stroke-width="2" marker-end="url(#arr-ok7)"/>
+
+          <rect x="268" y="16" width="210" height="58" rx="10" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.5"/>
+          <text x="282" y="37" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#2F5F95">PREDICCIÓN PARA t..t+6h</text>
+          <text x="282" y="56" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Dispara alerta preventiva</text>
+
+          <line x1="478" y1="45" x2="514" y2="45" stroke="#2F7D52" stroke-width="2" marker-end="url(#arr-ok7)"/>
+
+          <rect x="520" y="16" width="206" height="58" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.28)" stroke-width="1.4"/>
+          <text x="534" y="37" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#4A4F5C">DESPUÉS OCURRE</text>
+          <text x="534" y="56" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Falla real (se verifica)</text>
+
+          <!-- Fila con leakage -->
+          <rect x="14" y="92" width="712" height="66" rx="10" fill="#FBECE8" stroke="#C2412D" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="30" y="112" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">✕ FUGA DE DATOS (DATA LEAKAGE)</text>
+          <text x="30" y="131" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Usar como entrada una columna que recién aparece cuando ocurre el evento (por ej. «fecha de baja»</text>
+          <text x="30" y="148" font-family="Inter,sans-serif" font-size="12" fill="#161A22">para predecir abandono): en el histórico «adivina» perfecto, pero en producción no existe a tiempo.</text>
+        </svg>
+        <figcaption class="figura-pie">Si una variable solo está disponible después de que el problema ocurrió, usarla como entrada arruina el proyecto cuando sale a producción.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Compará las columnas disponibles en <code>sensores_envasadora.csv</code> contra las columnas de <code>fallas_equipos.csv</code> antes de definir tus entradas.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si entrenaras un modelo de alertas para <code>ENV-2</code> usando <code>minutos_reparacion</code> como una de las variables de entrada?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Las <i>features</i> deben existir antes del momento de predicción; el <i>target</i> es el resultado futuro a estimar.</li>
+        <li>La fuga de datos produce métricas brillantes en prueba y fracaso total en la operación real.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Evaluar desde el negocio</p>
+    <h2>Matriz de confusión, costos asimétricos y desbalanceo</h2>
+    <p class="section-lede">Medir un modelo solo por su porcentaje de aciertos es peligroso cuando el evento que querés detectar ocurre pocas veces y los errores cuestan distinto.</p>
+
+    <div class="teoria">
+      <p>Pensá en un ejemplo genérico: si en un proceso industrial 99 de cada 100 horas son normales y solo 1 hora precede a una falla, un «modelo» tonto que siempre diga <b>«todo normal»</b> acierta el 99 % de las veces… pero no detecta ni una sola falla. Eso pasa por el <b>desbalanceo de clases</b>.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Matriz de confusión y costo asimétrico de los errores</span>
+        <svg viewBox="0 0 740 198" role="img" aria-label="Matriz de confusión 2 por 2 con Verdadero Positivo, Falso Positivo como falsa alarma, Falso Negativo como falla no detectada y Verdadero Negativo">
+          <!-- Cabeceras -->
+          <text x="330" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#161A22">REALIDAD: PRE-FALLA</text>
+          <text x="580" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#161A22">REALIDAD: NORMAL</text>
+          <text x="108" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F5F95">PREDICHO: ALERTA</text>
+          <text x="108" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#4A4F5C">PREDICHO: NORMAL</text>
+
+          <!-- VP -->
+          <rect x="210" y="38" width="240" height="68" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.6"/>
+          <text x="226" y="60" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#255A3B">VP · Verdadero Positivo</text>
+          <text x="226" y="80" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Avisa a tiempo: revisás programado.</text>
+          <text x="226" y="96" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#255A3B">Evita parada imprevista</text>
+
+          <!-- FP -->
+          <rect x="462" y="38" width="260" height="68" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.6"/>
+          <text x="478" y="60" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#8A5A12">FP · Falso Positivo</text>
+          <text x="478" y="80" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Falsa alarma: revisás sin falla.</text>
+          <text x="478" y="96" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8A5A12">Costo bajo/medio (inspección)</text>
+
+          <!-- FN -->
+          <rect x="210" y="118" width="240" height="68" rx="10" fill="#FBECE8" stroke="#C2412D" stroke-width="1.6"/>
+          <text x="226" y="140" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#8E2B1C">FN · Falso Negativo</text>
+          <text x="226" y="160" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Falla sorpresiva sin alerta previa.</text>
+          <text x="226" y="176" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8E2B1C">Costo alto (parada de planta)</text>
+
+          <!-- VN -->
+          <rect x="462" y="118" width="260" height="68" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.24)" stroke-width="1.4"/>
+          <text x="478" y="140" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">VN · Verdadero Negativo</text>
+          <text x="478" y="160" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Operación normal sin interrupción.</text>
+          <text x="478" y="176" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">Costo cero</text>
+        </svg>
+        <figcaption class="figura-pie">Cuando un falso negativo (parada inesperada) cuesta diez o veinte veces más que una inspección preventiva, optimizar solo el porcentaje de aciertos lleva a la peor decisión económica.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Simulador de umbral de alerta y costo económico</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Simulación ilustrativa sobre una línea piloto de <b>1.000 horas</b> (<b>30 horas</b> pre-falla y <b>970</b> normales). Mové el umbral de vibración y los costos de error para ver cómo cambian la matriz y el costo total.</p>
+        <div class="pred-sliders">
+          <label class="pred-ctrl"><span>Umbral de alerta: <b id="v-th">4,3</b> mm/s</span><input id="sl-th" type="range" min="3.0" max="6.0" step="0.1" value="4.3"></label>
+          <label class="pred-ctrl"><span>Costo falsa alarma (FP): <b>$ <span id="v-fp">120</span></b></span><input id="sl-fp" type="range" min="40" max="400" step="20" value="120"></label>
+          <label class="pred-ctrl"><span>Costo parada inesperada (FN): <b>$ <span id="v-fn">2.500</span></b></span><input id="sl-fn" type="range" min="500" max="5000" step="100" value="2500"></label>
+        </div>
+        <div id="pred-kpis" class="pred-kpis" aria-live="polite"></div>
+        <div id="pred-matriz" class="pred-matriz" aria-live="polite"></div>
+        <svg id="pred-svg" viewBox="0 0 700 185" style="margin-top:14px;" role="img" aria-label="Curva de costo económico total según el umbral de vibración"></svg>
+        <p class="demo-caption" id="pred-cap"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Calculá en el notebook la tasa real de horas previas a una falla en <code>ENV-2</code> (cruzando <code>sensores_envasadora.csv</code> y <code>fallas_equipos.csv</code>) y comparala contra un modelo trivial que nunca dispara alerta.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué un modelo con 98 % de aciertos podría no servir para el mantenimiento?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>En datos desbalanceados, la exactitud global (<i>accuracy</i>) engaña porque acierta fácil la clase mayoritaria.</li>
+        <li>Elegir el umbral de decisión requiere balancear falsos positivos y falsos negativos según su costo real en el negocio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Casos de negocio</p>
+    <h2>Cinco problemas predictivos clásicos</h2>
+    <p class="section-lede">Casi todos los proyectos predictivos en organizaciones se apoyan en uno de estos cinco esquemas, definidos por su <i>target</i>, su horizonte y su costo de error.</p>
+
+    <div class="teoria">
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Mantenimiento predictivo</h3><span class="pill rojo">fallas</span></div>
+          <p><b>Target:</b> falla en las próximas horas. <b>Features:</b> vibración, temperatura, horas desde la última intervención.</p>
+          <p><b>Costo asimétrico:</b> parar por sorpresa cuesta mucho más que revisar antes.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Demanda o rinde</h3><span class="pill verde">volumen</span></div>
+          <p><b>Target:</b> litros semanales, demanda de stock o kg/ha. <b>Features:</b> lluvia, fecha, temperatura, campaña.</p>
+          <p><b>Conexión:</b> se apoya en la regresión que viste en Estadística.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Abandono (<i>churn</i>)</h3><span class="pill amber">retención</span></div>
+          <p><b>Target:</b> cliente deja de comprar en 30–60 días. <b>Features:</b> caída de frecuencia, reclamos, tickets abiertos.</p>
+          <p><b>Acción:</b> contacto comercial preventivo antes de perder la cuenta.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit"><i>Scoring</i> crediticio</h3><span class="pill">riesgo</span></div>
+          <p><b>Target:</b> probabilidad de atraso o incobrabilidad. <b>Features:</b> historial de pagos, flujo de cobros, deuda.</p>
+          <p><b>Cuidado:</b> impacto legal y sesgos (tema de la Unidad 8).</p>
+        </div>
+        <div class="tarjeta" style="grid-column:1 / -1;">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Sistemas de recomendación</h3><span class="pill neutro">afinidad</span></div>
+          <p><b>Target:</b> qué producto o insumo tiene mayor probabilidad de servirle a un cliente según compras anteriores y perfiles parecidos. <b>Métrica de negocio:</b> ticket promedio o adopción útil sin saturar.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Mirá <code>planta/ensayo_film.csv</code> (80 lotes entre proveedor A y B) y distinguí qué pregunta sobre ese archivo es comparativa (Estadística) y qué pregunta sería predictiva para los próximos lotes.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué en un caso de abandono de clientes (<i>churn</i>) o <i>scoring</i> crediticio tampoco alcanza con mirar el porcentaje total de aciertos sin pesar el costo de cada error?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Mantenimiento, demanda/rinde, <i>churn</i>, <i>scoring</i> y recomendación comparten la misma lógica: definir <i>target</i>, <i>features</i> válidas y costos de error.</li>
+        <li>La métrica estadística guía la técnica; la matriz de costos define si sirve para el negocio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Proponer un modelo simple y verificarlo contra la base</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Contexto de Lácteos del Arroyo:
+- Tablas: sensores_envasadora.csv (filtrar equipo_id == "ENV-2") y fallas_equipos.csv (equipo_id == "ENV-2").
+- Target: pre_falla_6h = True si ocurre una falla de ENV-2 en las 6 horas posteriores a fecha_hora.
+- Validación temporal: entrenar con datos hasta 2024-06-30 y evaluar en 2024-07-01 en adelante.
+Proponé una regla simple o modelo base con vibracion_mm_s y temperatura_motor, y reportá:
+1) Acierto del modelo trivial ("nunca alerta").
+2) Matriz de confusión (VP, FP, FN, VN) en el período de prueba.
+3) Cobertura de fallas (recall) vs falsas alarmas.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Separó entrenamiento pasado y prueba futura en el tiempo (sin mezclar horas aleatorias)?</li>
+            <li>¿Incluyó la línea base trivial para no vender un porcentaje inflado por desbalanceo?</li>
+            <li>¿Evaluó falsos negativos y falsas alarmas en lugar de mostrar solo <i>accuracy</i>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Definí la pregunta predictiva de tu negocio</h2>
+      <p>Elegí un problema de tu dominio que valga la pena anticipar y dejá por escrito: <b>(1)</b> <i>target</i> exacto y horizonte temporal; <b>(2)</b> <i>features</i> disponibles antes del evento (sin fuga de datos); <b>(3)</b> línea base trivial actual; <b>(4)</b> qué cuesta más en tu negocio: un falso positivo o un falso negativo.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook armás el <i>target</i> de ventana previa a la falla para <code>ENV-2</code> en <code>sensores_envasadora.csv</code>, comparás la vibración normal frente a las horas previas y medís el costo de distintos umbrales.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u7/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u7.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u7.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  .pred-sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+  .pred-ctrl{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;border-radius:10px;border:1px solid var(--line);}
+  .pred-ctrl b{color:var(--ink);font-family:'JetBrains Mono',monospace;}
+  .pred-ctrl input[type=range]{width:100%;accent-color:var(--acento);}
+  .pred-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+  .pred-kpi{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .pred-kpi.warn{background:var(--rojo-soft);border-color:rgba(194,65,45,0.45);}
+  .pred-kpi.ok{background:var(--sage-soft);border-color:rgba(62,142,95,0.45);}
+  .pred-kpi .pk-lab{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+  .pred-kpi .pk-val{display:block;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .pred-matriz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+  .pm-cel{border-radius:8px;padding:9px 11px;border:1px solid var(--line);font-size:12.5px;}
+  .pm-cel b{display:block;font-family:'JetBrains Mono',monospace;font-size:15px;margin-top:2px;}
+  @media (max-width:760px){
+    .pred-sliders{grid-template-columns:1fr;}
+    .pred-kpis,.pred-matriz{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+</style>
+
+<script>
+(function () {
+  /* Simulación determinista sobre 1000 horas ilustrativas (30 pre-falla, 970 normales) */
+  function erfApprox(x) {
+    var s = x >= 0 ? 1 : -1;
+    x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  function probGe(th, mu, sd) {
+    var z = (th - mu) / (sd * Math.SQRT2);
+    return 0.5 * (1 - erfApprox(z));
+  }
+  function statsAt(th, cFP, cFN) {
+    var nPos = 30, nNeg = 970;
+    var vp = Math.round(nPos * probGe(th, 5.2, 0.85));
+    var fn = nPos - vp;
+    var fp = Math.round(nNeg * probGe(th, 2.8, 0.75));
+    var vn = nNeg - fp;
+    var acc = (vp + vn) / 1000;
+    var rec = vp / nPos;
+    var costo = fp * cFP + fn * cFN;
+    return { vp: vp, fp: fp, fn: fn, vn: vn, acc: acc, rec: rec, costo: costo };
+  }
+
+  var slTh = document.getElementById("sl-th");
+  var slFp = document.getElementById("sl-fp");
+  var slFn = document.getElementById("sl-fn");
+  var vTh = document.getElementById("v-th");
+  var vFp = document.getElementById("v-fp");
+  var vFn = document.getElementById("v-fn");
+  var kpis = document.getElementById("pred-kpis");
+  var mat = document.getElementById("pred-matriz");
+  var svg = document.getElementById("pred-svg");
+  var cap = document.getElementById("pred-cap");
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function render() {
+    var th = parseFloat(slTh.value);
+    var cFP = parseInt(slFp.value, 10);
+    var cFN = parseInt(slFn.value, 10);
+
+    vTh.textContent = fmt(th, 1);
+    vFp.textContent = cFP.toLocaleString("es-AR");
+    vFn.textContent = cFN.toLocaleString("es-AR");
+
+    var s = statsAt(th, cFP, cFN);
+    var recPct = s.rec * 100;
+    kpis.innerHTML =
+      '<div class="pred-kpi"><span class="pk-lab">Acierto global</span><span class="pk-val">' + fmt(s.acc * 100, 1) + '%</span></div>' +
+      '<div class="pred-kpi ' + (recPct >= 75 ? 'ok' : 'warn') + '"><span class="pk-lab">Fallas detectadas</span><span class="pk-val">' + fmt(recPct, 0) + '% (' + s.vp + '/30)</span></div>' +
+      '<div class="pred-kpi"><span class="pk-lab">Falsas alarmas</span><span class="pk-val">' + s.fp + '</span></div>' +
+      '<div class="pred-kpi warn"><span class="pk-lab">Costo total errores</span><span class="pk-val">$ ' + s.costo.toLocaleString("es-AR") + '</span></div>';
+
+    mat.innerHTML =
+      '<div class="pm-cel" style="background:var(--sage-soft);">VP (a tiempo)<b>' + s.vp + '</b></div>' +
+      '<div class="pm-cel" style="background:var(--amber-soft);">FP (falsa alarma)<b>' + s.fp + '</b></div>' +
+      '<div class="pm-cel" style="background:var(--rojo-soft);">FN (parada sorpresa)<b>' + s.fn + '</b></div>' +
+      '<div class="pm-cel" style="background:var(--paper);">VN (normal)<b>' + s.vn + '</b></div>';
+
+    /* Curva de costo de 3.0 a 6.0 */
+    var pts = [];
+    var best = null;
+    var maxCost = 1;
+    for (var t = 3.0; t <= 6.01; t += 0.1) {
+      var st = statsAt(t, cFP, cFN);
+      pts.push({ t: Math.round(t * 10) / 10, c: st.costo });
+      if (st.costo > maxCost) maxCost = st.costo;
+      if (!best || st.costo < best.c) best = { t: Math.round(t * 10) / 10, c: st.costo };
+    }
+
+    var W = 700, H = 185, ml = 64, mr = 20, mt = 22, mb = 32;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    function xPos(t) { return ml + ((t - 3.0) / 3.0) * pw; }
+    function yPos(c) { return mt + ph - (c / (maxCost * 1.08)) * ph; }
+
+    var out = "";
+    [0, 0.5, 1].forEach(function (f) {
+      var val = Math.round(maxCost * f);
+      var y = yPos(val);
+      out += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="rgba(22,26,34,0.08)"/>';
+      out += '<text x="' + (ml - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">$ ' + val.toLocaleString("es-AR") + '</text>';
+    });
+
+    var poly = pts.map(function (p) { return xPos(p.t).toFixed(1) + "," + yPos(p.c).toFixed(1); }).join(" ");
+    out += '<polyline points="' + poly + '" fill="none" stroke="#4A82C6" stroke-width="2.4"/>';
+
+    /* Óptimo */
+    var bx = xPos(best.t), by = yPos(best.c);
+    out += '<line x1="' + bx.toFixed(1) + '" y1="' + mt + '" x2="' + bx.toFixed(1) + '" y2="' + (H - mb) + '" stroke="#2F7D52" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    out += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="4.5" fill="#2F7D52"/>';
+    out += '<text x="' + Math.min(W - mr - 70, Math.max(ml + 70, bx)).toFixed(1) + '" y="' + (mt - 6) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#255A3B">Óptimo: ' + fmt(best.t, 1) + ' mm/s ($ ' + best.c.toLocaleString("es-AR") + ')</text>';
+
+    /* Actual */
+    var ax = xPos(th), ay = yPos(s.costo);
+    out += '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="6" fill="#C2412D" stroke="#ffffff" stroke-width="2"/>';
+
+    [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0].forEach(function (tk) {
+      out += '<text x="' + xPos(tk).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">' + fmt(tk, 1) + '</text>';
+    });
+
+    svg.innerHTML = out;
+    cap.innerHTML = 'Subí el umbral hacia 6,0 mm/s para ver cómo sube el <b>acierto global</b> cerca de 97 % mientras se escapan casi todas las fallas y se dispara el costo de paradas.';
+  }
+
+  slTh.addEventListener("input", render);
+  slFp.addEventListener("input", render);
+  slFn.addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body>
+</html>
