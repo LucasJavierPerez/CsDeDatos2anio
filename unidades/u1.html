@@ -31,7 +31,7 @@
   <section class="tema" id="s1">
     <p class="kicker">De dato a decisión</p>
     <h2>790 no dice nada solo</h2>
-    <p class="section-lede">Un número guardado en una planilla todavía no sirve para decidir. Hay que entender qué le falta para llegar a serlo.</p>
+    <p class="section-lede">Un valor guardado en una planilla es solo el punto de partida: de ahí a una decisión hay un camino.</p>
 
     <div class="teoria">
       <p>Se suele ordenar lo que sabemos en cuatro niveles, la <b>pirámide DIKW</b> (por sus siglas en inglés). Cada nivel se construye sobre el anterior y agrega algo.</p>
@@ -42,7 +42,7 @@
       <div class="definicion"><span class="termino">Sabiduría</span><p>Criterio para elegir entre alternativas razonables, pesando valores, costos y consecuencias más allá de la regla.</p></div>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo en el tambo</span>
-        <p><b>Dato:</b> <code>25</code>. <b>Información:</b> la vaca V015 dio 25 litros en el control del 10/7/2022. <b>Conocimiento:</b> una vaca con pocos días en leche suele dar más que una cerca del secado, así que 25 litros es esperable si parió hace poco. <b>Sabiduría:</b> decidir si conviene adelantar el secado de una vaca que da buena leche pero viene flaca, algo que ninguna regla resuelve sola.</p>
+        <p><b>Dato:</b> <code>19,8</code>. <b>Información:</b> la vaca V001 dio 19,8 litros en el control del 10/7/2022, con 242 días en leche. <b>Conocimiento:</b> una vaca con muchos días en leche da menos que una recién parida, así que 19,8 litros a los 242 días es un valor esperable. <b>Sabiduría:</b> decidir si conviene adelantar el secado de una vaca que da buena leche pero viene flaca, algo que ninguna regla resuelve sola.</p>
       </div>
 
       <p>Lo que convierte un dato en información es su <b>contexto</b>, y el contexto se guarda como <b>metadato</b>.</p>
@@ -61,7 +61,7 @@
       <table class="dataset">
         <thead><tr><th>fecha</th><th>vaca_id</th><th>numero_lactancia</th><th>dias_en_leche</th><th>litros_dia</th><th>grasa_pct</th><th>proteina_pct</th><th>rcs_miles_ml</th></tr></thead>
         <tbody>
-          <tr><td>2022-07-10</td><td>V001</td><td>2</td><td>242</td><td>19,8</td><td>…</td><td>…</td><td>790</td></tr>
+          <tr><td>2022-07-10</td><td>V001</td><td>2</td><td>242</td><td>19,8</td><td>3,34</td><td>3,26</td><td>790</td></tr>
         </tbody>
       </table>
     </div>
@@ -74,7 +74,7 @@
       <span class="resumen-tit">Para retener</span>
       <ul>
         <li>La pirámide DIKW tiene cuatro niveles: dato, información, conocimiento y sabiduría.</li>
-        <li>El metadato describe un dato: qué, cuándo, de quién y en qué unidad.</li>
+        <li>El metadato describe al dato: sin él, el dato no se puede interpretar.</li>
         <li>Estructurado (tabla), semiestructurado (JSON) y no estructurado (fotos, audio) son tres formas de organizar los datos.</li>
       </ul>
     </div>
@@ -100,9 +100,9 @@
 
       <p>Cada nivel usa un tipo distinto de <b>sistema de información</b>:</p>
       <ul>
-        <li><b>Sistemas transaccionales (TPS):</b> registran los hechos del día a día, uno por uno (una venta, un pedido). Son la fuente de los datos.</li>
-        <li><b>Sistemas de información de gestión (MIS):</b> resumen lo registrado en informes periódicos para controlar lo que se planificó.</li>
-        <li><b>Sistemas de apoyo a la decisión (DSS):</b> permiten explorar escenarios y comparar alternativas para decisiones poco repetitivas.</li>
+        <li><b>Sistemas transaccionales (TPS), nivel operativo:</b> registran los hechos del día a día, uno por uno. Son la fuente de los datos. En el tambo: anotar los litros de cada ordeñe o cada entrega a la usina.</li>
+        <li><b>Sistemas de información de gestión (MIS), nivel táctico:</b> resumen lo registrado en informes periódicos para controlar lo que se planificó. En el tambo: un informe mensual con los litros por vaca y por lote.</li>
+        <li><b>Sistemas de apoyo a la decisión (DSS), nivel estratégico:</b> permiten explorar escenarios y comparar alternativas para decisiones poco repetitivas. En el tambo: simular qué pasa con la producción y los costos si se amplía el rodeo.</li>
       </ul>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo de la fábrica de quesos</span>
@@ -134,7 +134,7 @@
         <li>Organización: personas, recursos y objetivos; la estructura se dibuja en un organigrama.</li>
         <li>Tres niveles de decisión: operativo (diario), táctico (semanas o meses) y estratégico (años).</li>
         <li>Procesos primarios (crean el producto) y de apoyo (lo sostienen).</li>
-        <li>Sistemas de información: TPS registra, MIS resume e informa, DSS ayuda a decidir.</li>
+        <li>Sistemas de información: TPS (operativo) registra, MIS (táctico) resume e informa, DSS (estratégico) ayuda a decidir.</li>
       </ul>
     </div>
   </section>
@@ -163,7 +163,7 @@
       <div class="demo-tabs"><button type="button" class="demo-tab active">Mapa del tambo</button></div>
       <div class="demo-body active">
         <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);">Elegí un proceso y mirá qué tabla genera, cada cuánto, quién la usa y qué decide.</p>
-        <div id="mapa-botones" role="group" aria-label="Procesos del tambo" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;"></div>
+        <div id="mapa-botones" role="group" aria-label="Procesos del tambo" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;"></div>
         <div id="mapa-panel" aria-live="polite" style="margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden;"></div>
         <p class="demo-caption" id="mapa-caption"></p>
       </div>
@@ -179,7 +179,7 @@
       <ul>
         <li>El mapa proceso → dato → decisión ordena una organización: de qué proceso sale cada dato y qué decisión alimenta.</li>
         <li>La granularidad es lo que representa cada fila (vaca, día, mes, entrega); se puede resumir hacia arriba, no al revés.</li>
-        <li>Un dato puede nacer en una organización y usarse en otra.</li>
+        <li>Cada tabla del tambo se puede ubicar en el mapa: proceso que la genera, frecuencia, usuarios y decisión.</li>
       </ul>
     </div>
   </section>
@@ -196,7 +196,7 @@
         <li><b>Volumen:</b> cuántos datos hay (un collar que reporta cada minuto genera más de mil lecturas por vaca por día).</li>
         <li><b>Velocidad:</b> con qué rapidez llegan y con qué rapidez hay que usarlos.</li>
         <li><b>Variedad:</b> formatos distintos: tablas, JSON, imágenes, audio.</li>
-        <li><b>Veracidad:</b> cuánta confianza merecen. Es la que se mide con la calidad.</li>
+        <li><b>Veracidad:</b> cuánta confianza merecen. Es la que se evalúa con las dimensiones de calidad.</li>
       </ul>
 
       <p>La <b>calidad de datos</b> no es una sola cosa. Se evalúa en varias dimensiones:</p>
@@ -335,7 +335,7 @@
   #mapa-panel .fila:first-child{border-top:0;}
   #mapa-panel .fila b{color:var(--ink-soft);font-weight:600;}
   #mapa-panel .fila span{min-width:0;overflow-wrap:anywhere;}
-  @media (max-width:640px){
+  @media (max-width:760px){
     #mapa-botones{grid-template-columns:1fr !important;}
     #mapa-panel .fila{grid-template-columns:1fr;gap:2px;}
   }
