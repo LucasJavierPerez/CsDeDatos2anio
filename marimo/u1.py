@@ -25,10 +25,17 @@ def _(mo):
 
 @app.cell
 def _(pd):
+    import gzip
+    import io
+    from urllib.request import urlopen
+
     BASE = "https://lucasjavierperez.github.io/CuencaDatos/datos/"
 
     def tabla(nombre, version="limpio", **kw):
-        return pd.read_csv(f"{BASE}{version}/{nombre}.csv", **kw)
+        data = urlopen(f"{BASE}{version}/{nombre}.csv").read()
+        if data[:2] == b"\x1f\x8b":
+            data = gzip.decompress(data)
+        return pd.read_csv(io.BytesIO(data), **kw)
 
     return (tabla,)
 
