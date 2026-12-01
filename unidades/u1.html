@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 1 — Datos, información y organizaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body class="materia-cdd">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de Datos · Unidad 1</span>
+    <h1>Datos, información y organizaciones</h1>
+    <p class="lede">Un tambo genera datos todos los días. La pregunta es cuáles se vuelven información para decidir, quién decide y qué hace falta saber del negocio para entenderlos.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tambo</span>
+      <span class="semanas">Semanas 1–4</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">De dato a decisión</p>
+    <h2>790 no dice nada solo</h2>
+    <p class="section-lede">Un número guardado en una planilla todavía no sirve para decidir. Hay que entender qué le falta para llegar a serlo.</p>
+
+    <div class="teoria">
+      <p>Se suele ordenar lo que sabemos en cuatro niveles, la <b>pirámide DIKW</b> (por sus siglas en inglés). Cada nivel se construye sobre el anterior y agrega algo.</p>
+
+      <div class="definicion"><span class="termino">Dato</span><p>Un valor registrado, sin interpretar. Es la materia prima: un número, una palabra, una fecha.</p></div>
+      <div class="definicion"><span class="termino">Información</span><p>Datos con contexto, organizados de modo que respondan una pregunta: qué se midió, cuándo, a quién y en qué unidad.</p></div>
+      <div class="definicion"><span class="termino">Conocimiento</span><p>Información combinada con experiencia y reglas, que permite explicar o prever algo y saber qué hacer en un caso.</p></div>
+      <div class="definicion"><span class="termino">Sabiduría</span><p>Criterio para elegir entre alternativas razonables, pesando valores, costos y consecuencias más allá de la regla.</p></div>
+
+      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo en el tambo</span>
+        <p><b>Dato:</b> <code>25</code>. <b>Información:</b> la vaca V015 dio 25 litros en el control del 10/7/2022. <b>Conocimiento:</b> una vaca con pocos días en leche suele dar más que una cerca del secado, así que 25 litros es esperable si parió hace poco. <b>Sabiduría:</b> decidir si conviene adelantar el secado de una vaca que da buena leche pero viene flaca, algo que ninguna regla resuelve sola.</p>
+      </div>
+
+      <p>Lo que convierte un dato en información es su <b>contexto</b>, y el contexto se guarda como <b>metadato</b>.</p>
+      <div class="definicion"><span class="termino">Metadato</span><p>Dato que describe a otro dato. Responde, como mínimo: <b>qué</b> se midió, <b>cuándo</b>, <b>de quién</b> (o de qué) y <b>en qué unidad</b>. Una columna <code>peso</code> con valor 480 puede ser kilos de una vaca o gramos de un queso: sin el metadato no se sabe.</p></div>
+
+      <p>Los datos también se distinguen por cómo están organizados:</p>
+      <ul>
+        <li><b>Estructurados:</b> filas y columnas con un esquema fijo, como una tabla de base de datos o un CSV.</li>
+        <li><b>Semiestructurados:</b> tienen etiquetas pero no una tabla rígida; cada registro puede traer campos distintos. Por ejemplo, el JSON que envía un collar de actividad, como <code>{"collar": "C-12", "pasos": 5400, "rumia_min": 410}</code>.</li>
+        <li><b>No estructurados:</b> sin esquema, como las fotos de las pezuñas o los audios donde el veterinario dicta una revisión. Contienen información, pero hay que procesarlos antes de analizarlos como tabla.</li>
+      </ul>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Mirá el primer registro de <code>control_lechero.csv</code>: V001, 10/7/2022, RCS 790.</p>
+    <div class="tabla">
+      <table class="dataset">
+        <thead><tr><th>fecha</th><th>vaca_id</th><th>numero_lactancia</th><th>dias_en_leche</th><th>litros_dia</th><th>grasa_pct</th><th>proteina_pct</th><th>rcs_miles_ml</th></tr></thead>
+        <tbody>
+          <tr><td>2022-07-10</td><td>V001</td><td>2</td><td>242</td><td>19,8</td><td>…</td><td>…</td><td>790</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué 790 solo no le dice nada al tambero?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>La pirámide DIKW tiene cuatro niveles: dato, información, conocimiento y sabiduría.</li>
+        <li>El metadato describe un dato: qué, cuándo, de quién y en qué unidad.</li>
+        <li>Estructurado (tabla), semiestructurado (JSON) y no estructurado (fotos, audio) son tres formas de organizar los datos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">La organización</p>
+    <h2>El tambo como organización</h2>
+    <p class="section-lede">Los datos no se generan ni se usan en el vacío: los producen y los consumen personas con funciones distintas.</p>
+
+    <div class="teoria">
+      <div class="definicion"><span class="termino">Organización</span><p>Conjunto de personas que usan recursos (animales, máquinas, dinero, información) para lograr objetivos que ninguna lograría sola. Un tambo, una planta láctea y un colegio son organizaciones.</p></div>
+      <p>La <b>estructura</b> dice quién se ocupa de qué y quién responde ante quién; se dibuja en un <b>organigrama</b>. Según el alcance de lo que se decide, se distinguen tres niveles:</p>
+      <ul>
+        <li><b>Operativo:</b> decisiones diarias y de corto plazo, sobre tareas concretas. Ejemplo: qué lote de vacas entra primero a la sala de ordeñe hoy.</li>
+        <li><b>Táctico:</b> decisiones de semanas o meses, para cumplir lo planeado. Ejemplo: cuánto alimento comprar para el trimestre.</li>
+        <li><b>Estratégico:</b> decisiones de años, sobre el rumbo y las inversiones. Ejemplo: ampliar el rodeo o construir una segunda sala.</li>
+      </ul>
+
+      <p>El trabajo de una organización se divide en <b>procesos</b>. La <b>cadena de valor</b> de Porter los separa en dos grupos:</p>
+      <div class="definicion"><span class="termino">Procesos primarios y de apoyo</span><p>Los <b>primarios</b> crean directamente el producto o servicio (en una fábrica de quesos: recibir la leche, elaborar, madurar, vender). Los de <b>apoyo</b> hacen posible que los primarios funcionen (compras, mantenimiento, administración de personal).</p></div>
+
+      <p>Cada nivel usa un tipo distinto de <b>sistema de información</b>:</p>
+      <ul>
+        <li><b>Sistemas transaccionales (TPS):</b> registran los hechos del día a día, uno por uno (una venta, un pedido). Son la fuente de los datos.</li>
+        <li><b>Sistemas de información de gestión (MIS):</b> resumen lo registrado en informes periódicos para controlar lo que se planificó.</li>
+        <li><b>Sistemas de apoyo a la decisión (DSS):</b> permiten explorar escenarios y comparar alternativas para decisiones poco repetitivas.</li>
+      </ul>
+
+      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo de la fábrica de quesos</span>
+        <p>La balanza de recepción registra cada camión (TPS). Un informe semanal suma los kilos recibidos por proveedor (MIS). Un modelo que simula qué pasa con las ganancias si se compra una cuba más grande ayuda a la dirección a decidir (DSS). El mismo origen, tres usos y tres niveles de decisión.</p>
+      </div>
+
+      <p>En el tambo los procesos son el <b>ordeñe</b>, el <b>control lechero</b>, la <b>reproducción</b>, la <b>sanidad</b> y la <b>venta a la usina</b>. En <code>personal.csv</code> aparecen tres roles: el <b>encargado</b> (uno por turno), los <b>ordeñadores</b> y el <b>tractorista</b>. El veterinario es externo: no figura en esa tabla.</p>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Ubicá cada rol de <code>personal.csv</code> en un nivel de decisión. Alcanza con ver cuántas personas hay de cada rol en cada turno.</p>
+    <div class="tabla">
+      <table class="dataset">
+        <thead><tr><th>rol</th><th>mañana</th><th>tarde</th><th>noche</th></tr></thead>
+        <tbody>
+          <tr><td>encargado</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>ordeñador</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td>tractorista</td><td>1</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Quién decide con el RCS del tanque y quién con el RCS de cada vaca?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Organización: personas, recursos y objetivos; la estructura se dibuja en un organigrama.</li>
+        <li>Tres niveles de decisión: operativo (diario), táctico (semanas o meses) y estratégico (años).</li>
+        <li>Procesos primarios (crean el producto) y de apoyo (lo sostienen).</li>
+        <li>Sistemas de información: TPS registra, MIS resume e informa, DSS ayuda a decidir.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Dónde nacen los datos</p>
+    <h2>Proceso, dato, decisión</h2>
+    <p class="section-lede">Cada tabla es la huella de un proceso, y existe porque alguien necesita decidir algo con ella.</p>
+
+    <div class="teoria">
+      <p>Un buen punto de partida para entender los datos de una organización es el <b>mapa proceso → dato → decisión</b>: qué proceso genera cada dato, cada cuánto, y qué decisión alimenta. Si una tabla no tiene una decisión detrás, probablemente nadie la mira.</p>
+
+      <div class="definicion"><span class="termino">Granularidad</span><p>El nivel de detalle de cada fila: qué representa un registro. Puede ser por animal, por día, por mes, por entrega. Un dato más fino se puede resumir hacia arriba (de diario a mensual), pero uno agregado no se puede volver a abrir.</p></div>
+
+      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo con otra granularidad</span>
+        <p>Los litros de leche se pueden registrar por vaca y por ordeñe (fila fina), por vaca y por mes (el control lechero) o como el total del tambo en el año. Con el total anual no hay forma de saber qué vaca dio cuánto; con el registro por ordeñe sí se puede reconstruir el total.</p>
+      </div>
+
+      <p>Además, el dato <b>cruza fronteras entre organizaciones</b>. El tanque del tambo se vacía en un camión y llega a la planta, que acepta o rechaza la leche (rechaza con RCS &gt; 500 o UFC &gt; 200) y paga según su calidad. El dato nace en un proceso de una organización y se consume en otra.</p>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Para cada tabla del tambo, anotá qué proceso la genera, cada cuánto y quién la usa. Probalo en la demo.</p>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Mapa del tambo</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);">Elegí un proceso y mirá qué tabla genera, cada cuánto, quién la usa y qué decide.</p>
+        <div id="mapa-botones" role="group" aria-label="Procesos del tambo" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;"></div>
+        <div id="mapa-panel" aria-live="polite" style="margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden;"></div>
+        <p class="demo-caption" id="mapa-caption"></p>
+      </div>
+    </div>
+
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si la planta no recibiera el RCS del tanque?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El mapa proceso → dato → decisión ordena una organización: de qué proceso sale cada dato y qué decisión alimenta.</li>
+        <li>La granularidad es lo que representa cada fila (vaca, día, mes, entrega); se puede resumir hacia arriba, no al revés.</li>
+        <li>Un dato puede nacer en una organización y usarse en otra.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Problemas de hoy</p>
+    <h2>Muchos datos no son buenos datos</h2>
+    <p class="section-lede">Tener muchos datos no alcanza: también importa cuántos llegan, qué tan rápido y cuánto se puede confiar en ellos.</p>
+
+    <div class="teoria">
+      <p>Los desafíos de los datos actuales se resumen en cuatro «V»:</p>
+      <ul>
+        <li><b>Volumen:</b> cuántos datos hay (un collar que reporta cada minuto genera más de mil lecturas por vaca por día).</li>
+        <li><b>Velocidad:</b> con qué rapidez llegan y con qué rapidez hay que usarlos.</li>
+        <li><b>Variedad:</b> formatos distintos: tablas, JSON, imágenes, audio.</li>
+        <li><b>Veracidad:</b> cuánta confianza merecen. Es la que se mide con la calidad.</li>
+      </ul>
+
+      <p>La <b>calidad de datos</b> no es una sola cosa. Se evalúa en varias dimensiones:</p>
+      <div class="definicion"><span class="termino">Exactitud</span><p>El dato coincide con la realidad. <i>Ejemplo:</i> si la vaca dio 19,8 L y la planilla dice 198, no es exacto.</p></div>
+      <div class="definicion"><span class="termino">Completitud</span><p>No faltan los datos que deberían estar. <i>Ejemplo:</i> un control sin el porcentaje de grasa de algunas vacas.</p></div>
+      <div class="definicion"><span class="termino">Consistencia</span><p>El mismo hecho se escribe siempre igual y no se contradice entre tablas. <i>Ejemplo:</i> fechas como <code>10/7/2022</code> en unas filas y <code>2022-07-10</code> en otras; o litros en una planilla y kilos en otra.</p></div>
+      <div class="definicion"><span class="termino">Oportunidad</span><p>El dato está disponible a tiempo para la decisión que sirve. <i>Ejemplo:</i> el resultado del análisis de bacterias llega cuando la leche ya se entregó.</p></div>
+      <div class="definicion"><span class="termino">Unicidad</span><p>Cada cosa aparece una sola vez. <i>Ejemplo:</i> una vaca cargada dos veces en el listado, con dos filas distintas.</p></div>
+
+      <p>Por último, un <b>silo de información</b> es un conjunto de datos que queda aislado dentro de un área o de una organización y no se cruza con el resto: el veterinario anota los tratamientos en su cuaderno, el encargado las vacas en una planilla, y nadie puede relacionar ambos.</p>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Compará <code>vacas.csv</code> en <code>limpio/</code> y en <code>crudo/</code>: <code style="overflow-wrap:anywhere">https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/vacas.csv</code> y <code style="overflow-wrap:anywhere">https://lucasjavierperez.github.io/CuencaDatos/datos/crudo/tambo/vacas.csv</code>.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>Antes de contar: ¿cuántas razas distintas va a dar la versión cruda?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Las cuatro V: volumen, velocidad, variedad y veracidad.</li>
+        <li>Cinco dimensiones de calidad: exactitud, completitud, consistencia, oportunidad y unicidad.</li>
+        <li>Un silo es un conjunto de datos que no se cruza con el resto de la organización.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="tema" id="s5">
+    <p class="kicker">Conocimiento del dominio</p>
+    <h2>Entrar a un negocio que no conocés</h2>
+    <p class="section-lede">Para analizar los datos de un negocio hay que entender el negocio.</p>
+
+    <div class="teoria">
+      <p>El <b>dominio</b> es el campo de actividad del que vienen los datos. Conocerlo no es un extra: es un contenido, porque sin él no sabés qué preguntar, qué valor es raro o qué decisión importa. Para entrar a un dominio nuevo conviene relevar:</p>
+      <ul>
+        <li><b>Actores:</b> quiénes participan y qué hace cada uno.</li>
+        <li><b>Procesos:</b> qué pasos se siguen y en qué orden.</li>
+        <li><b>Vocabulario:</b> las palabras propias del negocio.</li>
+        <li><b>Reglas del negocio:</b> las condiciones que el negocio impone («una entrega se rechaza si…»).</li>
+      </ul>
+      <p>Las <b>fuentes</b> son tres: la <b>entrevista</b> con quienes hacen el trabajo, la <b>observación</b> directa de cómo se hace y los <b>documentos</b> (manuales, reglamentos, formularios). Cada una aporta algo que las otras no.</p>
+      <p>Una buena <b>pregunta de relevamiento</b> es <b>concreta</b> (no «¿cómo trabajan?», sino «¿qué hacen cuando una vaca da positivo en la prueba?»), <b>apunta a una decisión</b> y es <b>verificable</b> (se puede contrastar con un documento o con los datos).</p>
+
+      <p>Glosario mínimo del tambo:</p>
+      <div class="tabla"><table class="dataset">
+        <thead><tr><th>Término</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr><td>RCS</td><td>Recuento de células somáticas: cantidad de células por mililitro de leche (en miles). Indica la salud de la ubre.</td></tr>
+          <tr><td>Días en leche</td><td>Días transcurridos desde el último parto de la vaca.</td></tr>
+          <tr><td>Lactancia</td><td>Período en que la vaca produce leche después de un parto; se numera (primera, segunda…).</td></tr>
+          <tr><td>Vaca seca</td><td>Vaca que no se ordeña porque está en el período de descanso previo al parto.</td></tr>
+          <tr><td>CMT</td><td>California Mastitis Test: prueba rápida que se hace en el corral para detectar mastitis.</td></tr>
+          <tr><td>Usina</td><td>Planta láctea que recibe la leche del tambo y la procesa.</td></tr>
+          <tr><td>Remitente</td><td>El tambo que envía la leche a la planta; la planta lo identifica con un código.</td></tr>
+          <tr><td>UFC</td><td>Unidades formadoras de colonias: recuento de bacterias por mililitro de leche.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 5</span>Leé el <a class="enlace" href="https://github.com/lucasjavierperez/CuencaDatos/blob/main/datos/diccionario.md" target="_blank" rel="noopener">diccionario de datos de CuencaDatos</a> y marcá qué términos del glosario no explica.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué no alcanza con leer el diccionario de datos para entender el tambo?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El dominio es un contenido: se relevan actores, procesos, vocabulario y reglas del negocio.</li>
+        <li>Fuentes: entrevista, observación y documentos; cada una aporta algo distinto.</li>
+        <li>Una buena pregunta de relevamiento es concreta, apunta a una decisión y es verificable.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>El agente investiga, vos verificás</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Estoy aprendiendo cómo funciona un tambo en la cuenca lechera argentina. Armame un glosario de 10 términos (RCS, días en leche, vaca seca, CMT, UFC, usina y otros que consideres clave), con una definición de una línea y, para cada uno, la fuente donde se puede verificar.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Las fuentes existen y dicen eso? Abrí al menos tres (INTA, el diccionario de datos).</li>
+            <li>¿Algún número (umbrales de RCS, días de secado) aparece sin fuente?</li>
+            <li>¿Usó un término que no está en tus datos como si estuviera?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Elegí tu negocio y armá su ficha</h2>
+      <p>Elegí el negocio que vas a trabajar todo el año en las dos materias (puede no ser agro ni industria). Armá su ficha: actores, cuatro procesos, qué datos genera cada uno, qué decisiones se toman en cada nivel y un glosario de diez términos.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook abrís las tablas del tambo, mirás el contexto de cada columna, contás las razas de la versión cruda y armás tu propio mapa de procesos y datos.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u1/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u1.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u1.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ciencia de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<style>
+  #mapa-botones button{font:inherit;font-size:14px;font-weight:600;padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;}
+  #mapa-botones button:hover{border-color:var(--acento);}
+  #mapa-botones button.activo{background:var(--acento);border-color:var(--acento);color:#fff;}
+  #mapa-panel .fila{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;}
+  #mapa-panel .fila:first-child{border-top:0;}
+  #mapa-panel .fila b{color:var(--ink-soft);font-weight:600;}
+  #mapa-panel .fila span{min-width:0;overflow-wrap:anywhere;}
+  @media (max-width:640px){
+    #mapa-botones{grid-template-columns:1fr !important;}
+    #mapa-panel .fila{grid-template-columns:1fr;gap:2px;}
+  }
+</style>
+
+<script>
+(function () {
+  var PROCESOS = [
+    { id: "Ordeñe", tabla: "tanque_diario.csv", cuando: "Todos los días", quien: "El encargado y la planta", decide: "Cuánta leche se remite y si la calidad del día está bien." },
+    { id: "Control lechero", tabla: "control_lechero.csv", cuando: "Una vez por mes", quien: "El encargado y el veterinario", decide: "Qué vacas revisar o tratar." },
+    { id: "Sanidad", tabla: "sanidad.csv", cuando: "Cuando hay un caso o un test", quien: "El veterinario y el encargado", decide: "Tratar, separar la leche o descartar una vaca." },
+    { id: "Reproducción", tabla: "vacas.csv (último parto, lactancia) y dias_en_leche", cuando: "En cada parto", quien: "El encargado", decide: "Cuándo secar e inseminar." },
+    { id: "Venta a la usina", tabla: "planta/recepcion_leche.csv", cuando: "En cada entrega", quien: "La planta", decide: "Aceptar o rechazar la leche y cuánto pagar." }
+  ];
+  var botones = document.getElementById("mapa-botones");
+  var panel = document.getElementById("mapa-panel");
+  var caption = document.getElementById("mapa-caption");
+  var botonEls = [];
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function mostrar(i) {
+    var p = PROCESOS[i];
+    for (var b = 0; b < botonEls.length; b++) {
+      var on = b === i;
+      botonEls[b].className = on ? "activo" : "";
+      botonEls[b].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    panel.innerHTML =
+      '<div class="fila"><b>Tabla</b><span><code>' + esc(p.tabla) + '</code></span></div>' +
+      '<div class="fila"><b>Cada cuánto</b><span>' + esc(p.cuando) + '</span></div>' +
+      '<div class="fila"><b>Quién lo usa</b><span>' + esc(p.quien) + '</span></div>' +
+      '<div class="fila"><b>Qué decide</b><span>' + esc(p.decide) + '</span></div>';
+    caption.innerHTML = "<b>Proceso: " + esc(p.id) + "</b>";
+  }
+
+  PROCESOS.forEach(function (p, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = p.id;
+    btn.addEventListener("click", function () { mostrar(i); });
+    botones.appendChild(btn);
+    botonEls.push(btn);
+  });
+  mostrar(0);
+})();
+</script>
+
+</body>
+</html>
