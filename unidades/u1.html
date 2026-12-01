@@ -104,6 +104,7 @@
         <li><b>Sistemas de información de gestión (MIS), nivel táctico:</b> resumen lo registrado en informes periódicos para controlar lo que se planificó. En el tambo: un informe mensual con los litros por vaca y por lote.</li>
         <li><b>Sistemas de apoyo a la decisión (DSS), nivel estratégico:</b> permiten explorar escenarios y comparar alternativas para decisiones poco repetitivas. En el tambo: simular qué pasa con la producción y los costos si se amplía el rodeo.</li>
       </ul>
+      <p>Algunos autores ubican los DSS en el nivel táctico y reservan para el estratégico los sistemas para ejecutivos (EIS).</p>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo de la fábrica de quesos</span>
         <p>La balanza de recepción registra cada camión (TPS). Un informe semanal suma los kilos recibidos por proveedor (MIS). Un modelo que simula qué pasa con las ganancias si se compra una cuba más grande ayuda a la dirección a decidir (DSS). El mismo origen, tres usos y tres niveles de decisión.</p>
@@ -151,10 +152,10 @@
       <div class="definicion"><span class="termino">Granularidad</span><p>El nivel de detalle de cada fila: qué representa un registro. Puede ser por animal, por día, por mes, por entrega. Un dato más fino se puede resumir hacia arriba (de diario a mensual), pero uno agregado no se puede volver a abrir.</p></div>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo con otra granularidad</span>
-        <p>Los litros de leche se pueden registrar por vaca y por ordeñe (fila fina), por vaca y por mes (el control lechero) o como el total del tambo en el año. Con el total anual no hay forma de saber qué vaca dio cuánto; con el registro por ordeñe sí se puede reconstruir el total.</p>
+        <p>Los litros de leche se pueden registrar por vaca y por ordeñe (fila fina), por vaca, un día por mes (el control lechero) o como el total del tambo en el año. Con el total anual no hay forma de saber qué vaca dio cuánto; con el registro por ordeñe sí se puede reconstruir el total.</p>
       </div>
 
-      <p>Además, el dato <b>cruza fronteras entre organizaciones</b>. El tanque del tambo se vacía en un camión y llega a la planta, que acepta o rechaza la leche (rechaza con RCS &gt; 500 o UFC &gt; 200) y paga según su calidad. El dato nace en un proceso de una organización y se consume en otra.</p>
+      <p>Además, el dato <b>cruza fronteras entre organizaciones</b>. El tanque del tambo se vacía en un camión y llega a la planta, que acepta o rechaza la leche (rechaza con RCS &gt; 500 o UFC &gt; 200) y paga según su calidad.</p>
     </div>
 
     <p class="paso"><span class="paso-num">Paso 3</span>Para cada tabla del tambo, anotá qué proceso la genera, cada cuánto y quién la usa. Probalo en la demo.</p>

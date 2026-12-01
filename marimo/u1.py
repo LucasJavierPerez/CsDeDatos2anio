@@ -160,7 +160,15 @@ def _(mo):
 
 
 @app.cell
-def _(mo, pd, plt, tabla):
+def _(mo):
+    graficar = mo.ui.run_button(label="Graficar")
+    graficar
+    return (graficar,)
+
+
+@app.cell
+def _(graficar, mo, pd, plt, tabla):
+    mo.stop(not graficar.value, mo.md("Apretá **Graficar** cuando hayas pensado tu respuesta."))
     limpio = tabla("tambo/vacas").raza.value_counts()
     crudo_r = tabla("tambo/vacas", "crudo").raza.value_counts()
     comp = pd.DataFrame({"limpio": limpio, "crudo": crudo_r}).fillna(0).sort_index()
