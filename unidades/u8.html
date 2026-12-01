@@ -347,12 +347,12 @@ Respondé:
 
 <style>
   .ai-ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
-  .ai-ctrl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;border-radius:10px;border:1px solid var(--line);}
-  .ai-ctrl select{font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);}
+  .ai-ctrl{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;border-radius:10px;border:1px solid var(--line);}
+  .ai-ctrl select{font:inherit;width:100%;max-width:100%;min-width:0;padding:6px 8px;border-radius:7px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);}
   .ai-res{border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;background:var(--paper-2);font-size:14px;line-height:1.5;}
   .ai-res ul{margin:8px 0 0;padding-left:18px;}
   @media (max-width:760px){
-    .ai-ctrls{grid-template-columns:1fr;}
+    .ai-ctrls{grid-template-columns:minmax(0,1fr);}
   }
 </style>
 
